@@ -1,0 +1,674 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<TabelaRubricas>
+	<Cabecalho>
+		<Ficheiro>DFC</Ficheiro>
+		<Descricao>Demonstração dos fluxos de caixa</Descricao>
+		<DataExportacao>2026-01-12T12:15:47.880</DataExportacao>
+	</Cabecalho>
+	<RubricasAgregadoras>
+		<RubricaAgregadora>
+			<Codigo>DFCX01</Codigo>
+			<Designacao>Caixa gerada pelas operações</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+			<ResumoDaFuncao>=DFC01 + DFC02 + DFC03 + DFC04 + DFC05 + DFC37 + DFC38 + DFC39 + DFC40</ResumoDaFuncao>
+			<Funcao>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DFC01</Codigo>
+					<Designacao>Recebimentos de clientes</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DFC02</Codigo>
+					<Designacao>Recebimentos de contribuintes</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DFC03</Codigo>
+					<Designacao>Recebimentos de utentes</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DFC04</Codigo>
+					<Designacao>Pagamentos a fornecedores</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DFC05</Codigo>
+					<Designacao>Pagamentos ao pessoal</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DFC37</Codigo>
+					<Designacao>Recebimentos de transferências e subsídios correntes</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DFC38</Codigo>
+					<Designacao>Pagamentos a contribuintes / utentes</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DFC39</Codigo>
+					<Designacao>Pagamentos de transferências e subsídios</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DFC40</Codigo>
+					<Designacao>Pagamentos de prestações sociais</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+			</Funcao>
+		</RubricaAgregadora>
+		<RubricaAgregadora>
+			<Codigo>DFCX02</Codigo>
+			<Designacao>Fluxos de caixa das atividades operacionais (a)</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+			<ResumoDaFuncao>=DFC01 + DFC02 + DFC03 + DFC04 + DFC05 + DFC06 + DFC37 + DFC38 + DFC39 + DFC40 + DFC41</ResumoDaFuncao>
+			<Funcao>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DFC01</Codigo>
+					<Designacao>Recebimentos de clientes</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DFC02</Codigo>
+					<Designacao>Recebimentos de contribuintes</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DFC03</Codigo>
+					<Designacao>Recebimentos de utentes</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DFC04</Codigo>
+					<Designacao>Pagamentos a fornecedores</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DFC05</Codigo>
+					<Designacao>Pagamentos ao pessoal</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DFC06</Codigo>
+					<Designacao>Outros recebimentos/pagamentos</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DFC37</Codigo>
+					<Designacao>Recebimentos de transferências e subsídios correntes</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DFC38</Codigo>
+					<Designacao>Pagamentos a contribuintes / utentes</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DFC39</Codigo>
+					<Designacao>Pagamentos de transferências e subsídios</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DFC40</Codigo>
+					<Designacao>Pagamentos de prestações sociais</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DFC41</Codigo>
+					<Designacao>Pagamento / recebimento do Imposto sobre o rendimento</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+			</Funcao>
+		</RubricaAgregadora>
+		<RubricaAgregadora>
+			<Codigo>DFCX03</Codigo>
+			<Designacao>Fluxos de caixa das atividades de investimento (b)</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+			<ResumoDaFuncao>=DFC07 + DFC08 + DFC09 + DFC10 + DFC11 + DFC12 + DFC13 + DFC14 + DFC15 + DFC16 + DFC17 + DFC18 + DFC19 + DFC20</ResumoDaFuncao>
+			<Funcao>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DFC07</Codigo>
+					<Designacao>Pagamentos - Ativos fixos tangíveis</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DFC08</Codigo>
+					<Designacao>Pagamentos - Ativos intangíveis</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DFC09</Codigo>
+					<Designacao>Pagamentos - Propriedades de investimento</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DFC10</Codigo>
+					<Designacao>Pagamentos - Investimentos financeiros</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DFC11</Codigo>
+					<Designacao>Pagamentos - Outros ativos</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DFC12</Codigo>
+					<Designacao>Recebimentos - Ativos fixos tangíveis</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DFC13</Codigo>
+					<Designacao>Recebimentos - Ativos intangíveis</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DFC14</Codigo>
+					<Designacao>Recebimentos - Propriedades de Investimento</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DFC15</Codigo>
+					<Designacao>Recebimentos - Investimentos financeiros</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DFC16</Codigo>
+					<Designacao>Recebimentos - Outros ativos</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DFC17</Codigo>
+					<Designacao>Recebimentos - Subsídios ao investimento</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DFC18</Codigo>
+					<Designacao>Recebimentos -Transferências de capital</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DFC19</Codigo>
+					<Designacao>Recebimentos - Juros e rendimentos similares</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DFC20</Codigo>
+					<Designacao>Recebimentos - Dividendos</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+			</Funcao>
+		</RubricaAgregadora>
+		<RubricaAgregadora>
+			<Codigo>DFCX04</Codigo>
+			<Designacao>Fluxos de caixa das atividades de financiamento (c)</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+			<ResumoDaFuncao>=DFC21 + DFC22 + DFC23 + DFC24 + DFC25 + DFC26 + DFC27 + DFC28 + DFC29 + DFC30</ResumoDaFuncao>
+			<Funcao>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DFC21</Codigo>
+					<Designacao>Recebimentos - Financiamentos obtidos</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DFC22</Codigo>
+					<Designacao>Recebimentos - Realizações de capital e de outros instrumentos de capital</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DFC23</Codigo>
+					<Designacao>Recebimentos - Cobertura de prejuízos</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DFC24</Codigo>
+					<Designacao>Recebimentos - Doações</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DFC25</Codigo>
+					<Designacao>Recebimentos - Outras operações de financiamento</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DFC26</Codigo>
+					<Designacao>Pagamentos - Financiamentos obtidos</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DFC27</Codigo>
+					<Designacao>Pagamentos - Juros e gastos similares</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DFC28</Codigo>
+					<Designacao>Pagamentos - Dividendos</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DFC29</Codigo>
+					<Designacao>Pagamentos - Reduções de capital e de outros instrumentos de capital</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DFC30</Codigo>
+					<Designacao>Pagamentos - Outras operações de financiamento</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+			</Funcao>
+		</RubricaAgregadora>
+		<RubricaAgregadora>
+			<Codigo>DFCX05</Codigo>
+			<Designacao>Variação de caixa e seus equivalentes (a+b+c)</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+			<ResumoDaFuncao>=DFCX02 + DFCX03 + DFCX04</ResumoDaFuncao>
+			<Funcao>
+				<Elemento>
+					<Tipo>RubricaAgregadora</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DFCX02</Codigo>
+					<Designacao>Fluxos de caixa das atividades operacionais (a)</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>RubricaAgregadora</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DFCX03</Codigo>
+					<Designacao>Fluxos de caixa das atividades de investimento (b)</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>RubricaAgregadora</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DFCX04</Codigo>
+					<Designacao>Fluxos de caixa das atividades de financiamento (c)</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+			</Funcao>
+		</RubricaAgregadora>
+		<RubricaAgregadora>
+			<Codigo>DFCX06</Codigo>
+			<Designacao>Efeito das diferenças de câmbio</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+			<Funcao/>
+		</RubricaAgregadora>
+		<RubricaAgregadora>
+			<Codigo>DFCX07</Codigo>
+			<Designacao>Saldo da gerência anterior (SGA)</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+			<ResumoDaFuncao>=DFC31 + DFC32 + DFC33</ResumoDaFuncao>
+			<Funcao>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DFC31</Codigo>
+					<Designacao>Caixa e seus equivalentes no início do período</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DFC32</Codigo>
+					<Designacao>Equivalentes a caixa no início do período</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DFC33</Codigo>
+					<Designacao>Variações cambiais de caixa no início do período</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+			</Funcao>
+		</RubricaAgregadora>
+		<RubricaAgregadora>
+			<Codigo>DFCX08</Codigo>
+			<Designacao>SGA De execução orçamental</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+			<Funcao/>
+		</RubricaAgregadora>
+		<RubricaAgregadora>
+			<Codigo>DFCX09</Codigo>
+			<Designacao>SGA De operações de tesouraria</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+			<Funcao/>
+		</RubricaAgregadora>
+		<RubricaAgregadora>
+			<Codigo>DFCX10</Codigo>
+			<Designacao>Saldo para a gerência seguinte (SGS)</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+			<ResumoDaFuncao>=DFC34 + DFC35 + DFC36</ResumoDaFuncao>
+			<Funcao>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DFC34</Codigo>
+					<Designacao>Caixa e seus equivalentes no fim do período</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DFC35</Codigo>
+					<Designacao>Equivalentes a caixa no fim do período</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DFC36</Codigo>
+					<Designacao>Variações cambiais de caixa no fim do período</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+			</Funcao>
+		</RubricaAgregadora>
+		<RubricaAgregadora>
+			<Codigo>DFCX11</Codigo>
+			<Designacao>SGS De execução orçamental</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+			<Funcao/>
+		</RubricaAgregadora>
+		<RubricaAgregadora>
+			<Codigo>DFCX12</Codigo>
+			<Designacao>SGS De operações de tesouraria</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+			<Funcao/>
+		</RubricaAgregadora>
+	</RubricasAgregadoras>
+	<Rubricas>
+		<Rubrica>
+			<Rubrica>DFC01</Rubrica>
+			<Designacao>Recebimentos de clientes</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DFC02</Rubrica>
+			<Designacao>Recebimentos de contribuintes</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DFC03</Rubrica>
+			<Designacao>Recebimentos de utentes</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DFC04</Rubrica>
+			<Designacao>Pagamentos a fornecedores</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DFC05</Rubrica>
+			<Designacao>Pagamentos ao pessoal</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DFC06</Rubrica>
+			<Designacao>Outros recebimentos/pagamentos</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DFC07</Rubrica>
+			<Designacao>Pagamentos - Ativos fixos tangíveis</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DFC08</Rubrica>
+			<Designacao>Pagamentos - Ativos intangíveis</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DFC09</Rubrica>
+			<Designacao>Pagamentos - Propriedades de investimento</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DFC10</Rubrica>
+			<Designacao>Pagamentos - Investimentos financeiros</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DFC11</Rubrica>
+			<Designacao>Pagamentos - Outros ativos</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DFC12</Rubrica>
+			<Designacao>Recebimentos - Ativos fixos tangíveis</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DFC13</Rubrica>
+			<Designacao>Recebimentos - Ativos intangíveis</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DFC14</Rubrica>
+			<Designacao>Recebimentos - Propriedades de Investimento</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DFC15</Rubrica>
+			<Designacao>Recebimentos - Investimentos financeiros</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DFC16</Rubrica>
+			<Designacao>Recebimentos - Outros ativos</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DFC17</Rubrica>
+			<Designacao>Recebimentos - Subsídios ao investimento</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DFC18</Rubrica>
+			<Designacao>Recebimentos -Transferências de capital</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DFC19</Rubrica>
+			<Designacao>Recebimentos - Juros e rendimentos similares</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DFC20</Rubrica>
+			<Designacao>Recebimentos - Dividendos</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DFC21</Rubrica>
+			<Designacao>Recebimentos - Financiamentos obtidos</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DFC22</Rubrica>
+			<Designacao>Recebimentos - Realizações de capital e de outros instrumentos de capital</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DFC23</Rubrica>
+			<Designacao>Recebimentos - Cobertura de prejuízos</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DFC24</Rubrica>
+			<Designacao>Recebimentos - Doações</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DFC25</Rubrica>
+			<Designacao>Recebimentos - Outras operações de financiamento</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DFC26</Rubrica>
+			<Designacao>Pagamentos - Financiamentos obtidos</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DFC27</Rubrica>
+			<Designacao>Pagamentos - Juros e gastos similares</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DFC28</Rubrica>
+			<Designacao>Pagamentos - Dividendos</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DFC29</Rubrica>
+			<Designacao>Pagamentos - Reduções de capital e de outros instrumentos de capital</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DFC30</Rubrica>
+			<Designacao>Pagamentos - Outras operações de financiamento</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DFC31</Rubrica>
+			<Designacao>Caixa e seus equivalentes no início do período</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DFC32</Rubrica>
+			<Designacao>Equivalentes a caixa no início do período</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DFC33</Rubrica>
+			<Designacao>Variações cambiais de caixa no início do período</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DFC34</Rubrica>
+			<Designacao>Caixa e seus equivalentes no fim do período</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DFC35</Rubrica>
+			<Designacao>Equivalentes a caixa no fim do período</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DFC36</Rubrica>
+			<Designacao>Variações cambiais de caixa no fim do período</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DFC37</Rubrica>
+			<Designacao>Recebimentos de transferências e subsídios correntes</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DFC38</Rubrica>
+			<Designacao>Pagamentos a contribuintes / utentes</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DFC39</Rubrica>
+			<Designacao>Pagamentos de transferências e subsídios</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DFC40</Rubrica>
+			<Designacao>Pagamentos de prestações sociais</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DFC41</Rubrica>
+			<Designacao>Pagamento / recebimento do Imposto sobre o rendimento</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+	</Rubricas>
+</TabelaRubricas>

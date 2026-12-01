@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<TabelaRubricas>
+  <Cabecalho>
+    <Ficheiro>BA</Ficheiro>
+    <Descricao>Balancete Analítico</Descricao>
+    <DataExportacao>2018-03-28T16:09:02.270</DataExportacao>
+  </Cabecalho>
+  <Rubricas>
+    <Rubrica>
+      <Rubrica>BA01</Rubrica>
+      <Designacao>Saldo Inicial</Designacao>
+      <Obrigatorio>false</Obrigatorio>
+    </Rubrica>
+    <Rubrica>
+      <Rubrica>BA02</Rubrica>
+      <Designacao>Movimentos do periodo</Designacao>
+      <Obrigatorio>false</Obrigatorio>
+    </Rubrica>
+    <Rubrica>
+      <Rubrica>BA03</Rubrica>
+      <Designacao>Movimentos acumulados</Designacao>
+      <Obrigatorio>false</Obrigatorio>
+    </Rubrica>
+    <Rubrica>
+      <Rubrica>BA04</Rubrica>
+      <Designacao>Saldo final</Designacao>
+      <Obrigatorio>false</Obrigatorio>
+    </Rubrica>
+  </Rubricas>
+</TabelaRubricas>

@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% macro celula(c) %}
+{% if c.tipo == "editavel" %}
+<td class="num editavel{% if c.difere %} difere{% endif %}" data-celula="{{ c.chave }}" data-sap="{{ c.sap }}">
+  <input class="valor" type="text" inputmode="decimal" autocomplete="off" name="{{ c.campo }}" value="{{ c.texto }}"{% if c.erro %} aria-invalid="true"{% endif %}>
+  <div class="sap-nota">SAP: {{ c.sap }}</div>
+  <button type="button" class="ligeiro repor">Repor SAP</button>
+  <div class="erro erro-celula">{{ c.erro or "" }}</div>
+</td>
+{% elif c.tipo == "leitura" %}
+<td class="num leitura"{% if not c.repetida %} data-celula="{{ c.chave }}"{% endif %}>
+  <span class="v">{{ c.texto }}</span>
+</td>
+{% else %}
+<td class="num calculada{% if c.difere %} difere{% endif %}" data-celula="{{ c.chave }}">
+  <span class="v">{{ c.texto }}</span>
+  <div class="sap-nota">SAP: {{ c.sap }}</div>
+</td>
+{% endif %}
+{% endmacro %}
+{% block titulo %}Formulário {{ vista.tipo }} · {{ vista.nome }}{% endblock %}
+{% block classe_vista %} larga{% endblock %}
+{% block conteudo %}
+<section class="cartao">
+  <h1>Formulário {{ vista.tipo }} — <span class="mono">{{ vista.nome }}</span></h1>
+  <p class="sub">Norma {{ vista.perfil }} · versão de partida {{ vista.versao_base }} ({{ vista.origem_base }}) · versão SAP de referência {{ vista.versao_sap }} · {{ formulario.layout }}</p>
+  {% if formulario.aprovacao %}<p class="sub">{{ formulario.aprovacao }}</p>
+  {% else %}<p class="aviso">Um formulário só se usa numa entrega oficial depois de aprovado pela pessoa (P-38).</p>{% endif %}
+  <p class="sub">Só as células com campo se editam. As células a cinzento calculam-se pelas fórmulas da tabela a partir das editáveis{% if formulario.so_leitura %}; as células sem campo e sem fundo são só de leitura: o valor vem do ficheiro do SAP e não muda{% endif %}. Os valores escrevem-se com ponto ou vírgula e no máximo 2 casas decimais. O original do SAP não se altera: gravar cria uma versão nova, com justificação, que é revalidada. Sair desta página sem gravar perde a edição.</p>
+  <p><a href="/ficheiros/{{ vista.ficheiro_id }}">Voltar ao ficheiro</a></p>
+</section>
+
+<form method="post" action="/ficheiros/{{ vista.ficheiro_id }}/formulario" class="formulario" id="formulario"
+      data-url-calcular="/ficheiros/{{ vista.ficheiro_id }}/formulario/calcular" data-versao-base="{{ vista.versao_base }}"
+      data-sujo="{{ 1 if por_gravar or erros else 0 }}">
+  <input type="hidden" name="versao_base" value="{{ vista.versao_base }}">
+
+  {% if mensagem or erros_soltos %}
+  <section class="cartao" id="mensagem-gravacao">
+    {% if mensagem %}<p class="aviso">{{ mensagem }}</p>{% endif %}
+    {% if detalhes %}<ul>{% for d in detalhes %}<li class="erro">{{ d }}</li>{% endfor %}</ul>{% endif %}
+    {% if erros_soltos %}<ul>{% for e in erros_soltos %}<li class="erro">{{ e }}</li>{% endfor %}</ul>{% endif %}
+  </section>
+  {% endif %}
+
+  <section class="cartao">
+    <h2>Grelha</h2>
+    <p class="sub" id="estado-calculo" role="status"></p>
+    <div class="tabela-envolve grelha-envolve">
+      <table class="tabela grelha{% if not mostrar_classificacao %} sem-f1{% endif %}">
+        <thead>
+          <tr>
+            {% if mostrar_classificacao %}<th rowspan="2" class="fixa f1">Classificação económica</th>{% endif %}
+            <th rowspan="2" class="fixa f2">Código</th>
+            <th rowspan="2" class="fixa f3">Designação</th>
+            {% for g in grupos %}
+            {% if g.grupo %}<th colspan="{{ g.colunas | length }}" class="num grupo">{{ g.grupo }}</th>
+            {% else %}<th rowspan="2" class="num">[{{ g.colunas[0].id }}] {{ g.colunas[0].titulo }}</th>{% endif %}
+            {% endfor %}
+          </tr>
+          <tr>
+            {% for g in grupos %}{% if g.grupo %}{% for c in g.colunas %}
+            <th class="num sub2">[{{ c.id }}] {{ c.titulo }}</th>
+            {% endfor %}{% endif %}{% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for l in linhas %}
+          {% if l.tipo == "titulo" %}
+          <tr class="linha-titulo">
+            {% if mostrar_classificacao %}<td class="fixa f1">{{ l.classificacao }}</td>{% endif %}
+            <td class="fixa f2"></td>
+            <td class="fixa f3">{{ l.designacao }}</td>
+            <td colspan="{{ formulario.colunas | length }}"></td>
+          </tr>
+          {% else %}
+          <tr class="linha-{{ l.tipo }}">
+            {% if mostrar_classificacao %}<td class="fixa f1">{{ l.classificacao }}</td>{% endif %}
+            <td class="fixa f2 mono">{{ l.codigo }}</td>
+            <td class="fixa f3">{{ l.designacao }}</td>
+            {% for c in l.celulas %}{{ celula(c) }}{% endfor %}
+          </tr>
+          {% endif %}
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="cartao">
+    <h2>Regras em tempo real</h2>
+    <p class="sub">A validação corre sobre o ficheiro que se gravaria. As regras que dependem de outros ficheiros aparecem como «não verificada pela aplicação», nunca como «passou».</p>
+    <div id="regras-tempo-real">{% include "formulario_regras.html" %}</div>
+  </section>
+
+  <section class="cartao">
+    <h2>Diferenças face ao SAP</h2>
+    <p class="sub">Versão {{ vista.versao_sap }} (origem SAP) contra os valores desta página.</p>
+    <div id="diferencas-sap">{% include "formulario_diferencas.html" %}</div>
+  </section>
+
+  <section class="cartao">
+    <h2>Gravar</h2>
+    <label>Justificação (obrigatória)
+      <textarea name="justificacao" id="justificacao" rows="3" required>{{ justificacao }}</textarea>
+    </label>
+    <div class="linha acoes">
+      <button type="submit" name="acao" value="recalcular" class="ligeiro" formnovalidate>Recalcular</button>
+      <button type="submit" name="acao" value="gravar">Gravar nova versão</button>
+    </div>
+  </section>
+</form>
+<script src="/static/formulario.js" defer></script>
+{% endblock %}

@@ -1,0 +1,69 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- Cópia de trabalho gerada por scripts/gerar_xsd_trabalho.py a partir de dados/NT2026/NT2026n1_01_CPLC.XSD (SHA-256 c0e1e72fb1e7e2cfb850f60e454838caf51dfb9dc91521049bf2df5347cb7ffc). Correções: nenhuma. Não editar à mão. -->
+<xs:schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" attributeFormDefault="unqualified" elementFormDefault="qualified" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+	<xs:include schemaLocation="NT2026n1_01_TiposDadosS3CP.XSD"/>
+	<xs:include schemaLocation="NT2026n1_01_TiposDadosRubricas.XSD"/>
+	<!--
+		Proprietário: Entidade Orçamental
+		Projeto: S3CP
+		Versão: NT2026n1_01
+		Data da versão:2026/08/07
+		Observações:  
+	--> 
+	<xs:element name="CPLC">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="Cabecalho">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="Entidade" type="StringNIF" />
+							<!--Neste campo deverá constar o NIF da Entidade. -->
+							<xs:element name="Data" type="DataHora" />
+							<!--A data tem o seguinte formato AAAA-MM-DDThh:mm:ss-->
+							<xs:element name="Ano" type="Ano" />
+							<!--valor inteiro maior que 2010-->
+							<xs:element name="Periodicidade" type="PeriodicidadeCPLC" />
+							<!-- Consultar tabela de Periodicidade "Periodicidade.xml" -->
+							<xs:element name="Periodo" type="StringNum3"  />
+							<!-- Consultar tabela de Periodos "Periodo.xml" -->
+							<xs:element name="PlanoContasLocal" type="ValoresParaPlanoContasLocal"  />
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="ContasCentrais">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="ContaCentral" maxOccurs="unbounded">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="ID_ContaCentral" type="InteiroMaiorQueZero" />
+										<xs:element name="ContaCentral" type="StringContaCentral" />
+										<xs:element name="Descricao" type="xs:string" />
+										<xs:element name="ContasLocais">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="ContaLocal" maxOccurs="unbounded">
+														<xs:complexType>
+															<xs:sequence>
+																<xs:element name="ID_ContaLocal" type="InteiroMaiorQueZero" />
+																<xs:element name="ID_ContaCentral" type="InteiroMaiorQueZero" />
+																<xs:element name="ContaLocal" type="StringContaLocal" />
+																<xs:element name="Descricao" type="xs:string" />
+																<xs:element name="TipoConta" type="xs:string" />
+																<!-- Consultar tabela tipos de conta "TiposContasCPLC.xml" -->
+															</xs:sequence>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

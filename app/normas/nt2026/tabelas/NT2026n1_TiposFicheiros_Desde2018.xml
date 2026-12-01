@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<TiposFicheiros>
+	<Ficheiro>
+		<TipoFicheiro>CPLC</TipoFicheiro>
+		<Descrição>Correspondência entre o Plano de Contas Local e o Plano de Contas Central</Descrição>
+		<Periodicidade>Sempre que necessário</Periodicidade>
+		<Observacoes>Deverá ser enviado no mínimo uma vez por ano e, dentro do ano, sempre que necessário, ou seja, sempre que exista uma alteração ao plano de contas local ou à correspondência com o plano de contas central.</Observacoes>
+	</Ficheiro>
+	<Ficheiro>
+		<TipoFicheiro>BA</TipoFicheiro>
+		<Descrição>Balancete da contabilidade orçamental (classe 0)</Descrição>
+		<Periodicidade>D, S</Periodicidade>
+		<Observacoes>O BA deverá ser enviado semanalmente apenas com a informação orçamental (classe 0). Periodicidade diária a definir.</Observacoes>
+	</Ficheiro>
+	<Ficheiro>
+		<TipoFicheiro>BA</TipoFicheiro>
+		<Descrição>Balancete da contabilidade orçamental e financeira (classes 0 à 8)</Descrição>
+		<Periodicidade>M</Periodicidade>
+		<Observacoes/>
+	</Ficheiro>
+	<Ficheiro>
+		<TipoFicheiro>DDORC</TipoFicheiro>
+		<Descrição>Demonstração do desempenho orçamental</Descrição>
+		<Periodicidade>D, S, M</Periodicidade>
+		<Observacoes>A periodicidade de reporte deve ser semanal e mensal. Periodicidade diária a definir.</Observacoes>
+	</Ficheiro>
+	<Ficheiro>
+		<TipoFicheiro>DOREC</TipoFicheiro>
+		<Descrição>Demonstração de execução orçamental da receita</Descrição>
+		<Periodicidade>D, S, M</Periodicidade>
+		<Observacoes>A periodicidade de reporte deve ser semanal e mensal. Periodicidade diária a definir.</Observacoes>
+	</Ficheiro>
+	<Ficheiro>
+		<TipoFicheiro>DODES</TipoFicheiro>
+		<Descrição>Demonstração de execução orçamental da despesa</Descrição>
+		<Periodicidade>D, S, M</Periodicidade>
+		<Observacoes>A periodicidade de reporte deve ser semanal e mensal. Periodicidade diária a definir.</Observacoes>
+	</Ficheiro>
+	<Ficheiro>
+		<TipoFicheiro>DTAS</TipoFicheiro>
+		<Descrição>Dívidas a terceiros por antiguidade de saldos</Descrição>
+		<Periodicidade>M</Periodicidade>
+		<Observacoes/>
+	</Ficheiro>
+	<Ficheiro>
+		<TipoFicheiro>BLC</TipoFicheiro>
+		<Descrição>Balanço</Descrição>
+		<Periodicidade>M</Periodicidade>
+		<Observacoes/>
+	</Ficheiro>
+	<Ficheiro>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<Descrição>Demonstração dos resultados por natureza</Descrição>
+		<Periodicidade>M</Periodicidade>
+		<Observacoes/>
+	</Ficheiro>
+	<Ficheiro>
+		<TipoFicheiro>DAPL</TipoFicheiro>
+		<Descrição>Demonstração das alterações no património líquido</Descrição>
+		<Periodicidade>M</Periodicidade>
+		<Observacoes/>
+	</Ficheiro>
+	<Ficheiro>
+		<TipoFicheiro>DFC</TipoFicheiro>
+		<Descrição>Demonstração de fluxos de caixa</Descrição>
+    <Periodicidade>M</Periodicidade>
+		<Observacoes/>
+	</Ficheiro>
+	<Ficheiro>
+		<TipoFicheiro>EC</TipoFicheiro>
+		<Descrição>Encargos contratuais</Descrição>
+		<Periodicidade>M</Periodicidade>
+		<Observacoes/>
+	</Ficheiro>
+	<Ficheiro>
+		<TipoFicheiro>AI</TipoFicheiro>
+		<Descrição>Ativos intangíveis</Descrição>
+		<Periodicidade>T</Periodicidade>
+		<Observacoes/>
+	</Ficheiro>
+	<Ficheiro>
+		<TipoFicheiro>AFT</TipoFicheiro>
+		<Descrição>Ativos fixos tangíveis</Descrição>
+		<Periodicidade>T</Periodicidade>
+		<Observacoes/>
+	</Ficheiro>
+	<Ficheiro>
+		<TipoFicheiro>PI</TipoFicheiro>
+		<Descrição>Propriedades de investimento</Descrição>
+		<Periodicidade>T</Periodicidade>
+		<Observacoes/>
+	</Ficheiro>
+	<Ficheiro>
+		<TipoFicheiro>DPPI</TipoFicheiro>
+		<Descrição>Demonstração de Execução do Plano Plurianual de Investimentos</Descrição>
+		<Periodicidade>M</Periodicidade>
+		<Observacoes/>
+	</Ficheiro>
+</TiposFicheiros>

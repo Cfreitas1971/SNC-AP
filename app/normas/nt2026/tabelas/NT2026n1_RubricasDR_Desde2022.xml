@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<TabelaRubricas>
+	<Cabecalho>
+		<Ficheiro>DR</Ficheiro>
+		<Descricao>Demonstração dos resultados por natureza</Descricao>
+		<DataExportacao>2022-02-16T17:28:58.167</DataExportacao>
+	</Cabecalho>
+	<RubricasAgregadoras>
+		<RubricaAgregadora>
+			<Codigo>DRX01</Codigo>
+			<Designacao>Resultados antes de depreciações e resultados financeiros</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+			<ResumoDaFuncao>=DR01 + DR02 + DR03 + DR04 + DR05 + DR06 + DR07 + DR08 + DR09 + DR10 + DR11 + DR12 + DR13 + DR14 + DR15 + DR16 + DR17 + DR18 + DR19</ResumoDaFuncao>
+			<Funcao>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DR01</Codigo>
+					<Designacao>Impostos, contribuições e taxas</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DR02</Codigo>
+					<Designacao>Vendas</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DR03</Codigo>
+					<Designacao>Prestações de serviços e concessões</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DR04</Codigo>
+					<Designacao>Transferências e subsídios correntes obtidos</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DR05</Codigo>
+					<Designacao>Rendimentos/Gastos imputados de entidades controladas, associadas e empreendimentos conjuntos</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DR06</Codigo>
+					<Designacao>Variações nos inventários da produção</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DR07</Codigo>
+					<Designacao>Trabalhos para a própria entidade</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DR08</Codigo>
+					<Designacao>Custo das mercadorias vendidas, das matérias consumidas e dos inventários transferidos</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DR09</Codigo>
+					<Designacao>Fornecimentos e serviços externos</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DR10</Codigo>
+					<Designacao>Gastos com pessoal</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DR11</Codigo>
+					<Designacao>Transferências e subsídios concedidos</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DR12</Codigo>
+					<Designacao>Prestações sociais</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DR13</Codigo>
+					<Designacao>Imparidade de inventarios e ativos biológicos (perdas/reversões)</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DR14</Codigo>
+					<Designacao>Imparidade de dívidas a receber (perdas/reversões)</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DR15</Codigo>
+					<Designacao>Provisões (aumentos/reduções)</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DR16</Codigo>
+					<Designacao>Imparidade de investimentos não depreciáveis/amortizáveis (perdas/reversões)</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DR17</Codigo>
+					<Designacao>Aumentos/reduções de justo valor</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DR18</Codigo>
+					<Designacao>Outros rendimentos</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DR19</Codigo>
+					<Designacao>Outros gastos</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+			</Funcao>
+		</RubricaAgregadora>
+		<RubricaAgregadora>
+			<Codigo>DRX02</Codigo>
+			<Designacao>Resultado operacional (antes de resultados financeiros)</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+			<ResumoDaFuncao>=DR20 + DR21 + DRX01</ResumoDaFuncao>
+			<Funcao>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DR20</Codigo>
+					<Designacao>Gastos/reversões de depreciação e amortização</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DR21</Codigo>
+					<Designacao>Imparidade de investimentos depreciáveis/amortizáveis (perdas/reversões)</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>RubricaAgregadora</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DRX01</Codigo>
+					<Designacao>Resultados antes de depreciações e resultados financeiros</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+			</Funcao>
+		</RubricaAgregadora>
+		<RubricaAgregadora>
+			<Codigo>DRX03</Codigo>
+			<Designacao>Resultado antes de impostos</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+			<ResumoDaFuncao>=DR22 + DR23 + DRX02</ResumoDaFuncao>
+			<Funcao>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DR22</Codigo>
+					<Designacao>Juros e rendimentos similares obtidoss</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DR23</Codigo>
+					<Designacao>Juros e gastos similares suportados</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>RubricaAgregadora</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DRX02</Codigo>
+					<Designacao>Resultado operacional (antes de resultados financeiros)</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+			</Funcao>
+		</RubricaAgregadora>
+		<RubricaAgregadora>
+			<Codigo>DRX04</Codigo>
+			<Designacao>Resultado líquido do período</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+			<ResumoDaFuncao>=DR24 + DRX03</ResumoDaFuncao>
+			<Funcao>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DR24</Codigo>
+					<Designacao>Imposto sobre o rendimento</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>RubricaAgregadora</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DRX03</Codigo>
+					<Designacao>Resultado antes de impostos</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+			</Funcao>
+		</RubricaAgregadora>
+	</RubricasAgregadoras>
+	<Rubricas>
+		<Rubrica>
+			<Rubrica>DR01</Rubrica>
+			<Designacao>Impostos, contribuições e taxas</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DR02</Rubrica>
+			<Designacao>Vendas</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DR03</Rubrica>
+			<Designacao>Prestações de serviços e concessões</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DR04</Rubrica>
+			<Designacao>Transferências e subsídios correntes obtidos</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DR05</Rubrica>
+			<Designacao>Rendimentos/Gastos imputados de entidades controladas, associadas e empreendimentos conjuntos</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DR06</Rubrica>
+			<Designacao>Variações nos inventários da produção</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DR07</Rubrica>
+			<Designacao>Trabalhos para a própria entidade</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DR08</Rubrica>
+			<Designacao>Custo das mercadorias vendidas, das matérias consumidas e dos inventários transferidos</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DR09</Rubrica>
+			<Designacao>Fornecimentos e serviços externos</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DR10</Rubrica>
+			<Designacao>Gastos com pessoal</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DR11</Rubrica>
+			<Designacao>Transferências e subsídios concedidos</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DR12</Rubrica>
+			<Designacao>Prestações sociais</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DR13</Rubrica>
+			<Designacao>Imparidade de inventários e ativos biológicos (perdas/reversões)</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DR14</Rubrica>
+			<Designacao>Imparidade de dívidas a receber (perdas/reversões)</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DR15</Rubrica>
+			<Designacao>Provisões (aumentos/reduções)</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DR16</Rubrica>
+			<Designacao>Imparidade de investimentos não depreciáveis/amortizáveis (perdas/reversões)</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DR17</Rubrica>
+			<Designacao>Aumentos/reduções de justo valor</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DR18</Rubrica>
+			<Designacao>Outros rendimentos</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DR19</Rubrica>
+			<Designacao>Outros gastos </Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DR20</Rubrica>
+			<Designacao>Gastos/reversões de depreciação e amortização</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DR21</Rubrica>
+			<Designacao>Imparidade de investimentos depreciáveis/amortizáveis (perdas/reversões)</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DR22</Rubrica>
+			<Designacao>Juros e rendimentos similares obtidos</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DR23</Rubrica>
+			<Designacao>Juros e gastos similares suportados</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DR24</Rubrica>
+			<Designacao>Imposto sobre o rendimento</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+	</Rubricas>
+</TabelaRubricas>

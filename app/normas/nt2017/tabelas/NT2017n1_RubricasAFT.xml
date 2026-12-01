@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<TabelaRubricas>
+  <Cabecalho>
+    <Ficheiro>AFT</Ficheiro>
+    <Descricao>Ativos fixos tangíveis</Descricao>
+    <DataExportacao>2018-03-28T16:35:21.403</DataExportacao>
+  </Cabecalho>
+  <MacroRubricas>
+    <MacroRubrica>
+      <Codigo>AFT</Codigo>
+      <Designacao>Ativos Fixos Tangíveis</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+      <ResumoDaFuncao>=AFT1+AFT2+AFT3</ResumoDaFuncao>
+      <Funcao>
+        <Elemento>
+          <Tipo>RubricaAgregadora</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>AFT1</Codigo>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+        <Elemento>
+          <Tipo>RubricaAgregadora</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>AFT2</Codigo>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+        <Elemento>
+          <Tipo>RubricaAgregadora</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>AFT3</Codigo>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+      </Funcao>
+    </MacroRubrica>
+  </MacroRubricas>
+  <RubricasAgregadoras>
+    <RubricaAgregadora>
+      <Codigo>AFT1</Codigo>
+      <Designacao>Bens de domínio público, património histórico, artístico e cultural</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+      <ResumoDaFuncao>=AFT11+AFT12+AFT13+AFT14+AFT15+AFT16</ResumoDaFuncao>
+      <Funcao>
+        <Elemento>
+          <Tipo>Rubrica</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>AFT11</Codigo>
+          <Designacao>Bens de domínio público, património histórico, artístico e cultural</Designacao>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+        <Elemento>
+          <Tipo>Rubrica</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>AFT12</Codigo>
+          <Designacao>Bens de domínio público, património histórico, artístico e cultural</Designacao>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+        <Elemento>
+          <Tipo>Rubrica</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>AFT13</Codigo>
+          <Designacao>Bens de domínio público, património histórico, artístico e cultural</Designacao>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+        <Elemento>
+          <Tipo>Rubrica</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>AFT14</Codigo>
+          <Designacao>Bens de domínio público, património histórico, artístico e cultural</Designacao>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+        <Elemento>
+          <Tipo>Rubrica</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>AFT15</Codigo>
+          <Designacao>Bens de domínio público, património histórico, artístico e cultural</Designacao>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+        <Elemento>
+          <Tipo>Rubrica</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>AFT16</Codigo>
+          <Designacao>Bens de domínio público, património histórico, artístico e cultural</Designacao>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+      </Funcao>
+    </RubricaAgregadora>
+    <RubricaAgregadora>
+      <Codigo>AFT2</Codigo>
+      <Designacao>Ativos fixos em concessão</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+      <ResumoDaFuncao>=AFT21+AFT22+AFT23+AFT24+AFT25</ResumoDaFuncao>
+      <Funcao>
+        <Elemento>
+          <Tipo>Rubrica</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>AFT21</Codigo>
+          <Designacao>Ativos fixos em concessão</Designacao>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+        <Elemento>
+          <Tipo>Rubrica</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>AFT22</Codigo>
+          <Designacao>Ativos fixos em concessão</Designacao>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+        <Elemento>
+          <Tipo>Rubrica</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>AFT23</Codigo>
+          <Designacao>Ativos fixos em concessão</Designacao>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+        <Elemento>
+          <Tipo>Rubrica</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>AFT24</Codigo>
+          <Designacao>Ativos fixos em concessão</Designacao>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+        <Elemento>
+          <Tipo>Rubrica</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>AFT25</Codigo>
+          <Designacao>Ativos fixos em concessão</Designacao>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+      </Funcao>
+    </RubricaAgregadora>
+    <RubricaAgregadora>
+      <Codigo>AFT3</Codigo>
+      <Designacao>Outros ativos fixos tangíveis</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+      <ResumoDaFuncao>=AFT31+AFT32+AFT33+AFT34+AFT35+AFT36+AFT37+AFT38</ResumoDaFuncao>
+      <Funcao>
+        <Elemento>
+          <Tipo>Rubrica</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>AFT31</Codigo>
+          <Designacao>Outros ativos fixos tangíveis</Designacao>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+        <Elemento>
+          <Tipo>Rubrica</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>AFT32</Codigo>
+          <Designacao>Outros ativos fixos tangíveis</Designacao>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+        <Elemento>
+          <Tipo>Rubrica</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>AFT33</Codigo>
+          <Designacao>Outros ativos fixos tangíveis</Designacao>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+        <Elemento>
+          <Tipo>Rubrica</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>AFT34</Codigo>
+          <Designacao>Outros ativos fixos tangíveis</Designacao>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+        <Elemento>
+          <Tipo>Rubrica</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>AFT35</Codigo>
+          <Designacao>Outros ativos fixos tangíveis</Designacao>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+        <Elemento>
+          <Tipo>Rubrica</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>AFT36</Codigo>
+          <Designacao>Outros ativos fixos tangíveis</Designacao>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+        <Elemento>
+          <Tipo>Rubrica</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>AFT37</Codigo>
+          <Designacao>Outros ativos fixos tangíveis</Designacao>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+        <Elemento>
+          <Tipo>Rubrica</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>AFT38</Codigo>
+          <Designacao>Outros ativos fixos tangíveis</Designacao>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+      </Funcao>
+    </RubricaAgregadora>
+  </RubricasAgregadoras>
+  <Rubricas>
+    <Rubrica>
+      <Rubrica>AFT11</Rubrica>
+      <Designacao>Terrenos e recursos naturais</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+    </Rubrica>
+    <Rubrica>
+      <Rubrica>AFT12</Rubrica>
+      <Designacao>Edifícios e outras construções</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+    </Rubrica>
+    <Rubrica>
+      <Rubrica>AFT13</Rubrica>
+      <Designacao>Infraestruturas</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+    </Rubrica>
+    <Rubrica>
+      <Rubrica>AFT14</Rubrica>
+      <Designacao>Património histórico, artístico e cultural</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+    </Rubrica>
+    <Rubrica>
+      <Rubrica>AFT15</Rubrica>
+      <Designacao>Outros</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+    </Rubrica>
+    <Rubrica>
+      <Rubrica>AFT16</Rubrica>
+      <Designacao>Bens de domínio público em curso</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+    </Rubrica>
+    <Rubrica>
+      <Rubrica>AFT21</Rubrica>
+      <Designacao>Terrenos e recursos naturais</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+    </Rubrica>
+    <Rubrica>
+      <Rubrica>AFT22</Rubrica>
+      <Designacao>Edifícios e outras construções</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+    </Rubrica>
+    <Rubrica>
+      <Rubrica>AFT23</Rubrica>
+      <Designacao>Infraestruturas</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+    </Rubrica>
+    <Rubrica>
+      <Rubrica>AFT24</Rubrica>
+      <Designacao>Património histórico, artístico e cultural</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+    </Rubrica>
+    <Rubrica>
+      <Rubrica>AFT25</Rubrica>
+      <Designacao>Ativos fixos em concessão em curso</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+    </Rubrica>
+    <Rubrica>
+      <Rubrica>AFT31</Rubrica>
+      <Designacao>Terrenos e recursos naturais</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+    </Rubrica>
+    <Rubrica>
+      <Rubrica>AFT32</Rubrica>
+      <Designacao>Edifícios e outras construções</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+    </Rubrica>
+    <Rubrica>
+      <Rubrica>AFT33</Rubrica>
+      <Designacao>Equipamento básico</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+    </Rubrica>
+    <Rubrica>
+      <Rubrica>AFT34</Rubrica>
+      <Designacao>Equipamento de transporte</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+    </Rubrica>
+    <Rubrica>
+      <Rubrica>AFT35</Rubrica>
+      <Designacao>Equipamento administrativo</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+    </Rubrica>
+    <Rubrica>
+      <Rubrica>AFT36</Rubrica>
+      <Designacao>Equipamentos biológicos</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+    </Rubrica>
+    <Rubrica>
+      <Rubrica>AFT37</Rubrica>
+      <Designacao>Outros</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+    </Rubrica>
+    <Rubrica>
+      <Rubrica>AFT38</Rubrica>
+      <Designacao>Ativos fixos tangíveis em curso</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+    </Rubrica>
+  </Rubricas>
+</TabelaRubricas>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<GrupoFontesFinanciamento>
+	<GrupoFonteFinanciamento>
+		<Grupo>RG</Grupo>
+		<Designacao>Receitas Gerais</Designacao>
+	</GrupoFonteFinanciamento>
+	<GrupoFonteFinanciamento>
+		<Grupo>RP</Grupo>
+		<Designacao>Receitas Próprias</Designacao>
+	</GrupoFonteFinanciamento>
+	<GrupoFonteFinanciamento>
+		<Grupo>UE</Grupo>
+		<Designacao>Financiamento da UE</Designacao>
+	</GrupoFonteFinanciamento>
+	<GrupoFonteFinanciamento>
+		<Grupo>EMPR</Grupo>
+		<Designacao>Contração de empréstimos</Designacao>
+	</GrupoFonteFinanciamento>
+</GrupoFontesFinanciamento>

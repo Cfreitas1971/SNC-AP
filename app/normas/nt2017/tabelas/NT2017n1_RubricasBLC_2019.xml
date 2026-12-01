@@ -1,0 +1,800 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<TabelaRubricas>
+	<Cabecalho>
+		<Ficheiro>BLC</Ficheiro>
+		<Descricao>Balanço</Descricao>
+		<DataExportacao>2019-03-21T16:29:09.323</DataExportacao>
+	</Cabecalho>
+	<MacroRubricas>
+		<MacroRubrica>
+			<Codigo>AT1</Codigo>
+			<Designacao>Total Ativo</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+			<ResumoDaFuncao>=AT11 + AT12</ResumoDaFuncao>
+			<Funcao>
+				<Elemento>
+					<Tipo>RubricaAgregadora</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>AT11</Codigo>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>RubricaAgregadora</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>AT12</Codigo>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+			</Funcao>
+		</MacroRubrica>
+		<MacroRubrica>
+			<Codigo>P1</Codigo>
+			<Designacao>Total Passivo</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+			<ResumoDaFuncao>=P11 + P12</ResumoDaFuncao>
+			<Funcao>
+				<Elemento>
+					<Tipo>RubricaAgregadora</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>P11</Codigo>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>RubricaAgregadora</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>P12</Codigo>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+			</Funcao>
+		</MacroRubrica>
+		<MacroRubrica>
+			<Codigo>PL1</Codigo>
+			<Designacao>Total Património Líquido</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+			<ResumoDaFuncao>=PL11</ResumoDaFuncao>
+			<Funcao>
+				<Elemento>
+					<Tipo>RubricaAgregadora</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>PL11</Codigo>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+			</Funcao>
+		</MacroRubrica>
+		<MacroRubrica>
+			<Codigo>PL1P1</Codigo>
+			<Designacao>Total Património Líquido e Passivo</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+			<ResumoDaFuncao>=P1 + PL1</ResumoDaFuncao>
+			<Funcao>
+				<Elemento>
+					<Tipo>MacroRubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>P1</Codigo>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>MacroRubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>PL1</Codigo>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+			</Funcao>
+		</MacroRubrica>
+	</MacroRubricas>
+	<RubricasAgregadoras>
+		<RubricaAgregadora>
+			<Codigo>AT11</Codigo>
+			<Designacao>Ativo não corrente</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+			<ResumoDaFuncao>=B01 + B02 + B03 + B04 + B05 + B06 + B07 + B08 + B09 + B10 + B54 + B56</ResumoDaFuncao>
+			<Funcao>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>B01</Codigo>
+					<Designacao>Ativos fixos tangíveis</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>B02</Codigo>
+					<Designacao>Propriedades de investimento</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>B03</Codigo>
+					<Designacao>Ativos intangíveis</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>B04</Codigo>
+					<Designacao>Ativos biológicos</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>B05</Codigo>
+					<Designacao>Participações financeiras</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>B06</Codigo>
+					<Designacao>Devedores por empréstimos bonificados e subsídios reembolsáveis</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>B07</Codigo>
+					<Designacao>Acionistas/sócios/associados</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>B08</Codigo>
+					<Designacao>Diferimentos</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>B09</Codigo>
+					<Designacao>Outros ativos financeiros</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>B10</Codigo>
+					<Designacao>Ativos por impostos diferidos</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>B54</Codigo>
+					<Designacao>Clientes, contribuintes e utentes</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>B56</Codigo>
+					<Designacao>Outras contas a receber</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+			</Funcao>
+		</RubricaAgregadora>
+		<RubricaAgregadora>
+			<Codigo>AT12</Codigo>
+			<Designacao>Ativo corrente</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+			<ResumoDaFuncao>=B11 + B12 + B13 + B14 + B15 + B16 + B17 + B18 + B19 + B20 + B21 + B22 + B23</ResumoDaFuncao>
+			<Funcao>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>B11</Codigo>
+					<Designacao>Inventários</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>B12</Codigo>
+					<Designacao>Ativos biológicos</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>B13</Codigo>
+					<Designacao>Devedores por transferências e subsídios não reembolsáveis</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>B14</Codigo>
+					<Designacao>Devedores por empréstimos bonificados e subsídios reembolsáveis</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>B15</Codigo>
+					<Designacao>Clientes, contribuintes e utentes</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>B16</Codigo>
+					<Designacao>Estado e outros entes públicos</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>B17</Codigo>
+					<Designacao>Acionistas/sócios/associados</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>B18</Codigo>
+					<Designacao>Outras contas a receber</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>B19</Codigo>
+					<Designacao>Diferimentos</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>B20</Codigo>
+					<Designacao>Ativos financeiros detidos para negociação</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>B21</Codigo>
+					<Designacao>Outros ativos financeiros</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>B22</Codigo>
+					<Designacao>Ativos não correntes detidos para venda</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>B23</Codigo>
+					<Designacao>Caixa e depósitos</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+			</Funcao>
+		</RubricaAgregadora>
+		<RubricaAgregadora>
+			<Codigo>P11</Codigo>
+			<Designacao>Passivo  não corrente</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+			<ResumoDaFuncao>=B36 + B37 + B38 + B39 + B40 + B41 + B42 + B55</ResumoDaFuncao>
+			<Funcao>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>B36</Codigo>
+					<Designacao>Provisões</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>B37</Codigo>
+					<Designacao>Financiamentos obtidos</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>B38</Codigo>
+					<Designacao>Fornecedores de investimentos</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>B39</Codigo>
+					<Designacao>Responsabilidades por benefícios pós-emprego</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>B40</Codigo>
+					<Designacao>Diferimentos</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>B41</Codigo>
+					<Designacao>Passivos por impostos diferidos</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>B42</Codigo>
+					<Designacao>Outras contas a pagar</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>B55</Codigo>
+					<Designacao>Fornecedores</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+			</Funcao>
+		</RubricaAgregadora>
+		<RubricaAgregadora>
+			<Codigo>P12</Codigo>
+			<Designacao>Passivo corrente</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+			<ResumoDaFuncao>=B43 + B44 + B45 + B46 + B47 + B48 + B49 + B50 + B51 + B52 + B53</ResumoDaFuncao>
+			<Funcao>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>B43</Codigo>
+					<Designacao>Credores por transferências e subsídios não reembolsáveis concedidos</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>B44</Codigo>
+					<Designacao>Fornecedores </Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>B45</Codigo>
+					<Designacao>Adiantamentos de clientes, contribuintes e utentes</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>B46</Codigo>
+					<Designacao>Estado e outros entes públicos</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>B47</Codigo>
+					<Designacao>Acionistas/sócios/associados</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>B48</Codigo>
+					<Designacao>Financiamentos obtidos</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>B49</Codigo>
+					<Designacao>Fornecedores de investimentos</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>B50</Codigo>
+					<Designacao>Outras contas a pagar</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>B51</Codigo>
+					<Designacao>Diferimentos</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>B52</Codigo>
+					<Designacao>Passivos financeiros detidos para negociação</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>B53</Codigo>
+					<Designacao>Outros passivos financeiros</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+			</Funcao>
+		</RubricaAgregadora>
+		<RubricaAgregadora>
+			<Codigo>PL11</Codigo>
+			<Designacao>Património Líquido</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+			<ResumoDaFuncao>=B24 + B25 + B26 + B27 + B28 + B29 + B30 + B31 + B32 + B33 + B34 + B35</ResumoDaFuncao>
+			<Funcao>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>B24</Codigo>
+					<Designacao>Património/Capital</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>B25</Codigo>
+					<Designacao>Ações (quotas) próprias</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>B26</Codigo>
+					<Designacao>Outros instrumentos de capital próprio</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>B27</Codigo>
+					<Designacao>Prémios de emissão</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>B28</Codigo>
+					<Designacao>Reservas</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>B29</Codigo>
+					<Designacao>Resultados transitados</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>B30</Codigo>
+					<Designacao>Ajustamentos em ativos financeiros</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>B31</Codigo>
+					<Designacao>Excedentes de revalorização</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>B32</Codigo>
+					<Designacao>Outras variações no património líquido</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>B33</Codigo>
+					<Designacao>Resultado líquido do período</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>B34</Codigo>
+					<Designacao>Dividendos antecipados</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>B35</Codigo>
+					<Designacao>Interesses que não controlam</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+			</Funcao>
+		</RubricaAgregadora>
+	</RubricasAgregadoras>
+	<Rubricas>
+		<Rubrica>
+			<Rubrica>B01</Rubrica>
+			<Designacao>Ativos fixos tangíveis</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>B02</Rubrica>
+			<Designacao>Propriedades de investimento</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>B03</Rubrica>
+			<Designacao>Ativos intangíveis</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>B04</Rubrica>
+			<Designacao>Ativos biológicos</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>B05</Rubrica>
+			<Designacao>Participações financeiras</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>B06</Rubrica>
+			<Designacao>Devedores por empréstimos bonificados e subsídios reembolsáveis</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>B07</Rubrica>
+			<Designacao>Acionistas/sócios/associados</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>B08</Rubrica>
+			<Designacao>Diferimentos</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>B09</Rubrica>
+			<Designacao>Outros ativos financeiros</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>B10</Rubrica>
+			<Designacao>Ativos por impostos diferidos</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>B11</Rubrica>
+			<Designacao>Inventários</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>B12</Rubrica>
+			<Designacao>Ativos biológicos</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>B13</Rubrica>
+			<Designacao>Devedores por transferências e subsídios não reembolsáveis</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>B14</Rubrica>
+			<Designacao>Devedores por empréstimos bonificados e subsídios reembolsáveis</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>B15</Rubrica>
+			<Designacao>Clientes, contribuintes e utentes</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>B16</Rubrica>
+			<Designacao>Estado e outros entes públicos</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>B17</Rubrica>
+			<Designacao>Acionistas/sócios/associados</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>B18</Rubrica>
+			<Designacao>Outras contas a receber</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>B19</Rubrica>
+			<Designacao>Diferimentos</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>B20</Rubrica>
+			<Designacao>Ativos financeiros detidos para negociação</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>B21</Rubrica>
+			<Designacao>Outros ativos financeiros</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>B22</Rubrica>
+			<Designacao>Ativos não correntes detidos para venda</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>B23</Rubrica>
+			<Designacao>Caixa e depósitos</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>B24</Rubrica>
+			<Designacao>Património/Capital</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>B25</Rubrica>
+			<Designacao>Ações (quotas) próprias</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>B26</Rubrica>
+			<Designacao>Outros instrumentos de capital próprio</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>B27</Rubrica>
+			<Designacao>Prémios de emissão</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>B28</Rubrica>
+			<Designacao>Reservas</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>B29</Rubrica>
+			<Designacao>Resultados transitados</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>B30</Rubrica>
+			<Designacao>Ajustamentos em ativos financeiros</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>B31</Rubrica>
+			<Designacao>Excedentes de revalorização</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>B32</Rubrica>
+			<Designacao>Outras variações no património líquido</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>B33</Rubrica>
+			<Designacao>Resultado líquido do período</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>B34</Rubrica>
+			<Designacao>Dividendos antecipados</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>B35</Rubrica>
+			<Designacao>Interesses que não controlam</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>B36</Rubrica>
+			<Designacao>Provisões</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>B37</Rubrica>
+			<Designacao>Financiamentos obtidos</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>B38</Rubrica>
+			<Designacao>Fornecedores de investimentos</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>B39</Rubrica>
+			<Designacao>Responsabilidades por benefícios pós-emprego</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>B40</Rubrica>
+			<Designacao>Diferimentos</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>B41</Rubrica>
+			<Designacao>Passivos por impostos diferidos</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>B42</Rubrica>
+			<Designacao>Outras contas a pagar</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>B43</Rubrica>
+			<Designacao>Credores por transferências e subsídios não reembolsáveis concedidos</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>B44</Rubrica>
+			<Designacao>Fornecedores </Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>B45</Rubrica>
+			<Designacao>Adiantamentos de clientes, contribuintes e utentes</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>B46</Rubrica>
+			<Designacao>Estado e outros entes públicos</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>B47</Rubrica>
+			<Designacao>Acionistas/sócios/associados</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>B48</Rubrica>
+			<Designacao>Financiamentos obtidos</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>B49</Rubrica>
+			<Designacao>Fornecedores de investimentos</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>B50</Rubrica>
+			<Designacao>Outras contas a pagar</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>B51</Rubrica>
+			<Designacao>Diferimentos</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>B52</Rubrica>
+			<Designacao>Passivos financeiros detidos para negociação</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>B53</Rubrica>
+			<Designacao>Outros passivos financeiros</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>B54</Rubrica>
+			<Designacao>Clientes, contribuintes e utentes</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>B55</Rubrica>
+			<Designacao>Fornecedores</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>B56</Rubrica>
+			<Designacao>Outras contas a receber</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+	</Rubricas>
+</TabelaRubricas>

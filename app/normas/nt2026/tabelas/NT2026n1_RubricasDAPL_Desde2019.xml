@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<TabelaRubricas>
+	<Cabecalho>
+		<Ficheiro>DAPL</Ficheiro>
+		<Descricao>Demonstração das alterações no património líquido</Descricao>
+		<DataExportacao>2019-01-22T18:11:31.453</DataExportacao>
+	</Cabecalho>
+	<Rubricas>
+		<Rubrica>
+			<Rubrica>DAPL01</Rubrica>
+			<Designacao>Posição no Início do Período</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DAPL02</Rubrica>
+			<Designacao>Alterações no Período</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DAPL03</Rubrica>
+			<Designacao>Ajustamentos de transição de referencial contabilístico</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DAPL04</Rubrica>
+			<Designacao>Alterações de políticas contabilísticas</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DAPL05</Rubrica>
+			<Designacao>Diferenças de conversão de demonstrações financeiras</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DAPL06</Rubrica>
+			<Designacao>Realização de excedentes de revalorização</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DAPL07</Rubrica>
+			<Designacao>Excedentes de revalorização e respetivas variações</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DAPL08</Rubrica>
+			<Designacao>Transferências e subsídios de capital</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DAPL09</Rubrica>
+			<Designacao>Outras alterações reconhecidas no Património Líquido</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DAPL10</Rubrica>
+			<Designacao>Resultado Líquido do Período</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DAPL11</Rubrica>
+			<Designacao>Resultado Integral</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DAPL12</Rubrica>
+			<Designacao>Operações com Detentores de Capital no Período</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DAPL13</Rubrica>
+			<Designacao>Subscrições de capital / património</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DAPL14</Rubrica>
+			<Designacao>Entradas para cobertura de perdas</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DAPL15</Rubrica>
+			<Designacao>Outras operações</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DAPL16</Rubrica>
+			<Designacao>Posição no Fim do Período</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DAPL17</Rubrica>
+			<Designacao>Correção de erros materiais</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DAPL18</Rubrica>
+			<Designacao>Subscrições de prémios de emissão</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+	</Rubricas>
+</TabelaRubricas>

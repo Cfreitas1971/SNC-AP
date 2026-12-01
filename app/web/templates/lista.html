@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block titulo %}Ficheiros{% endblock %}
+{% block conteudo %}
+<section class="cartao">
+  <div class="linha">
+    <div>
+      <h1>Ficheiros recebidos</h1>
+      <p class="sub">Receção e validação (nomenclatura, cabeçalho, esquema XSD e regras de conteúdo do catálogo). Verificam-se as regras implementadas; as outras aparecem como «não verificada pela aplicação».</p>
+    </div>
+    <span class="espaco"></span>
+    <form method="post" action="/ler-entrada">
+      <button type="submit">Ler a pasta de entrada agora</button>
+    </form>
+  </div>
+
+  {% if linhas %}
+  <div class="tabela-envolve">
+    <table class="tabela">
+      <thead>
+        <tr>
+          <th>Ficheiro</th><th>Tipo</th><th class="num">Ano</th><th>Período</th><th>Periodicidade</th>
+          <th>Norma</th><th>Estado</th><th class="num">Regras não verificadas</th><th class="num">Versões</th><th>Última receção</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for l in linhas %}
+        <tr>
+          <td class="mono"><a href="/ficheiros/{{ l.id }}">{{ l.nome }}</a></td>
+          <td>{{ l.tipo }}</td>
+          <td class="num">{{ l.ano }}</td>
+          <td>{{ l.periodo }}</td>
+          <td>{{ l.periodicidade }}</td>
+          <td>{{ l.perfil }}</td>
+          <td><span class="selo-estado {{ classe_selo(l.estado, 'neutro') }}"><i></i>{{ l.estado }}</span></td>
+          <td class="num">{% if l.nao_verificadas is not none %}{{ l.nao_verificadas }}{% else %}—{% endif %}</td>
+          <td class="num">{{ l.n_versoes }}</td>
+          <td>{{ l.recebida_em | data_local }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="sub">Ainda não há ficheiros recebidos. Coloque os XML do SAP na pasta de entrada e use o botão acima.</p>
+  {% endif %}
+</section>
+
+<section class="cartao">
+  <h2>Última leitura da pasta de entrada</h2>
+  {% if leitura %}
+  <p class="sub">{{ leitura.data_hora | data_local }} · novos: {{ leitura.novos | length }} · versões novas: {{ leitura.versoes_novas | length }} · sem alteração: {{ leitura.sem_alteracao | length }} · ignorados: {{ leitura.ignorados | length }} · erros: {{ leitura.erros | length }}</p>
+  {% if leitura.erros %}
+  <div class="aviso">
+    <strong>Ficheiros que não foram recebidos:</strong>
+    <ul>{% for nome, mensagem in leitura.erros %}<li><span class="mono">{{ nome }}</span>: {{ mensagem }}</li>{% endfor %}</ul>
+  </div>
+  {% endif %}
+  {% if leitura.ignorados %}
+  <div class="tabela-envolve">
+    <table class="tabela">
+      <thead><tr><th>Ignorado</th><th>Motivo</th></tr></thead>
+      <tbody>
+        {% for i in leitura.ignorados %}
+        <tr><td class="mono">{{ i.nome }}</td><td>{{ i.motivo }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+  {% else %}
+  <p class="sub">A pasta de entrada ainda não foi lida nesta sessão.</p>
+  {% endif %}
+</section>
+{% endblock %}

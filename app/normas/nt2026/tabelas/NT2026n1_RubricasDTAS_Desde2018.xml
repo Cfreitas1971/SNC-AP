@@ -1,0 +1,466 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<TabelaRubricas>
+  <Cabecalho>
+    <Ficheiro>DTAS</Ficheiro>
+    <Descricao>Dívidas a Terceiros por Antiguidade de Saldos</Descricao>
+    <DataExportacao>2018-03-28T16:37:31.677</DataExportacao>
+  </Cabecalho>
+  <MacroRubricas>
+    <MacroRubrica>
+      <Codigo>DTAS1</Codigo>
+      <Designacao>Despesas correntes</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+      <ResumoDaFuncao>= DTAS11 + DTAS12 + DTAS13 + DTAS14 + DTAS15 + DTAS16 + DTAS17 + DTAS18 + DTAS19</ResumoDaFuncao>
+      <Funcao>
+        <Elemento>
+          <Tipo>RubricaAgregadora</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>DTAS11</Codigo>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+        <Elemento>
+          <Tipo>RubricaAgregadora</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>DTAS12</Codigo>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+        <Elemento>
+          <Tipo>RubricaAgregadora</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>DTAS13</Codigo>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+        <Elemento>
+          <Tipo>RubricaAgregadora</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>DTAS14</Codigo>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+        <Elemento>
+          <Tipo>RubricaAgregadora</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>DTAS15</Codigo>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+        <Elemento>
+          <Tipo>RubricaAgregadora</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>DTAS16</Codigo>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+        <Elemento>
+          <Tipo>RubricaAgregadora</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>DTAS17</Codigo>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+        <Elemento>
+          <Tipo>RubricaAgregadora</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>DTAS18</Codigo>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+        <Elemento>
+          <Tipo>RubricaAgregadora</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>DTAS19</Codigo>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+      </Funcao>
+    </MacroRubrica>
+    <MacroRubrica>
+      <Codigo>DTAS2</Codigo>
+      <Designacao>Despesas de capital</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+      <ResumoDaFuncao>= DTAS21 + DTAS22 + DTAS23 + DTAS24 + DTAS25</ResumoDaFuncao>
+      <Funcao>
+        <Elemento>
+          <Tipo>RubricaAgregadora</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>DTAS21</Codigo>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+        <Elemento>
+          <Tipo>RubricaAgregadora</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>DTAS22</Codigo>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+        <Elemento>
+          <Tipo>RubricaAgregadora</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>DTAS23</Codigo>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+        <Elemento>
+          <Tipo>RubricaAgregadora</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>DTAS24</Codigo>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+        <Elemento>
+          <Tipo>RubricaAgregadora</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>DTAS25</Codigo>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+      </Funcao>
+    </MacroRubrica>
+  </MacroRubricas>
+  <RubricasAgregadoras>
+    <RubricaAgregadora>
+      <Codigo>DTAS11</Codigo>
+      <Designacao>Despesas de pessoal</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+      <ResumoDaFuncao>= DTAS111 + DTAS112</ResumoDaFuncao>
+      <Funcao>
+        <Elemento>
+          <Tipo>Rubrica</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>DTAS111</Codigo>
+          <Designacao>Despesas de pessoal</Designacao>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+        <Elemento>
+          <Tipo>Rubrica</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>DTAS112</Codigo>
+          <Designacao>Despesas de pessoal</Designacao>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+      </Funcao>
+    </RubricaAgregadora>
+    <RubricaAgregadora>
+      <Codigo>DTAS12</Codigo>
+      <Designacao>SS - Encargos com saúde</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+      <ResumoDaFuncao>= DTAS121 + DTAS122</ResumoDaFuncao>
+      <Funcao>
+        <Elemento>
+          <Tipo>Rubrica</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>DTAS121</Codigo>
+          <Designacao>SS - Encargos com saúde</Designacao>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+        <Elemento>
+          <Tipo>Rubrica</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>DTAS122</Codigo>
+          <Designacao>SS - Encargos com saúde</Designacao>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+      </Funcao>
+    </RubricaAgregadora>
+    <RubricaAgregadora>
+      <Codigo>DTAS13</Codigo>
+      <Designacao>SS - Contribuições de segurança social</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+      <ResumoDaFuncao>= DTAS131 + DTAS132 + DTAS133</ResumoDaFuncao>
+      <Funcao>
+        <Elemento>
+          <Tipo>Rubrica</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>DTAS131</Codigo>
+          <Designacao>SS - Contribuições de segurança social</Designacao>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+        <Elemento>
+          <Tipo>Rubrica</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>DTAS132</Codigo>
+          <Designacao>SS - Contribuições de segurança social</Designacao>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+        <Elemento>
+          <Tipo>Rubrica</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>DTAS133</Codigo>
+          <Designacao>SS - Contribuições de segurança social</Designacao>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+      </Funcao>
+    </RubricaAgregadora>
+    <RubricaAgregadora>
+      <Codigo>DTAS14</Codigo>
+      <Designacao>SS - Outras</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+      <ResumoDaFuncao>= DTAS141</ResumoDaFuncao>
+      <Funcao>
+        <Elemento>
+          <Tipo>Rubrica</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>DTAS141</Codigo>
+          <Designacao>SS - Outras</Designacao>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+      </Funcao>
+    </RubricaAgregadora>
+    <RubricaAgregadora>
+      <Codigo>DTAS15</Codigo>
+      <Designacao>Aquisições de bens e serviços</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+      <ResumoDaFuncao>= DTAS151</ResumoDaFuncao>
+      <Funcao>
+        <Elemento>
+          <Tipo>Rubrica</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>DTAS151</Codigo>
+          <Designacao>Aquisições de bens e serviços</Designacao>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+      </Funcao>
+    </RubricaAgregadora>
+    <RubricaAgregadora>
+      <Codigo>DTAS16</Codigo>
+      <Designacao>Juros e outros encargos</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+      <ResumoDaFuncao>= DTAS161</ResumoDaFuncao>
+      <Funcao>
+        <Elemento>
+          <Tipo>Rubrica</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>DTAS161</Codigo>
+          <Designacao>Juros e outros encargos</Designacao>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+      </Funcao>
+    </RubricaAgregadora>
+    <RubricaAgregadora>
+      <Codigo>DTAS17</Codigo>
+      <Designacao>Transferências correntes</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+      <ResumoDaFuncao>= DTAS171 + DTAS172</ResumoDaFuncao>
+      <Funcao>
+        <Elemento>
+          <Tipo>Rubrica</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>DTAS171</Codigo>
+          <Designacao>Transferências correntes</Designacao>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+        <Elemento>
+          <Tipo>Rubrica</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>DTAS172</Codigo>
+          <Designacao>Transferências correntes</Designacao>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+      </Funcao>
+    </RubricaAgregadora>
+    <RubricaAgregadora>
+      <Codigo>DTAS18</Codigo>
+      <Designacao>Subsídios</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+      <ResumoDaFuncao>= DTAS181</ResumoDaFuncao>
+      <Funcao>
+        <Elemento>
+          <Tipo>Rubrica</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>DTAS181</Codigo>
+          <Designacao>Subsídios</Designacao>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+      </Funcao>
+    </RubricaAgregadora>
+    <RubricaAgregadora>
+      <Codigo>DTAS19</Codigo>
+      <Designacao>Outras despesas correntes</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+      <ResumoDaFuncao>= DTAS191</ResumoDaFuncao>
+      <Funcao>
+        <Elemento>
+          <Tipo>Rubrica</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>DTAS191</Codigo>
+          <Designacao>Outras despesas correntes</Designacao>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+      </Funcao>
+    </RubricaAgregadora>
+    <RubricaAgregadora>
+      <Codigo>DTAS21</Codigo>
+      <Designacao>Aquisições de bens de capital</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+      <ResumoDaFuncao>= DTAS211</ResumoDaFuncao>
+      <Funcao>
+        <Elemento>
+          <Tipo>Rubrica</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>DTAS211</Codigo>
+          <Designacao>Aquisições de bens de capital</Designacao>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+      </Funcao>
+    </RubricaAgregadora>
+    <RubricaAgregadora>
+      <Codigo>DTAS22</Codigo>
+      <Designacao>Transferências de capital</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+      <ResumoDaFuncao>= DTAS221 + DTAS222</ResumoDaFuncao>
+      <Funcao>
+        <Elemento>
+          <Tipo>Rubrica</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>DTAS221</Codigo>
+          <Designacao>Transferências de capital</Designacao>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+        <Elemento>
+          <Tipo>Rubrica</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>DTAS222</Codigo>
+          <Designacao>Transferências de capital</Designacao>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+      </Funcao>
+    </RubricaAgregadora>
+    <RubricaAgregadora>
+      <Codigo>DTAS23</Codigo>
+      <Designacao>Aquisição de ativos financeiros</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+      <ResumoDaFuncao>= DTAS231</ResumoDaFuncao>
+      <Funcao>
+        <Elemento>
+          <Tipo>Rubrica</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>DTAS231</Codigo>
+          <Designacao>Aquisição de ativos financeiros</Designacao>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+      </Funcao>
+    </RubricaAgregadora>
+    <RubricaAgregadora>
+      <Codigo>DTAS24</Codigo>
+      <Designacao>Reembolsos de passivos financeiros</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+      <ResumoDaFuncao>= DTAS241</ResumoDaFuncao>
+      <Funcao>
+        <Elemento>
+          <Tipo>Rubrica</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>DTAS241</Codigo>
+          <Designacao>Reembolsos de passivos financeiros</Designacao>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+      </Funcao>
+    </RubricaAgregadora>
+    <RubricaAgregadora>
+      <Codigo>DTAS25</Codigo>
+      <Designacao>Outras despesas de capital</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+      <ResumoDaFuncao>= DTAS251</ResumoDaFuncao>
+      <Funcao>
+        <Elemento>
+          <Tipo>Rubrica</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>DTAS251</Codigo>
+          <Designacao>Outras despesas de capital</Designacao>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+      </Funcao>
+    </RubricaAgregadora>
+  </RubricasAgregadoras>
+  <Rubricas>
+    <Rubrica>
+      <Rubrica>DTAS111</Rubrica>
+      <Designacao>Remunerações certas e permanentes</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+    </Rubrica>
+    <Rubrica>
+      <Rubrica>DTAS112</Rubrica>
+      <Designacao>Abonos variáveis ou eventuais</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+    </Rubrica>
+    <Rubrica>
+      <Rubrica>DTAS121</Rubrica>
+      <Designacao>ADSE e outros da AP</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+    </Rubrica>
+    <Rubrica>
+      <Rubrica>DTAS122</Rubrica>
+      <Designacao>Outros  sectores fora da AP</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+    </Rubrica>
+    <Rubrica>
+      <Rubrica>DTAS131</Rubrica>
+      <Designacao>CGA</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+    </Rubrica>
+    <Rubrica>
+      <Rubrica>DTAS132</Rubrica>
+      <Designacao>Segurança social - Regime geral</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+    </Rubrica>
+    <Rubrica>
+      <Rubrica>DTAS133</Rubrica>
+      <Designacao>Outras</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+    </Rubrica>
+    <Rubrica>
+      <Rubrica>DTAS141</Rubrica>
+      <Designacao>SS - Outras</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+    </Rubrica>
+    <Rubrica>
+      <Rubrica>DTAS151</Rubrica>
+      <Designacao>Aquisições de bens e serviços</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+    </Rubrica>
+    <Rubrica>
+      <Rubrica>DTAS161</Rubrica>
+      <Designacao>Juros e outros encargos</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+    </Rubrica>
+    <Rubrica>
+      <Rubrica>DTAS171</Rubrica>
+      <Designacao>Administrações públicas</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+    </Rubrica>
+    <Rubrica>
+      <Rubrica>DTAS172</Rubrica>
+      <Designacao>Outras transferências correntes</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+    </Rubrica>
+    <Rubrica>
+      <Rubrica>DTAS181</Rubrica>
+      <Designacao>Subsídios</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+    </Rubrica>
+    <Rubrica>
+      <Rubrica>DTAS191</Rubrica>
+      <Designacao>Outras  despesas correntes</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+    </Rubrica>
+    <Rubrica>
+      <Rubrica>DTAS211</Rubrica>
+      <Designacao>Aquisições de bens de capital</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+    </Rubrica>
+    <Rubrica>
+      <Rubrica>DTAS221</Rubrica>
+      <Designacao>Administrações Públicas</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+    </Rubrica>
+    <Rubrica>
+      <Rubrica>DTAS222</Rubrica>
+      <Designacao>Outras transferências de capital</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+    </Rubrica>
+    <Rubrica>
+      <Rubrica>DTAS231</Rubrica>
+      <Designacao>Aquisição de ativos financeiros</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+    </Rubrica>
+    <Rubrica>
+      <Rubrica>DTAS241</Rubrica>
+      <Designacao>Reeembolsos de passivos financeiros</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+    </Rubrica>
+    <Rubrica>
+      <Rubrica>DTAS251</Rubrica>
+      <Designacao>Outras despesas de capital</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+    </Rubrica>
+  </Rubricas>
+</TabelaRubricas>

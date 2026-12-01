@@ -1,0 +1,99 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- Cópia de trabalho gerada por scripts/gerar_xsd_trabalho.py a partir de dados/NT2026/NT2026n1_01_BA.XSD (SHA-256 674d1f2a9b06bc43242d4f472014c207da82d7e7a5eeeeb6fde0f92a944b4a67). Correções: nenhuma. Não editar à mão. -->
+<xs:schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" attributeFormDefault="unqualified" elementFormDefault="qualified" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+	<xs:include schemaLocation="NT2026n1_01_TiposDadosS3CP.XSD"/>
+	<xs:include schemaLocation="NT2026n1_01_TiposDadosRubricas.XSD"/>
+	<!--
+		Proprietário: Entidade Orçamental
+		Projeto: S3CP
+		Versão: NT2026n1_01
+		Data da versão:2026/08/07
+		Observações:  
+	--> 
+	<xs:element name="BA">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="Cabecalho">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="Entidade" type="StringNIF" />
+							<!--Neste campo deverá constar o NIF da Entidade. -->
+							<xs:element name="Data" type="DataHora" />
+							<!--A data tem o seguinte formato AAAA-MM-DDThh:mm:ss-->
+							<xs:element name="Ano" type="Ano" />
+							<!--valor inteiro maior que 2010-->
+							<xs:element name="Periodicidade" type="PeriodicidadeBA" />
+							<!-- Consultar tabela de Periodicidade "Periodicidade.xml" -->
+							<xs:element name="Periodo" type="StringNum3" />
+							<!-- Consultar tabela de Periodos "Periodo.xml" -->
+							<xs:element name="PlanoContasLocal" type="xs:string" />
+							<xs:element name="DataAutorizacaoTribunalContas" type="DataHora" minOccurs="0" />
+							<!--Corresponde à data de aprovação, por parte do Tribunal de Contas, do pedido de justificação de remessa intempestiva da conta e tem o seguinte formato AAAA-MM-DDThh:mm:ss-->
+							<xs:element name="DataLimiteEntrega" type="DataHora" minOccurs="0" />
+							<!--Corresponde à data limite, aprovada pelo TC, de entrega da prestação anual de contas do ano N-1 e tem o seguinte formato AAAA-MM-DDThh:mm:ss-->
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="LstResumo" >
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="Resumo" minOccurs="4" maxOccurs="4">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="ID_Resumo" type="InteiroMaiorQueZero" />
+										<xs:element name="SaldosEMovimentos" type="RubricaBA" />
+										<xs:element name="Debito" type="DecimalS3CPPositivo" />
+										<xs:element name="Credito" type="DecimalS3CPPositivo" />
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+						</xs:sequence>      
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="Registos">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="Registo" maxOccurs="unbounded">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="ID_Registo" type="InteiroMaiorQueZero" />
+										<xs:element name="ContaLocal" type="StringContaLocal" />
+										<xs:element name="TipoMovimento" type="ValoresParaTipoMovimento" />              
+										<xs:element name="NIFEntidadeParceira" type="StringNIF" />
+										<xs:element name="TipoOrcamento" minOccurs="0" type="ValoresParaTipoOrcamento"/>
+										<xs:element name="Organica" minOccurs="0" type="StringAlfaNum9" />
+										<xs:element name="Funcional" type="StringNum3" />
+										<xs:element name="Programa" type="StringAlfaNum3" />
+										<xs:element name="Medida"  type="StringAlfaNum3" />
+										<xs:element name="FonteFinanciamento" type="StringAlfaNum3" />
+										<xs:element name="Economica"  type="StringAlfaNum10" />
+										<xs:element name="TipoEconomica"  type="StringMaiusculas1" />
+										<!-- D ou R respetivamente para Despesa ou Receita-->
+										<xs:element name="DescricaoEconomica" minOccurs="0" type="xs:string" />
+										<xs:element name="Atividade" type="StringNum3" />
+										<!--preencher com 000 caso não se aplique-->
+										<xs:element name="Projeto"  type="StringAlfaNum5" />
+										<!--preencher com 00000 caso não se aplique-->
+										<xs:element name="Regionalizacao" minOccurs="0" type="StringNum5" />
+										<xs:element name="DetalheResumo" minOccurs="4" maxOccurs="4">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="ID_DetalheResumo" type="InteiroMaiorQueZero" />
+													<xs:element name="ID_Registo" type="InteiroMaiorQueZero" />
+													<xs:element name="SaldosEMovimentos" type="RubricaBA" />
+													<!-- Consultar tabela de rubricas "RubricasBA.xml" -->
+													<xs:element name="Debito" type="DecimalS3CPPositivo" />
+													<xs:element name="Credito" type="DecimalS3CPPositivo" />
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>  
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

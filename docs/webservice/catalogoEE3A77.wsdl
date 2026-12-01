@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://unileotempuri.org/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" targetNamespace="http://unileotempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://unileotempuri.org/">
+      <s:element name="Submeter_Ficheiro">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="Ano" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="TipoFicheiro" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Periodo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="DesignacaoFicheiro" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Documento" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Submeter_FicheiroResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Submeter_FicheiroResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AuthUser" type="tns:AuthUser" />
+      <s:complexType name="AuthUser">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="UserName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+        </s:sequence>
+        <s:anyAttribute />
+      </s:complexType>
+      <s:element name="Obter_RelatorioDoFicheiroSubmetido">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="IdentificadorDoFicheiro" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Obter_RelatorioDoFicheiroSubmetidoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Obter_RelatorioDoFicheiroSubmetidoResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="Submeter_FicheiroSoapIn">
+    <wsdl:part name="parameters" element="tns:Submeter_Ficheiro" />
+  </wsdl:message>
+  <wsdl:message name="Submeter_FicheiroSoapOut">
+    <wsdl:part name="parameters" element="tns:Submeter_FicheiroResponse" />
+  </wsdl:message>
+  <wsdl:message name="Submeter_FicheiroAuthUser">
+    <wsdl:part name="AuthUser" element="tns:AuthUser" />
+  </wsdl:message>
+  <wsdl:message name="Obter_RelatorioDoFicheiroSubmetidoSoapIn">
+    <wsdl:part name="parameters" element="tns:Obter_RelatorioDoFicheiroSubmetido" />
+  </wsdl:message>
+  <wsdl:message name="Obter_RelatorioDoFicheiroSubmetidoSoapOut">
+    <wsdl:part name="parameters" element="tns:Obter_RelatorioDoFicheiroSubmetidoResponse" />
+  </wsdl:message>
+  <wsdl:message name="Obter_RelatorioDoFicheiroSubmetidoAuthUser">
+    <wsdl:part name="AuthUser" element="tns:AuthUser" />
+  </wsdl:message>
+  <wsdl:portType name="Catalogo_S3CP_EE3A77Soap">
+    <wsdl:operation name="Submeter_Ficheiro">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Projeto: S3CP&lt;br/&gt;
+                                   Versão: S3CP_IDC_WS_C1_V1.0.22.20240314_1242&lt;br/&gt;
+                                   TipoResultado: String&lt;br/&gt;
+                                   - Devolve &lt;br/&gt;
+                                   &amp;nbsp;&amp;nbsp;&amp;nbsp;Em caso de sucesso: &lt;br/&gt;
+                                   &amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;. Identificador do ficheiro submetido &lt;br/&gt;
+                                   &amp;nbsp;&amp;nbsp;&amp;nbsp;Em caso de insucesso: &lt;br/&gt;
+                                   &amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;. Erro: mensagem referente ao erro&lt;br/&gt;
+                                   Observações: &lt;br/&gt;
+                                   &amp;nbsp;&amp;nbsp;&amp;nbsp;- Pode submeter ficheiros compactados (ZIP)&lt;br/&gt;
+                                   &amp;nbsp;&amp;nbsp;&amp;nbsp;- Norma:&lt;br/&gt;
+                                   &amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;. O parâmetro 'DesignacaoFicheiro' deverá ter o nome (com a extensão .zip) do ficheiro xml nele contido&lt;br/&gt;
+                                   &amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;. Sugere-se que o procedimento de envio de ficheiros compactados seja efetuado quando o ficheiro a submeter ultrapasse os 10 MBytes&lt;br/&gt;</wsdl:documentation>
+      <wsdl:input message="tns:Submeter_FicheiroSoapIn" />
+      <wsdl:output message="tns:Submeter_FicheiroSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Obter_RelatorioDoFicheiroSubmetido">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Projeto: S3CP &lt;br/&gt;
+                                   Versão: S3CP_IDC_WS_C1_V1.0.22.20240314_1242&lt;br/&gt;
+                                   TipoResultado: DataSet&lt;br/&gt;
+                                   - Devolve uma tabela com as seguintes colunas: &lt;br/&gt;
+                                   &amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;. Resultado, EstadoDoFicheiro, NomeDoFicheiro, Relatorio, Mensagem &lt;br/&gt;&lt;br/&gt;
+                                   &amp;nbsp;&amp;nbsp;- Colunas respeitante ao pedido:&lt;br/&gt;
+                                   &amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;. Resultado (1/0 - Sucesso/Insucesso na obtenção da informação)&lt;br/&gt;
+                                   &amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;. Mensagem  (Detalhe do erro)&lt;br/&gt;&lt;br/&gt;
+                                   &amp;nbsp;&amp;nbsp;- Colunas respeitante à informação do ficheiro submetido:&lt;br/&gt;
+                                   &amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;. EstadoDoFicheiro&lt;br/&gt;
+                                   &amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;. NomeDoFicheiro&lt;br/&gt;
+                                   &amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;. Relatorio  (formato xml)&lt;br/&gt;
+                                   Observações: </wsdl:documentation>
+      <wsdl:input message="tns:Obter_RelatorioDoFicheiroSubmetidoSoapIn" />
+      <wsdl:output message="tns:Obter_RelatorioDoFicheiroSubmetidoSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="Catalogo_S3CP_EE3A77Soap" type="tns:Catalogo_S3CP_EE3A77Soap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="Submeter_Ficheiro">
+      <soap:operation soapAction="http://unileotempuri.org/Submeter_Ficheiro" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:Submeter_FicheiroAuthUser" part="AuthUser" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Obter_RelatorioDoFicheiroSubmetido">
+      <soap:operation soapAction="http://unileotempuri.org/Obter_RelatorioDoFicheiroSubmetido" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:Obter_RelatorioDoFicheiroSubmetidoAuthUser" part="AuthUser" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="Catalogo_S3CP_EE3A77Soap12" type="tns:Catalogo_S3CP_EE3A77Soap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="Submeter_Ficheiro">
+      <soap12:operation soapAction="http://unileotempuri.org/Submeter_Ficheiro" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:Submeter_FicheiroAuthUser" part="AuthUser" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Obter_RelatorioDoFicheiroSubmetido">
+      <soap12:operation soapAction="http://unileotempuri.org/Obter_RelatorioDoFicheiroSubmetido" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:Obter_RelatorioDoFicheiroSubmetidoAuthUser" part="AuthUser" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="Catalogo_S3CP_EE3A77">
+    <wsdl:port name="Catalogo_S3CP_EE3A77Soap" binding="tns:Catalogo_S3CP_EE3A77Soap">
+      <soap:address location="http://ws.s3cp.unileo.gov.pt/catalogoEE3A77.asmx" />
+    </wsdl:port>
+    <wsdl:port name="Catalogo_S3CP_EE3A77Soap12" binding="tns:Catalogo_S3CP_EE3A77Soap12">
+      <soap12:address location="http://ws.s3cp.unileo.gov.pt/catalogoEE3A77.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

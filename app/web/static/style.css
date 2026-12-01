@@ -1,0 +1,252 @@
+/* Excerto do style.css do DKPI (C:\Dev\EDIA\DKPI\static\style.css, v3.1), copiado e reduzido ao que a
+   interface da Fase 1 usa. Os tokens, a tipografia e os componentes são os do DKPI (DESIGN-SYSTEM.md);
+   nenhum valor de cor foi alterado. Só o tema claro. Os tipos de letra são locais (fonts/). */
+
+@import "fonts/fontes.css";
+
+:root {
+  --edia-marinho:    #0E2A47;
+  --edia-azul:       #2E86C1;
+  --edia-agua-clara: #4FA9C0;
+  --edia-verde:      #4C9A3F;
+  --edia-terra:      #9C5028;
+
+  --paper: #F1F4F6;
+  --card:  #FFF;
+  --ink:   #1F2429;
+  --ink2:  #3F4A52;
+  --muted: #646D75;
+  --line:  #D5DBE0;
+  --line2: #E6EAEE;
+
+  --acao:        #2574A9;
+  --acao-tinta:  #FFFFFF;
+  --acao-hover:  var(--edia-marinho);
+  --bom-texto:   #3B7831;
+  --mau-texto:   var(--edia-terra);
+  --tinta-forte: var(--edia-marinho);
+
+  --raio:        6px;
+  --raio-cartao: 12px;
+  --sombra-1: 0 1px 3px rgba(14, 42, 71, .05), 0 1px 2px rgba(14, 42, 71, .03);
+  --superficie-2: #F7F9FB;
+  --terracota-claro: #FAEDE4; /* edição manual (DKPI, selo de proveniência) */
+
+  color-scheme: light;
+  --topo:  #0E2A47;
+  --campo: #FFF;
+  --campo-linha: var(--line);
+}
+
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 13.5px/1.45 "Public Sans", "Open Sans", "Segoe UI", system-ui, sans-serif;
+  display: flex; flex-direction: column; min-height: 100vh;
+}
+h1, h2, h3, header, nav, .eyebrow {
+  font-family: Manrope, Poppins, "Segoe UI", system-ui, sans-serif;
+  letter-spacing: -.01em;
+}
+.mono, pre {
+  font-family: "IBM Plex Mono", "Cascadia Mono", Consolas, monospace;
+}
+.tabela td.num {
+  font-family: Manrope, "Public Sans", "Segoe UI", system-ui, sans-serif;
+  font-weight: 500; letter-spacing: 0;
+}
+
+h1, h2 { margin: 0 0 .2rem; font-size: 1rem; letter-spacing: -.01em; }
+h1 { font-size: 1.15rem; }
+.sub { color: var(--muted); font-size: .78rem; margin: 0 0 .5rem; }
+.erro { color: var(--mau-texto); font-size: .78rem; }
+.espaco { flex: 1; }
+
+.eyebrow, .tabela th {
+  font-size: .6875rem; font-weight: 600; letter-spacing: .07em;
+  text-transform: uppercase; color: var(--muted);
+}
+
+:focus-visible { outline: 2px solid var(--acao); outline-offset: 2px; }
+
+a { color: var(--acao); }
+
+/* ─────────── cabeçalho institucional ─────────── */
+
+header {
+  display: flex; align-items: center; gap: .8rem;
+  background: var(--topo); color: #fff;
+  padding: 0 1rem; height: 3.5rem; flex: none;
+}
+header .identidade { display: flex; flex-direction: column; line-height: 1.2; }
+header .identidade .eyebrow { color: var(--edia-agua-clara); font-size: .6875rem; }
+.marca {
+  background: #fff; padding: .25rem .45rem; border-radius: 3px;
+  display: flex; align-items: center;
+}
+header .logo { height: 24px; width: auto; display: block; }
+header strong { letter-spacing: .06em; font-size: .88rem; }
+header .sub { color: rgba(255, 255, 255, .7); margin: 0; }
+header nav { display: flex; gap: .9rem; margin-left: .6rem; font-size: .8rem; }
+header nav a { color: #fff; text-decoration: none; opacity: .85; }
+header nav a:hover { opacity: 1; text-decoration: underline; }
+header .sessao { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.2; }
+header .sessao strong { font-size: .8rem; }
+
+.canal {
+  height: 4px; flex: none;
+  background-color: var(--edia-marinho);
+  background-image: repeating-linear-gradient(90deg,
+    var(--edia-agua-clara) 0px, var(--edia-agua-clara) 20px,
+    rgba(79, 169, 192, 0) 20px, rgba(79, 169, 192, 0) 34px);
+}
+
+/* ─────────── rodapé ─────────── */
+
+.edia-rodape {
+  margin-top: auto; background: var(--edia-marinho); color: rgba(255, 255, 255, .62);
+  padding: .55rem 1rem; font-size: .72rem;
+  display: flex; gap: 1rem; flex-wrap: wrap; align-items: center;
+}
+.edia-rodape .espaco { flex: 1; }
+
+/* ─────────── vista e cartão ─────────── */
+
+.vista {
+  padding: .9rem; max-width: 1100px; margin: 0 auto; width: 100%;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem;
+  box-sizing: border-box;
+}
+.cartao {
+  background: var(--card); border: 1px solid var(--line2);
+  border-radius: var(--raio-cartao); padding: .8rem .9rem;
+  box-shadow: var(--sombra-1);
+}
+.linha { display: flex; flex-wrap: wrap; gap: .55rem; align-items: center; }
+
+/* ─────────── botões ─────────── */
+
+button {
+  font: inherit;
+  font-family: Manrope, Poppins, "Segoe UI", system-ui, sans-serif;
+  font-weight: 600;
+  padding: .32rem .8rem; border: 1px solid transparent;
+  border-radius: var(--raio); background: var(--acao); color: var(--acao-tinta);
+  cursor: pointer;
+}
+button:hover:not(:disabled) { background: var(--acao-hover); box-shadow: var(--sombra-1); }
+button:disabled { opacity: .4; cursor: not-allowed; }
+button.ligeiro {
+  background: transparent; color: var(--acao);
+  border: 1.5px solid var(--acao);
+}
+button.ligeiro:hover:not(:disabled) { background: var(--line2); color: var(--tinta-forte); }
+
+.aviso {
+  background: #FAEDE4; border: 1px solid #E8CDB8; border-radius: var(--raio);
+  padding: .5rem .7rem; font-size: .85rem; margin: .8rem 0 0; color: #6E3A1C;
+}
+
+/* ─────────── tabelas ─────────── */
+
+.tabela { width: 100%; border-collapse: collapse; margin-top: .6rem; font-size: .8rem; line-height: 1.3; }
+.tabela th, .tabela td { text-align: left; padding: .15rem .4rem; border-bottom: 1px solid var(--line2); }
+.tabela th { border-bottom-color: var(--line); background: var(--superficie-2); }
+.tabela td.num, .tabela th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.tabela-envolve { overflow-x: auto; position: relative; }
+
+/* ─────────── selos de estado ─────────── */
+
+.selo-estado {
+  display: inline-flex; align-items: center; gap: .4rem;
+  padding: .22rem .65rem; border: 1px solid; border-radius: 9999px;
+  font-family: Manrope, Poppins, "Segoe UI", system-ui, sans-serif;
+  font-size: .75rem; font-weight: 600; white-space: nowrap;
+}
+.selo-estado i { width: 7px; height: 7px; flex: none; border-radius: 9999px; background: currentColor; }
+.selo-estado.ok      { color: var(--bom-texto); background: #EEF5EF; border-color: #C3DCC8; }
+.selo-estado.parcial { color: var(--mau-texto); background: #FAEDE4; border-color: #EAD3C2; }
+.selo-estado.neutro  { color: var(--ink2); background: var(--superficie-2); border-color: var(--line); }
+.selo-estado.erro    { color: #fff; background: var(--edia-terra); border-color: var(--edia-terra); }
+.selo-estado.erro i  { background: #fff; }
+
+@media (max-width: 640px) {
+  header { padding: 0 .6rem; gap: .5rem; }
+  .vista { padding: .6rem; }
+}
+
+/* Relatório: regras de conteúdo (Fase 2) */
+h3 { font-size: .9rem; margin: 1rem 0 .2rem; }
+details { margin-top: .8rem; }
+details > summary { cursor: pointer; font-weight: 600; font-size: .9rem; }
+
+/* ─────────── catálogo de regras e filtros ─────────── */
+
+.filtros { display: flex; flex-wrap: wrap; gap: .7rem; align-items: flex-end; margin-top: .6rem; }
+.filtros label { display: flex; flex-direction: column; gap: .15rem; font-size: .72rem; color: var(--muted); }
+.filtros select { font: inherit; font-size: .8rem; padding: .2rem .3rem; }
+.tabela-catalogo td { vertical-align: top; }
+.tabela-catalogo td:nth-child(4) { min-width: 22rem; }
+
+/* ─────────── formulário de correção (Fase 4): a grelha não tem componente no DKPI e usa os mesmos tokens ─────────── */
+
+[hidden] { display: none !important; }
+.vista.larga { max-width: none; }
+
+label textarea {
+  font: inherit; padding: .28rem .45rem; border: 1px solid var(--campo-linha);
+  border-radius: var(--raio); background: var(--campo); color: var(--ink); resize: vertical; width: 100%;
+  box-sizing: border-box;
+}
+input:focus, textarea:focus {
+  outline: 3px solid rgba(46, 134, 193, .28); outline-offset: 0; border-color: var(--edia-azul);
+}
+.acoes { margin-top: .6rem; }
+
+.grelha-envolve { max-height: 72vh; overflow: auto; }
+.grelha { --larg-f1: 8.5rem; --larg-f2: 7.5rem; --larg-f3: 16rem; --alt-cab: 1.9rem;
+  border-collapse: separate; border-spacing: 0; margin-top: 0; width: max-content; min-width: 100%; }
+.grelha th, .grelha td { border-bottom: 1px solid var(--line2); vertical-align: top; background: var(--card); }
+.grelha thead th { position: sticky; top: 0; z-index: 3; background: var(--superficie-2); border-bottom-color: var(--line); }
+.grelha thead tr:nth-child(2) th { top: var(--alt-cab); }
+.grelha th.grupo { text-align: center; }
+.grelha th.sub2 { font-weight: 500; text-transform: none; letter-spacing: 0; white-space: nowrap; }
+.grelha td.num, .grelha th.num { min-width: 7.8rem; }
+
+/* as três primeiras colunas ficam fixas à esquerda */
+.grelha .fixa { position: sticky; z-index: 2; box-sizing: border-box; }
+.grelha thead .fixa { z-index: 4; }
+.grelha .f1 { left: 0; width: var(--larg-f1); min-width: var(--larg-f1); max-width: var(--larg-f1); }
+.grelha .f2 { left: var(--larg-f1); width: var(--larg-f2); min-width: var(--larg-f2); max-width: var(--larg-f2); }
+.grelha .f3 { left: calc(var(--larg-f1) + var(--larg-f2)); width: var(--larg-f3); min-width: var(--larg-f3);
+  max-width: var(--larg-f3); border-right: 1px solid var(--line); }
+
+/* sem a coluna da classificação económica, as outras duas ficam encostadas à esquerda */
+.grelha.sem-f1 .f2 { left: 0; }
+.grelha.sem-f1 .f3 { left: var(--larg-f2); }
+
+.grelha tr.linha-macro td, .grelha tr.linha-agregadora td, .grelha tr.linha-agregadora_rubrica td.f3,
+.grelha tr.linha-agregadora_rubrica td.f2, .grelha tr.linha-soma td {
+  font-weight: 700; color: var(--tinta-forte);
+}
+.grelha tr.linha-macro td { background: var(--superficie-2); }
+.grelha tr.linha-titulo td { font-style: italic; color: var(--ink2); }
+.grelha tr.linha-soma td { border-top: 2px solid var(--line); background: var(--superficie-2); }
+
+.grelha td.calculada { background: var(--superficie-2); }
+.grelha td.difere, .tabela td.difere { background: var(--terracota-claro); }
+.grelha td.editavel { background: var(--card); }
+.grelha td.leitura { background: var(--card); color: var(--ink2); }
+.grelha td.editavel.difere { background: var(--terracota-claro); }
+
+.grelha input.valor {
+  width: 7.2rem; box-sizing: border-box; text-align: right; padding: .15rem .3rem;
+  font-family: Manrope, "Public Sans", "Segoe UI", system-ui, sans-serif; font-variant-numeric: tabular-nums;
+}
+.grelha input.valor[aria-invalid="true"] { border-color: var(--edia-terra); }
+
+.sap-nota { display: none; color: var(--muted); font-size: .7rem; font-weight: 400; }
+.difere .sap-nota { display: block; }
+.repor { display: none; margin-top: .15rem; padding: .05rem .4rem; font-size: .68rem; }
+.js .difere .repor { display: inline-block; }
+.erro-celula:empty { display: none; }
+.erro-celula { max-width: 7.2rem; margin-left: auto; text-align: left; font-weight: 400; white-space: normal; }

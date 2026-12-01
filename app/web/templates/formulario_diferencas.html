@@ -1,0 +1,23 @@
+{# Fragmento: valor do SAP e valor corrigido, lado a lado, para todas as células que diferem. #}
+{% if diferencas %}
+<div class="tabela-envolve">
+  <table class="tabela">
+    <thead>
+      <tr><th>Código</th><th>Designação</th><th>Coluna</th><th class="num">SAP</th><th class="num">Corrigido</th></tr>
+    </thead>
+    <tbody>
+      {% for d in diferencas %}
+      <tr>
+        <td class="mono">{{ d.codigo }}</td>
+        <td>{{ d.designacao }}</td>
+        <td>{{ d.coluna }}</td>
+        <td class="num">{{ d.sap }}</td>
+        <td class="num difere">{{ d.atual }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<p class="sub">Sem diferenças face ao SAP.</p>
+{% endif %}

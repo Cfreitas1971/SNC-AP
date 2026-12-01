@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block titulo %}Catálogo de regras{% endblock %}
+{% block conteudo %}
+<section class="cartao">
+  <h1>Catálogo de regras de validação</h1>
+  <p class="sub">As regras do documento de regras de validação da norma, com a transcrição literal do texto, o tipo de mensagem (e a origem), o nível em que se verificam e se a aplicação as implementa. Uma regra «não implementada» aparece nos relatórios como «não verificada pela aplicação», nunca como «passou».</p>
+
+  <form method="get" action="/catalogo" class="filtros">
+    <label>Norma
+      <select name="perfil">
+        {% for p in perfis %}<option value="{{ p }}"{% if p == perfil %} selected{% endif %}>{{ p }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Ficheiro
+      <select name="ficheiro">
+        <option value="">todos</option>
+        {% for valor, rotulo in ficheiros %}<option value="{{ valor }}"{% if valor == ficheiro %} selected{% endif %}>{{ rotulo }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Nível
+      <select name="nivel">
+        <option value="">todos</option>
+        {% for n in niveis %}<option value="{{ n }}"{% if n == nivel %} selected{% endif %}>{{ n }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Implementação
+      <select name="implementacao">
+        <option value="">todas</option>
+        {% for valor, rotulo in implementacoes %}<option value="{{ valor }}"{% if valor == implementacao %} selected{% endif %}>{{ rotulo }}</option>{% endfor %}
+      </select>
+    </label>
+    <button type="submit">Filtrar</button>
+    <a href="/catalogo?perfil={{ perfil }}">Limpar filtros</a>
+  </form>
+</section>
+
+{% if not vista %}
+<section class="cartao">
+  <p class="aviso">O catálogo deste perfil ainda não existe (etapa E4).</p>
+</section>
+{% else %}
+<section class="cartao">
+  <h2>{{ vista.linhas | length }} regras (de {{ vista.total }}) · catálogo {{ perfil }} (versão SHA-256 {{ sha256 }})</h2>
+  <div class="tabela-envolve">
+    <table class="tabela tabela-catalogo">
+      <thead>
+        <tr>
+          <th>Código</th><th>Ficheiro</th><th class="num">Pág.</th><th>Descrição</th><th>Estado</th>
+          <th>Tipo de mensagem</th><th>Nível</th><th>Implementação</th><th>Motivo</th><th>Notas</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in vista.linhas %}
+        <tr id="catalogo-{{ r.codigo }}">
+          <td class="mono">{{ r.codigo }}</td>
+          <td>{{ r.ficheiro }}</td>
+          <td class="num">{{ r.pagina }}</td>
+          <td>{{ r.descricao }}{% if r.e_resumo %} <span class="sub">(resumo)</span>{% endif %}</td>
+          <td>{{ r.estado }}</td>
+          <td>{{ r.tipo }}</td>
+          <td>{{ r.nivel }}</td>
+          <td>{{ r.implementacao }}</td>
+          <td>{{ r.motivo }}</td>
+          <td>{{ r.notas }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

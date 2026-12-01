@@ -1,0 +1,109 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- Cópia de trabalho gerada por scripts/gerar_xsd_trabalho.py a partir de dados/NT2017/NT2017n1_01_DOREC.XSD (SHA-256 2cbd012ad7cf500512dd2d1ce7c9510fc06e28f632cc06e1b8463dedf140825b). Correções: P1 ×2, P2 ×2, P7 ×3. Não editar à mão. -->
+<xs:schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" attributeFormDefault="unqualified" elementFormDefault="qualified" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+	<xs:include schemaLocation="NT2017n1_01_TiposDadosS3CP.xsd"/>
+	<xs:include schemaLocation="NT2017n1_01_TiposDadosRubricas.xsd"/>
+	<!--
+Proprietário: UNILEO
+Projeto: S3CP
+Versão: 1.5.1
+Data da versão:2019/03/29
+Observações:  
+--> 
+	<xs:element name="DOREC">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="Cabecalho">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="Entidade" type="StringNIF" />
+							<!--Neste campo deverá constar o NIF da Entidade. -->
+							<xs:element name="Data" type="DataHora" />
+							<!--A data tem o seguinte formato AAAA-MM-DDThh:mm:ss-->
+							<xs:element name="Ano" type="Ano" />
+							<!--valor inteiro maior que 2010-->
+							<xs:element name="Periodicidade" type="PeriodicidadeDOREC" />
+							<!-- Consultar tabela de Periodicidade "Periodicidade.xml" -->
+							<xs:element name="Periodo" type="StringNum3" />
+							<!-- Consultar tabela de Periodos "Periodo.xml" -->
+							<xs:element name="PlanoContasLocal" type="ValoresParaPlanoContasLocal" />
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="Resumo">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="ResumoPorTipoDespesaReceita" maxOccurs="unbounded">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="ID_ResumoPorTipoDespesaReceita" type="InteiroMaiorQueZero" />
+										<xs:element name="TipoReceitaDespesa" type="xs:integer" />
+										<!-- Consultar tabela de Tipos de Receita ou Despesa "TipoReceitaDespesa.xml" -->
+										<xs:element name="TotalPrevisoesCorrigidas" type="DecimalS3CP" />
+										<xs:element name="TotalPrevisoesPorLiquidar" type="DecimalS3CP" />
+										<xs:element name="TotalReceitasPorCobrarDePeriodosAnteriores" type="DecimalS3CP" />
+										<xs:element name="TotalReceitasLiquidadas" type="DecimalS3CP" />
+										<xs:element name="TotalLiquidacoesAnuladas" type="DecimalS3CP" />
+										<xs:element name="TotalReceitasCobradasBrutas" type="DecimalS3CP" />
+										<xs:element name="TotalReembolsosRestituicoesEmitidos" type="DecimalS3CP" />
+										<xs:element name="TotalReembolsosRestituicoesPagos" type="DecimalS3CP" />
+										<xs:element name="TotalReceitasCobradasLiquidasDePeriodosAnteriores" type="DecimalS3CP" />
+										<xs:element name="TotalReceitasCobradasLiquidasDoPeriodoCorrente" type="DecimalS3CP" />
+										<xs:element name="TotalGeralReceitasCobradasLiquidas" type="DecimalS3CP" />
+										<xs:element name="TotalRecebimentosDiferidos"  minOccurs="0" type="DecimalS3CP" />
+										<!-- (A) Este campo será retirado do schema, assim que termine o reporte de 2018; -->
+										<xs:element name="TotalReceitasPorCobrarFinalDoPeriodo" type="DecimalS3CP" />
+										<xs:element name="TotalLiquidacoesDePeriodosFuturosAnoNmais1" type="DecimalS3CP" />
+										<xs:element name="TotalLiquidacoesDePeriodosFuturosAnoNmais2" type="DecimalS3CP" />
+										<xs:element name="TotalLiquidacoesDePeriodosFuturosAnoNmais3" type="DecimalS3CP" />
+										<xs:element name="TotalLiquidacoesDePeriodosFuturosAnoNmais4" type="DecimalS3CP" />
+										<xs:element name="TotalLiquidacoesDePeriodosFuturosAnosSeguintes" type="DecimalS3CP" />
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="Registos">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="Registo" maxOccurs="unbounded">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="ID_Registo" type="InteiroMaiorQueZero" />
+										<xs:element name="TipoOrcamento" type="ValoresParaTipoOrcamento" />
+										<xs:element name="Programa" type="StringAlfaNum3" />
+										<xs:element name="Medida"  type="StringAlfaNum3" />
+										<xs:element name="FonteFinanciamento" type="StringAlfaNum3" />
+										<xs:element name="Economica"  type="StringAlfaNum10" />
+										<xs:element name="TipoReceitaDespesa" type="xs:integer" />
+										<!-- Consultar tabela de Tipos de Receita "TipoReceitaDespesa.xml" -->
+										<xs:element name="PrevisoesCorrigidas" type="DecimalS3CP" />
+										<xs:element name="PrevisoesPorLiquidar" type="DecimalS3CP" />
+										<xs:element name="ReceitasPorCobrarDePeriodosAnteriores" type="DecimalS3CP" />
+										<xs:element name="ReceitasLiquidadas" type="DecimalS3CP" />
+										<xs:element name="LiquidacoesAnuladas" type="DecimalS3CP" />
+										<xs:element name="ReceitasCobradasBrutas" type="DecimalS3CP" />
+										<xs:element name="ReembolsosRestituicoesEmitidos" type="DecimalS3CP" />
+										<xs:element name="ReembolsosRestituicoesPagos" type="DecimalS3CP" />
+										<xs:element name="ReceitasCobradasLiquidasDePeriodosAnteriores" type="DecimalS3CP" />
+										<xs:element name="ReceitasCobradasLiquidasDoPeriodoCorrente" type="DecimalS3CP" />
+										<xs:element name="ReceitasCobradasLiquidasTotal" type="DecimalS3CP" />
+										<xs:element name="RecebimentosDiferidos"  minOccurs="0" type="DecimalS3CP" />
+										<!-- (A) Este campo será retirado do schema, assim que termine o reporte de 2018; -->
+										<xs:element name="ReceitasPorCobrarFinalDoPeriodo" type="DecimalS3CP" />
+										<xs:element name="LiquidacoesDePeriodosFuturosAnoNmais1" type="DecimalS3CP" />
+										<xs:element name="LiquidacoesDePeriodosFuturosAnoNmais2" type="DecimalS3CP" />
+										<xs:element name="LiquidacoesDePeriodosFuturosAnoNmais3" type="DecimalS3CP" />
+										<xs:element name="LiquidacoesDePeriodosFuturosAnoNmais4" type="DecimalS3CP" />
+										<xs:element name="LiquidacoesDePeriodosFuturosAnosSeguintes" type="DecimalS3CP" />
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

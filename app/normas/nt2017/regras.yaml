@@ -1,0 +1,2985 @@
+# Catálogo das regras de validação do NT2017 (T2.3; PLANO 5.1, E2).
+#
+# Origem: "S3CP - Regras de validação aplicadas às estruturas de recolha de informação orçamental e
+# económico-financeira", versão 1.4, de 17-07-2019 (dados/NT2017/NT2017n1_UniLEO_S3CP_Regras_Validacao.pdf);
+# os resumos vêm da leitura L4 (Anexo A); os tipos de mensagem, do documento de 2026 (leitura L2, Anexo).
+# Um registo por código, pela ordem do documento; AI, AFT e PI vêm desdobrados (D-22).
+#
+# Mantido à mão; a transcrição literal vem do PDF. Onde a `descricao` está vazia e
+# `descricao_transcrita` é falso, o relatório mostra o resumo (A-18).
+#
+# Valores por omissão (as chaves omitidas valem): descricao "", descricao_transcrita false, estado_literal "",
+# vigencia/desativada_desde/nivel_secundario/cruza_com/tabela_fonte/lote/parte_nao_verificada/motivo nulos,
+# periodos "todos", aplicabilidade "todas", notas "".
+#
+# `tabela_fonte`: um nome, ou uma lista quando a regra consulta mais de uma tabela (E-103).
+
+regras:
+- codigo: VG-000
+  ficheiro: todos
+  pagina: 5
+  resumo: Qualquer erro de estrutura do ficheiro, antes de validado o conteúdo; a mensagem varia com o erro
+  descricao: Representa qualquer erro de estrutura que os ficheiros tenham (antes de ser validado o conteúdo), sendo que a mensagem emitida no relatório pode ser diferente, dependendo dos erros de estrutura envolvidos.
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: 'documento 2017, VG-013 (informação que não cumpre a forma ou o conteúdo é rejeitada)'}
+  nivel: XSD
+  implementacao: nivel_2
+- codigo: VG-001
+  ficheiro: todos
+  pagina: 5
+  resumo: Usar as classificações orçamentais vigentes em cada período, conforme o subsetor
+  descricao: "Devem ser utilizadas as classificações orçamentais vigentes em cada período, tendo em consideração as especificidades de cada subsetor (administração central, local, regional e segurança social)."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: NA, origem: 'documento 2017 e documento 2026: as VG não têm tipo de mensagem'}
+  nivel: EXT
+  implementacao: nao
+- codigo: VG-002
+  ficheiro: todos
+  pagina: 5
+  resumo: Plano de Contas Local só admite SNC-AP ou IAS/IFRS
+  descricao: "Os valores possíveis para o Plano de Contas Local são: SNC-AP, IAS/IFRS"
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: 'documento 2017, VG-013 (informação que não cumpre a forma ou o conteúdo é rejeitada)'}
+  nivel: D
+  tabela_fonte: NT2017n1_PlanosContas.xml
+  implementacao: nivel_3
+  lote: 2
+- codigo: VG-003
+  ficheiro: todos
+  pagina: 5
+  resumo: Entidades parceiras têm de constar da lista de entidades parceiras das Administrações Públicas, identificadas por NIF
+  descricao: "As entidades parceiras a serem utilizadas por cada uma das entidades prestadoras de informação, seja pertencente à Administração Central, Local, Regional ou subsetor da Segurança Social, devem constar da lista de entidades parceiras das Administrações Públicas (a entidade parceira deve ser identificada através de NIF)"
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: NA, origem: 'documento 2017 e documento 2026: as VG não têm tipo de mensagem'}
+  nivel: EXT
+  implementacao: nao
+- codigo: VG-004
+  ficheiro: todos
+  pagina: 5
+  resumo: Não se submete informação de semanas, meses ou trimestres superiores ao período objeto de submissão
+  descricao: "Não é possível ser submetida informação referente a semanas/meses/trimestres superiores ao período objeto de submissão."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: NA, origem: 'documento 2017 e documento 2026: as VG não têm tipo de mensagem'}
+  nivel: PROC
+  implementacao: nao
+- codigo: VG-005
+  ficheiro: todos
+  pagina: 5
+  resumo: A entidade do cabeçalho é validada contra o ficheiro de Entidades do período
+  descricao: "A validação da entidade prestadora de informação, e que consta no cabeçalho dos ficheiros objeto de envio ao S3CP, é efetuada tendo em consideração o ficheiro de Entidades para o período em causa."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: NA, origem: 'documento 2017 e documento 2026: as VG não têm tipo de mensagem'}
+  nivel: EXT
+  implementacao: nao
+- codigo: VG-006
+  ficheiro: todos
+  pagina: 5
+  resumo: Autenticação e acessos pelo portal SIGFinP
+  descricao: "As autenticações e acessos das entidades são efetuados no portal SIGFinP (de que o S3CP é parte integrante)."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: NA, origem: 'documento 2017 e documento 2026: as VG não têm tipo de mensagem'}
+  nivel: PROC
+  implementacao: nao
+- codigo: VG-007
+  ficheiro: todos
+  pagina: 5
+  resumo: A informação é submetida no S3CP
+  descricao: "A informação a enviar deve ser submetida no S3CP (Sistema Central de Contabilidade e Contas Públicas)."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: NA, origem: 'documento 2017 e documento 2026: as VG não têm tipo de mensagem'}
+  nivel: PROC
+  implementacao: nao
+- codigo: VG-008
+  ficheiro: todos
+  pagina: 5
+  resumo: A informação abrange as estruturas do ponto 11 da NT 1; a estrutura técnica está nos elementos complementares
+  descricao: "A informação a ser enviada deve abranger as estruturas de recolha definidas no ponto 11 da Norma Técnica nº 1 da UniLEO. A especificação da estrutura técnica de recolha da informação está definida nos elementos complementares da referida Norma Técnica nº 1."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: NA, origem: 'documento 2017 e documento 2026: as VG não têm tipo de mensagem'}
+  nivel: PROC
+  implementacao: nao
+- codigo: VG-009
+  ficheiro: todos
+  pagina: 5
+  resumo: A periodicidade respeita a NT 1
+  descricao: A periodicidade da informação a enviar deve respeitar o definido na Norma Técnica nº 1 da UniLEO.
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: 'documento 2017, VG-013 (informação que não cumpre a forma ou o conteúdo é rejeitada)'}
+  nivel: D
+  tabela_fonte: [NT2017n1_Periodicidade.xml, NT2017n1_TiposFicheiros.xml]
+  implementacao: nivel_1
+  notas: 'Tabelas fonte: Periodicidade e TiposFicheiros.'
+- codigo: VG-010
+  ficheiro: todos
+  pagina: 5
+  resumo: Envio no mês seguinte ao mês ou trimestre; CPLC no início de cada ano e sempre que necessário; semanal na semana seguinte
+  descricao: "A informação deve ser enviada no mês seguinte ao mês/trimestre a que se refere, nos termos da Norma Técnica nº 1 da UniLEO, excetuando-se a informação do CPLC que deve ser enviada obrigatoriamente no início de cada ano e, ao longo do ano, sempre que necessário. No que diz respeito ao prazo de envio de informação semanal (orçamental), a mesma deve ser enviada na semana seguinte à semana a que diz respeito, nos termos da Norma Técnica nº 1 da UniLEO."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: NA, origem: 'documento 2017 e documento 2026: as VG não têm tipo de mensagem'}
+  nivel: PROC
+  implementacao: nao
+- codigo: VG-011
+  ficheiro: todos
+  pagina: 5
+  resumo: O mês ou trimestre abre no dia 1 do mês seguinte; submete-se enquanto estiver aberto; no fim do prazo conta o envio com data e hora mais recente
+  descricao: "A abertura do mês/trimestre ocorre no dia 1 do mês seguinte àquele a que se refere a informação. Para o mesmo mês/trimestre, é possível submeter a informação enquanto o mesmo se encontrar aberto. No caso de existirem vários envios de informação orçamental e financeira para o mesmo mês/trimestre, no fim do prazo de entrega será considerada, para processamento, a informação com data/hora mais recente, sendo a restante informação ignorada. No que diz respeito à informação semanal (orçamental), caso existam vários envios para a mesma semana, será também considerada a informação mais recente."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: NA, origem: 'documento 2017 e documento 2026: as VG não têm tipo de mensagem'}
+  nivel: PROC
+  implementacao: nao
+- codigo: VG-012
+  ficheiro: todos
+  pagina: 5
+  resumo: Envio fora do prazo legal só após autorização do coordenador da UniLEO
+  descricao: "O envio de informação semanal, mensal e trimestral identificada na Norma Técnica nº 1 da UniLEO, fora do prazo legal, só é admissível após autorização do coordenador da UniLEO."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: NA, origem: 'documento 2017 e documento 2026: as VG não têm tipo de mensagem'}
+  nivel: PROC
+  implementacao: nao
+- codigo: VG-013
+  ficheiro: todos
+  pagina: 5
+  resumo: Informação que não cumpra a forma ou o conteúdo é rejeitada; a entidade corrige e reenvia
+  descricao: "Caso a informação não cumpra, na forma e/ou no conteúdo, as regras descritas na Norma Técnica nº 1 das UniLEO, será rejeitada no S3CP, devendo a entidade que a submeteu proceder à sua correção e posterior reenvio."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: NA, origem: 'documento 2017 e documento 2026: as VG não têm tipo de mensagem'}
+  nivel: PROC
+  implementacao: nao
+- codigo: VG-014
+  ficheiro: todos
+  pagina: 5
+  resumo: A informação é validada na integração e o resultado fica disponível para consulta
+  descricao: "A informação orçamental e financeira prevista nas estruturas de recolha será objeto de validação aquando da integração no S3CP, ficando o resultado das mesmas disponível para consulta por parte da entidade prestadora de informação."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: NA, origem: 'documento 2017 e documento 2026: as VG não têm tipo de mensagem'}
+  nivel: PROC
+  implementacao: nao
+- codigo: VG-015
+  ficheiro: todos
+  pagina: 5
+  resumo: Cada ficheiro só tem informação acumulada de uma semana, mês ou trimestre e de uma entidade
+  descricao: "Cada ficheiro de recolha de informação só deve conter informação acumulada relativa a uma semana/mês/trimestre e a uma entidade."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: NA, origem: 'documento 2017 e documento 2026: as VG não têm tipo de mensagem'}
+  nivel: D
+  implementacao: nao
+  motivo: Não se verifica no conteúdo além do cabeçalho (que o nível 1 verifica)
+- codigo: VG-016
+  ficheiro: todos
+  pagina: 5
+  resumo: Não se submete informação de entidade diferente da autenticada no portal
+  descricao: "Não é possível submeter informação relativa a uma entidade diferente da que se autenticou no portal."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: NA, origem: 'documento 2017 e documento 2026: as VG não têm tipo de mensagem'}
+  nivel: PROC
+  implementacao: nao
+  motivo: 'Processual: o NIF é verificado como VG-020 no nível 1'
+- codigo: VG-017
+  ficheiro: todos
+  pagina: 5
+  resumo: Tem de ser garantida a sequencialidade do envio das várias estruturas
+  descricao: "Deve ser garantida a sequencialidade do envio da informação, para as várias estruturas de recolha de informação."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: NA, origem: 'documento 2017 e documento 2026: as VG não têm tipo de mensagem'}
+  nivel: PROC
+  implementacao: nao
+- codigo: VG-018
+  ficheiro: todos
+  pagina: 5
+  resumo: O "Ano" é numérico
+  descricao: '"O “Ano” é um campo numérico.'
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: 'documento 2017, VG-013 (informação que não cumpre a forma ou o conteúdo é rejeitada)'}
+  nivel: XSD
+  implementacao: nivel_1
+  notas: O documento traz uma aspa recta a abrir sem fecho antes de «O»; transcrito como está.
+- codigo: VG-019
+  ficheiro: todos
+  pagina: 5
+  resumo: 'O "Período" tem de ser admissível na tabela de períodos para a periodicidade (exemplo: "M" admite 01 a 14)'
+  descricao: O "Período" deve corresponder a um dos valores admissíveis na tabela de períodos para a periodicidade definida, por exemplo para uma periodicidade mensal "M", são admitidos os valores entre 01 e 14.
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: 'documento 2017, VG-013 (informação que não cumpre a forma ou o conteúdo é rejeitada)'}
+  nivel: D
+  tabela_fonte: NT2017n1_Periodo.xml
+  implementacao: nivel_1
+- codigo: VG-020
+  ficheiro: todos
+  pagina: 5
+  resumo: O NIF autenticado no SIGFinP tem de coincidir com o NIF da informação enviada
+  descricao: O NIF da entidade com que o utilizador se autentica no Portal SIGFinP (de que o S3CP é parte integrante) deve ser coincidente com o NIF da entidade associado à informação enviada em suporte eletrónico, para cada uma das estruturas de recolha de informação previstas.
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: 'documento 2017, VG-013 (informação que não cumpre a forma ou o conteúdo é rejeitada)'}
+  nivel: PROC
+  implementacao: nivel_1
+- codigo: VG-021
+  ficheiro: todos
+  pagina: 5
+  resumo: Os campos das classificações orçamentais cumprem o formato definido
+  descricao: Os campos relativos às classificações orçamentais devem cumprir o formato definido.
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: 'documento 2017, VG-013 (informação que não cumpre a forma ou o conteúdo é rejeitada)'}
+  nivel: XSD
+  implementacao: nivel_2
+- codigo: VG-022
+  ficheiro: todos
+  pagina: 5
+  resumo: O "Valor" é decimal com duas casas decimais, de preenchimento obrigatório
+  descricao: O "Valor" é um campo decimal com duas casas decimais, de preenchimento obrigatório.
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: 'documento 2017, VG-013 (informação que não cumpre a forma ou o conteúdo é rejeitada)'}
+  nivel: XSD
+  implementacao: nivel_2
+- codigo: CPLC-001
+  ficheiro: CPLC
+  pagina: 6
+  resumo: O CPLC não pode ser submetido vazio
+  descricao: "O CPLC não pode ser submetido vazio"
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: D
+  implementacao: nivel_3
+  lote: 2
+- codigo: CPLC-002
+  ficheiro: CPLC
+  pagina: 6
+  resumo: 'O plano de contas local traz a hierarquia completa: contas de movimento e agregadoras'
+  descricao: "O plano de contas local deve apresentar a estrutura hierárquica completa, abrangendo tanto as contas de movimento como as contas agregadoras."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: D
+  implementacao: nao
+  motivo: 'Redação com mais de uma leitura: a ler com a pessoa (F2-D3)'
+- codigo: CPLC-003
+  ficheiro: CPLC
+  pagina: 6
+  resumo: Enviado no início de cada ano e sempre que o plano local mude; é a primeira informação do ano
+  descricao: "O CPLC deve ser enviado obrigatoriamente no início de cada ano e, ao longo do ano, sempre que necessário, nomeadamente, sempre que exista uma alteração ao plano de contas local. Deve ser a primeira informação do ano a ser enviada."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: NA, origem: documento 2026}
+  nivel: PROC
+  implementacao: nao
+- codigo: CPLC-004
+  ficheiro: CPLC
+  pagina: 6
+  resumo: O plano de contas das entidades é recebido pelo CPLC (descritiva)
+  descricao: "O plano de contas das entidades é recebido através do CPLC que contém a correspondência entre o plano de contas local e o plano de contas central."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: NA, origem: documento 2026}
+  nivel: PROC
+  implementacao: nao
+- codigo: CPLC-005
+  ficheiro: CPLC
+  pagina: 6
+  resumo: 'Depende do tempo: ficheiros separados para o ano N e o ano N-1'
+  descricao: "O CPLC é dependente de tempo devendo contemplar, em ficheiros separados, a correspondência entre contas locais e centrais do Ano N e do Ano N-1."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: NA, origem: documento 2026}
+  nivel: PROC
+  implementacao: nao
+- codigo: CPLC-006
+  ficheiro: CPLC
+  pagina: 6
+  resumo: A descrição da conta local é alfanumérica, no máximo 150 carateres
+  descricao: "A descrição da conta local é um campo alfanumérico com limite máximo de 150 carateres."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: D
+  implementacao: nivel_3
+  lote: 2
+  notas: 'Só o máximo de 150 (o texto não fixa mínimo); contam-se os carateres do valor como está no ficheiro (xs:string conserva os espaços); "alfanumérico" lido como o tipo do campo (texto, xs:string), que o XSD verifica no nível 2: a regra fica verificada por inteiro (A-37; E-105, E-108).'
+- codigo: CPLC-007
+  ficheiro: CPLC
+  pagina: 6
+  resumo: Todas as contas locais têm correspondência com contas centrais, incluindo as agregadoras
+  descricao: "A correspondência com as contas centrais deverá ser efetuada para todas as contas locais, incluindo as agregadoras."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: D
+  implementacao: nao
+  motivo: 'Redação com mais de uma leitura: a ler com a pessoa (F2-D3)'
+- codigo: CPLC-008
+  ficheiro: CPLC
+  pagina: 6
+  resumo: A conta local coincide com a conta central respetiva, com níveis inferiores livres; conta local de movimento só corresponde a conta central de movimento
+  descricao: "A conta local deve ser coincidente com a respetiva conta central, podendo os níveis inferiores serem objeto de utilização livre por parte das entidades. As contas locais de movimento apenas podem corresponder para contas centrais de movimento."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: D
+  tabela_fonte: [NT2017n1_TiposContasCPLC.xml, NT2017n1_PlanoContasCentral_Desde2022.xml]
+  implementacao: nivel_3
+  lote: 2
+  notas: 'Parte 2: uma conta local de movimento cuja conta central não consta do plano de contas central também falha (não é conta central de movimento; PRESSUPOSTO A-38, D-68; E-107). A falta no plano dá ainda a CPLC-009.'
+- codigo: CPLC-009
+  ficheiro: CPLC
+  pagina: 6
+  resumo: A conta central consta do Plano de Contas Central
+  descricao: "A Conta Central deve constar do Plano de Contas Central."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: D
+  tabela_fonte: NT2017n1_PlanoContasCentral_Desde2022.xml
+  implementacao: nivel_3
+  lote: 2
+- codigo: CPLC-010
+  ficheiro: CPLC
+  pagina: 6
+  resumo: A conta local é apresentada por graus ou níveis, cada um com os dígitos necessários
+  descricao: "A Conta Local deve ser apresentada por graus/níveis, sendo que cada grau/nível pode ter o número de dígitos necessários."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: D
+  implementacao: nao
+  motivo: 'Redação com mais de uma leitura: a ler com a pessoa (F2-D3)'
+- codigo: CPLC-011
+  ficheiro: CPLC
+  pagina: 6
+  resumo: A conta local não pode estar definida mais de uma vez
+  descricao: "A conta local não pode estar definida mais do que uma vez."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: D
+  implementacao: nivel_3
+  lote: 2
+- codigo: BA-001
+  ficheiro: BA
+  pagina: 7
+  resumo: Equilíbrio de saldos iniciais, movimentos do mês, acumulados e saldos finais nas contas da classe 0; todos os períodos (semanas e meses)
+  descricao: "Deve ser assegurado o equilíbrio dos saldos iniciais, dos movimentos do mês, dos movimentos acumulados e dos saldos finais, para as contas da classe 0, para todos os períodos de reporte (semanas/meses)."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: D
+  implementacao: nivel_3
+  lote: 2
+- codigo: BA-002
+  ficheiro: BA
+  pagina: 7
+  resumo: Equilíbrio de saldos iniciais, movimentos do mês, acumulados e saldos finais; todos os períodos (meses)
+  descricao: "Deve ser assegurado o equilíbrio dos saldos iniciais, dos movimentos do mês, dos movimentos acumulados e dos saldos finais. Esta regra é aplicada em todos os períodos de reporte (meses)."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: D
+  implementacao: nao
+  motivo: 'Redação com mais de uma leitura: a ler com a pessoa na revisão do catálogo (P-06)'
+- codigo: BA-003
+  ficheiro: BA
+  pagina: 7
+  resumo: A conta 31 está saldada em todos os períodos
+  descricao: "A conta 31 deve estar saldada em todos os períodos de reporte."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: D
+  implementacao: nivel_3
+  lote: 2
+- codigo: BA-004
+  ficheiro: BA
+  pagina: 7
+  resumo: 'Períodos 01 a 13: o saldo final da classe 6 e o da classe 7, cada um no seu conjunto, não pode ser nulo'
+  descricao: "Nos balancetes referentes aos períodos 01 a 13, o saldo final das contas da classe 6, no seu conjunto, assim como o saldo das contas da classe 7, no seu conjunto, não pode ser nulo."
+  descricao_transcrita: true
+  estado: ativa
+  periodos: ['001', '002', '003', '004', '005', '006', '007', 008, 009, '010', '011', '012', '013']
+  tipo_mensagem: {esquema: fixo, valor: aviso, origem: documento 2026}
+  nivel: D
+  implementacao: nao
+  motivo: 'Redação com mais de uma leitura: a ler com a pessoa na revisão do catálogo (P-06)'
+- codigo: BA-005
+  ficheiro: BA
+  pagina: 7
+  resumo: 'Período 14: o saldo final da classe 6 e o da classe 7, cada um no seu conjunto, tem de ser nulo'
+  descricao: "No balancete referente ao período 14 o saldo final das contas da classe 6, no seu conjunto, assim como o saldo das contas da classe 7, no seu conjunto, deve ser nulo."
+  descricao_transcrita: true
+  estado: ativa
+  periodos: ['014']
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: D
+  implementacao: nao
+  lote: E7
+  notas: 'Período 14: etapa E7 (prioridade 3 do PLANO 5.1).'
+- codigo: BA-006
+  ficheiro: BA
+  pagina: 7
+  resumo: 'Janeiro a abril: MA(m) = MA(m−1) − Si(m−1) + M(m) + Si(m); admite revisão do saldo inicial, deteta lançamentos retroativos'
+  descricao: "Para os balancetes analíticos referentes aos meses compreendidos entre janeiro e abril, inclusive, é aplicada a seguinte regra: os movimentos acumulados comunicados no ficheiro BA de determinado mês (ex. período 02: €180) têm que ser iguais aos movimentos acumulados do mês anterior (ex. período 01: €120) abatidos do saldo inicial do mês anterior (ex. período 01: €100) residente no S3CP, mais os movimentos do mês em referência (ex. período 02: €40) acrescido do saldo inicial do mês em referência (ex. período 02: €120). MAm = MAm−1 − Sim−1 + Mm + Sim Esta regra admite a revisão do saldo inicial, mas deteta eventuais lançamentos contabilísticos com efeito retroativo provocando a rejeição do balancete, como se exemplifica abaixo em relação ao período 04. Exemplo:"
+  descricao_transcrita: true
+  estado: ativa
+  periodos: ['001', '002', '003', '004']
+  tipo_mensagem: {esquema: em_branco, origem: documento 2026 (em branco)}
+  nivel: P
+  implementacao: nao
+  lote: fase7
+  notas: Fórmula em imagem no PDF; o exemplo numérico também. No documento de 2026 a regra está Inativa e sem tipo de mensagem.
+- codigo: BA-007
+  ficheiro: BA
+  pagina: 7
+  resumo: 'Maio em diante: acumulados = acumulados do mês anterior + movimentos do mês; não admite revisão do saldo inicial; com `DataLimiteEntrega` no cabeçalho, aplica-se só a partir dessa data'
+  descricao: "Para os balancetes analíticos referentes a maio e meses posteriores é aplicada a seguinte regra: os movimentos acumulados num determinado mês não podem ser diferentes da soma dos movimentos acumulados do mês anterior mais os movimentos do mês em referência (esta regra não admite a revisão do saldo inicial, rejeitando o balancete no caso de ter ocorrido a revisão do saldo inicial ou no caso de terem sido efetuados lançamentos contabilísticos com efeito retroativo). Caso a entidade comunique que obteve autorização do Tribunal de Contas para o diferimento da prestação anual de contas do ano N-1, através do preenchimento do campo “DataLimiteEntrega” no cabeçalho do ficheiro BA do ano N, então a validação da regra BA-007 apenas é aplicada a essa entidade em concreto a partir daquela data e não a partir do mês de maio."
+  descricao_transcrita: true
+  estado: ativa
+  periodos: ['005', '006', '007', 008, 009, '010', '011', '012', '013', '014']
+  tipo_mensagem: {esquema: em_branco, origem: documento 2026 (em branco)}
+  nivel: P
+  implementacao: nao
+  lote: fase7
+  notas: No documento de 2026 a regra está Inativa e sem tipo de mensagem.
+- codigo: BA-008
+  ficheiro: BA
+  pagina: 7
+  resumo: Nos saldos finais, a conta 818 não tem saldo; períodos 1 a 13
+  descricao: "O ficheiro BA, nos saldos finais, não deve apresentar a conta “818-Resultado Líquido” com saldo (pressupondo a passagem do saldo apurado no ano anterior para a conta “56-Resultados transitados”). Aplicável aos períodos 1 a 13 do ano N."
+  descricao_transcrita: true
+  estado: ativa
+  periodos: ['001', '002', '003', '004', '005', '006', '007', 008, 009, '010', '011', '012', '013']
+  tipo_mensagem: {esquema: dois_primeiros_meses, origem: documento 2026}
+  nivel: D
+  implementacao: nivel_3
+  lote: 2
+- codigo: BA-009
+  ficheiro: BA
+  pagina: 7
+  resumo: A entidade parceira (NIF) consta da Lista de Entidades do período; se não aplicável, 999999990
+  descricao: "O conteúdo do campo da entidade parceira (NIF) deve constar da Lista de Entidades, tendo em consideração o período a que corresponde o ficheiro. No caso de não aplicável, deve vir preenchido com o código 999999990."
+  descricao_transcrita: true
+  estado: ativa
+  vigencia:
+    desde: {ano: 2026, periodo: '010'}
+    origem: documento 2026, nota 2
+  tipo_mensagem: {esquema: fixo, valor: aviso, origem: 'documento 2026, nota 2'}
+  nivel: EXT
+  implementacao: nao
+  notas: No documento de 2026 passa a erro a partir do ano de 2027.
+- codigo: BA-010
+  ficheiro: BA
+  pagina: 7
+  resumo: 'Classe zero: classificações orçamentais aplicáveis preenchidas, zeros quando não aplicável; nas contas 01 e 02 a chave orçamental é validada contra o Orçamento Corrigido (só Administração Central)'
+  descricao: "Para todas as contas da classe zero (contabilidade orçamental) deve ser garantido que os campos relativos às classificações orçamentais, aplicáveis, estão preenchidos. Quando não aplicável, os campos devem ser preenchidos com zeros, cumprindo o formato dos campos. Para as contas da Classe zero iguais a 01 (receita) e 02 (despesa) a Chave Orçamental é validada contra o Orçamento Corrigido da entidade a que o BA diz respeito, apenas aplicável às entidades da Administração Central."
+  descricao_transcrita: true
+  estado: ativa
+  vigencia:
+    desde: {ano: 2026, periodo: '010'}
+    origem: documento 2026, nota 2
+  tipo_mensagem: {esquema: fixo, valor: aviso, origem: 'documento 2026, nota 2'}
+  nivel: D
+  nivel_secundario: EXT
+  aplicabilidade: AC (2.ª parte)
+  implementacao: nivel_3
+  parte_nao_verificada: validação da chave orçamental contra o Orçamento Corrigido (dados só do S3CP)
+  lote: 2
+  notas: No documento de 2026 passa a erro a partir do ano de 2027.
+- codigo: BA-011
+  ficheiro: BA
+  pagina: 7
+  resumo: 'Classificações das contas de operações de tesouraria: 07.1 e 07.9.1 só económicas de receita; 07.2 e 07.9.2 só de despesa'
+  descricao: "São sujeitas a validação as classificações associadas às contas de operações de tesouraria da classe zero do SNC-AP (para as contas 07.1 e 07.9.1 apenas são consideradas classificações económicas de receita e para as contas 07.2 e 07.9.2 apenas são consideradas classificações económicas de despesa)."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: D
+  implementacao: nivel_3
+  lote: 2
+- codigo: BA-012
+  ficheiro: BA
+  pagina: 7
+  resumo: Os BA 01 a 14 não podem ser submetidos vazios
+  descricao: "Os ficheiros BA 01 a BA 14 não podem ser submetidos vazios."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: D
+  implementacao: nivel_3
+  lote: 2
+- codigo: BA-013
+  ficheiro: BA
+  pagina: 8
+  resumo: Contas 021 a 029 e 041 a 044 só com classificações de despesa; a 12.00.00 só na conta 072
+  descricao: "Deve ser garantido no ficheiro BA que as contas específicas de despesa - 021, 022, 023, 024, 025, 026, 027, 028, 029, 041, 042, 043 e 044 apenas apresentam as classificações orçamentais de despesa, não podendo estar associada a estas contas a classificação 12.00.00. A classificação económica 12.00.00 apenas pode estar associada à conta 072."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: D
+  implementacao: nivel_3
+  parte_nao_verificada: classificação 12.00.00 só na conta 072 (D-63)
+  lote: 2
+- codigo: BA-014
+  ficheiro: BA
+  pagina: 8
+  resumo: Contas 011 a 018, 031 e 032 só com classificações de receita; a 17.00.00 só na conta 071
+  descricao: "Deve ser garantido no ficheiro BA que as contas específicas de receita - 011, 012, 013, 014, 015, 016, 017, 018, 031 e 032 apenas apresentam classificações orçamentais de receita, não podendo estar associada a estas contas a classificação 17.00.00. A classificação económica 17.00.00 apenas pode estar associada à conta 071."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: D
+  implementacao: nivel_3
+  parte_nao_verificada: classificação 17.00.00 só na conta 071 (D-63)
+  lote: 2
+- codigo: BA-015
+  ficheiro: BA
+  pagina: 8
+  resumo: Nas operações internas às Administrações Públicas é obrigatória a entidade parceira, por NIF
+  descricao: "Em todas as operações internas às Administrações Públicas é obrigatória a identificação da entidade parceira, no campo “Entidade Parceira”, através do seu NIF."
+  descricao_transcrita: true
+  estado: ativa
+  vigencia:
+    desde: {ano: 2026, periodo: '010'}
+    origem: documento 2026, nota 2
+  tipo_mensagem: {esquema: fixo, valor: aviso, origem: 'documento 2026, nota 2'}
+  nivel: D
+  implementacao: nao
+  motivo: 'Redação com mais de uma leitura: a ler com a pessoa na revisão do catálogo (P-06)'
+  notas: No documento de 2026 passa a erro a partir do ano de 2027.
+- codigo: BA-016
+  ficheiro: BA
+  pagina: 8
+  resumo: '`TipoEconomica` nas contas da classe zero: D (Despesa) ou R (Receita); excluídas as contas 08 e 09'
+  descricao: "É sujeita a validação o valor do campo \"\"TipoEconomica\"\": Contas da classe zero. Os valores possíveis são: D – Despesa; R – Receita. Estão excluídas desta validação as contas 08 e 09."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: D
+  tabela_fonte: NT2017n1_TipoReceitaDespesa.xml
+  implementacao: nao
+  motivo: 'Redação com mais de uma leitura: a ler com a pessoa na revisão do catálogo (P-06)'
+- codigo: BA-017
+  ficheiro: BA
+  pagina: 8
+  resumo: 'Classe zero: Projeto e Atividade não podem ter código ao mesmo tempo; um deles vai a zeros'
+  descricao: "Para as contas da classe zero, os campos Projeto e Atividade não podem apresentar códigos em simultâneo (um deles deverá ser preenchido com zeros, ou a atividade ou o projeto, cumprindo o formato do campo)."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: D
+  implementacao: nivel_3
+  lote: 2
+- codigo: BA-018
+  ficheiro: BA
+  pagina: 8
+  resumo: Não pode haver saldos a débito e a crédito para a mesma conta, classificações orçamentais e entidade parceira
+  descricao: "Os saldos do ficheiro BA não podem conter saldos a débito e a crédito para a mesma conta, classificações orçamentais e entidade parceira."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: D
+  implementacao: nao
+  motivo: 'Redação com mais de uma leitura: a ler com a pessoa na revisão do catálogo (P-06)'
+- codigo: BA-019
+  ficheiro: BA
+  pagina: 8
+  resumo: As contas locais do BA têm de estar previstas no CPLC
+  descricao: "As contas locais constantes do Balancete Analítico devem estar previstas na correspondência entre o plano de contas local e o plano de contas central existente no CPLC."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-ficheiro
+  cruza_com: CPLC
+  implementacao: nao
+  lote: fase7
+- codigo: BA-020
+  ficheiro: BA
+  pagina: 8
+  resumo: Os valores do Resumo são coerentes com os dos Registos (saldos iniciais, movimentos do período, acumulados, saldos finais)
+  descricao: Os valores relativos aos saldos Iniciais, aos movimentos do período, aos movimentos acumulados e aos saldos finais inscritos na secção do Resumo devem estar coerentes com os valores apresentados na secção dos Registos.
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: D
+  implementacao: nivel_3
+  lote: 1
+- codigo: BA-021
+  ficheiro: BA
+  pagina: 8
+  resumo: Saldo final = diferença entre acumulados a débito e a crédito, por conta local, conforme o saldo seja devedor ou credor
+  descricao: "Os valores apresentados nos saldos finais devem corresponder ao resultado da diferença entre: - Os Movimentos Acumulados a Débito e os Movimentos Acumulados a Crédito por conta local, caso a conta apresente saldo devedor. - Os Movimentos Acumulados a Crédito e os Movimentos Acumulados a Débito por conta local, caso a conta apresente saldo credor."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: D
+  implementacao: nivel_3
+  lote: 2
+- codigo: BA-022
+  ficheiro: BA
+  pagina: 8
+  resumo: Tipo de orçamento E preenche Atividade, I preenche Projeto; só Administração Central e conta 02 do período corrente
+  descricao: "O preenchimento dos campos Projeto e Atividade deve estar de acordo com o tipo de orçamento (E – Exploração / I – Investimento). Se tipo de orçamento = “E”, então, o campo a preencher deverá ser o da atividade. Se o tipo de orçamento = “I”, então, o campo a preencher deverá ser o do projeto. Aplicável apenas às entidades da Administração Central e à conta 02-Despesa do período corrente."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: aviso, origem: documento 2026}
+  nivel: D
+  aplicabilidade: AC
+  implementacao: nivel_3
+  lote: 2
+  notas: 'Desativada a partir do relato de 2027 no documento de 2026: não se aplica a dados de 2027 em diante.'
+- codigo: BA-023
+  ficheiro: BA
+  pagina: 8
+  resumo: A conta 2431 tem saldo nulo em todos os períodos
+  descricao: "A conta 2431 deve apresentar saldo nulo em todos os períodos de reporte."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: D
+  implementacao: nivel_3
+  lote: 2
+- codigo: BA-024
+  ficheiro: BA
+  pagina: 8
+  resumo: 'Período 14: saldo final da classe 0 nulo, exceto 0154, 0184, 0263, 0273, 07, 08 e 09'
+  descricao: "No balancete referente ao período 14 o saldo final das contas da classe 0 deve ser nulo, com exceção das contas a seguir identificadas, que podem apresentar saldo: • 0154 (Liquidações a transitar); • 0184 (Reembolsos e restituições a transitar); • 0263 (Compromissos a transitar); • 0273 (Obrigações a transitar). • 07 (Operações de tesouraria) • 08 (Encerramento contabilidade orçamental) • 09 (Responsabilidades contingentes e contas de controlo)"
+  descricao_transcrita: true
+  estado: ativa
+  vigencia:
+    desde: {ano: 2026, periodo: '014'}
+    origem: documento 2026, nota 3
+  periodos: ['014']
+  tipo_mensagem: {esquema: fixo, valor: aviso, origem: 'documento 2026, nota 3'}
+  nivel: D
+  implementacao: nao
+  lote: E7
+  notas: 'Período 14: etapa E7 (prioridade 3 do PLANO 5.1). No documento de 2026 passa a erro a partir do ano de 2027.'
+- codigo: BA-025
+  ficheiro: BA
+  pagina: 8
+  resumo: Os saldos iniciais do ano N coincidem com os saldos finais do BA do período 14 do ano N-1
+  descricao: "Os saldos iniciais constantes no BA do ano N devem coincidir com os saldos finais constantes no ficheiro BA relativo ao período 14 do ano N-1."
+  descricao_transcrita: true
+  estado: ativa
+  vigencia:
+    desde: {ano: 2026, periodo: '010'}
+    origem: documento 2026, nota 4
+  tipo_mensagem: {esquema: fixo, valor: aviso, origem: 'documento 2026, nota 4'}
+  nivel: P
+  implementacao: nao
+  lote: fase7
+  notas: No documento de 2026 passa a erro a partir do ano de 2027.
+- codigo: DDORC-001
+  ficheiro: DDORC
+  pagina: 9
+  resumo: Saldo da gerência anterior de operações orçamentais (RI01 + RI02 − RI04) = saldo para a gerência seguinte do período precedente
+  descricao: "O “Saldo da gerência anterior de operações orçamentais” deve ser coincidente com o “Saldo para a gerência seguinte de operações orçamentais” do período precedente. Para efeitos de validação desta regra, o “Saldo da gerência anterior de operações orçamentais” é calculado tendo em consideração as rubricas RI01 + RI02 - RI04 (Uma vez que a rubrica RI01 é influenciada pelas devoluções de saldos e pelos recebimentos de saldos devolvidos por terceiras entidades, é necessário somar as devoluções e subtrair os recebimentos no sentido de apurar o saldo que transitou do ano anterior)."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: aviso, origem: documento 2026; confirmado por relatório do S3CP}
+  nivel: P
+  implementacao: nao
+  lote: fase7
+- codigo: DDORC-002
+  ficheiro: DDORC
+  pagina: 9
+  resumo: Saldo da gerência anterior de operações de tesouraria = saldo para a gerência seguinte do período precedente
+  descricao: "O “Saldo da gerência anterior de operações de tesouraria” deve ser coincidente com o “Saldo para a gerência seguinte de operações de tesouraria” do período precedente."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: aviso, origem: documento 2026}
+  nivel: P
+  implementacao: nao
+  lote: fase7
+- codigo: DDORC-003
+  ficheiro: DDORC
+  pagina: 9
+  resumo: '"Receitas correntes" consistente com o detalhe do ficheiro'
+  descricao: “Receitas correntes” deve ser consistente com a restante informação de detalhe recolhida ao abrigo do ficheiro DDORC.
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: D
+  tabela_fonte: NT2017n1_RubricasDDORC_2019.xml
+  implementacao: nivel_3
+  lote: 1
+- codigo: DDORC-004
+  ficheiro: DDORC
+  pagina: 9
+  resumo: '"Receitas de capital" consistente com o detalhe'
+  descricao: “Receitas de capital” deve ser consistente com a restante informação de detalhe recolhida ao abrigo do ficheiro DDORC.
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: D
+  tabela_fonte: NT2017n1_RubricasDDORC_2019.xml
+  implementacao: nivel_3
+  lote: 1
+- codigo: DDORC-005
+  ficheiro: DDORC
+  pagina: 9
+  resumo: '"Receita efetiva" consistente com o detalhe'
+  descricao: “Receita efetiva” deve ser consistente com a restante informação de detalhe recolhida ao abrigo do ficheiro DDORC.
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: D
+  tabela_fonte: NT2017n1_RubricasDDORC_2019.xml
+  implementacao: nivel_3
+  lote: 1
+- codigo: DDORC-006
+  ficheiro: DDORC
+  pagina: 9
+  resumo: '"Receita não efetiva" consistente com o detalhe'
+  descricao: “Receita não efetiva” deve ser consistente com a restante informação de detalhe recolhida ao abrigo do ficheiro DDORC.
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: D
+  tabela_fonte: NT2017n1_RubricasDDORC_2019.xml
+  implementacao: nivel_3
+  lote: 1
+- codigo: DDORC-007
+  ficheiro: DDORC
+  pagina: 9
+  resumo: '"Despesa corrente" consistente com o detalhe'
+  descricao: “Despesa corrente” deve ser consistente com a restante informação de detalhe recolhida ao abrigo do ficheiro DDORC.
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: D
+  tabela_fonte: NT2017n1_RubricasDDORC_2019.xml
+  implementacao: nivel_3
+  lote: 1
+- codigo: DDORC-008
+  ficheiro: DDORC
+  pagina: 9
+  resumo: '"Despesa de capital" consistente com o detalhe'
+  descricao: “Despesa de capital” deve ser consistente com a restante informação de detalhe recolhida ao abrigo do ficheiro DDORC.
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: D
+  tabela_fonte: NT2017n1_RubricasDDORC_2019.xml
+  implementacao: nivel_3
+  lote: 1
+- codigo: DDORC-009
+  ficheiro: DDORC
+  pagina: 9
+  resumo: '"Despesa efetiva" consistente com o detalhe'
+  descricao: “Despesa efetiva” deve ser consistente com a restante informação de detalhe recolhida ao abrigo do ficheiro DDORC.
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: D
+  tabela_fonte: NT2017n1_RubricasDDORC_2019.xml
+  implementacao: nivel_3
+  lote: 1
+- codigo: DDORC-010
+  ficheiro: DDORC
+  pagina: 9
+  resumo: '"Despesa não efetiva" consistente com o detalhe'
+  descricao: “Despesa não efetiva” deve ser consistente com a restante informação de detalhe recolhida ao abrigo do ficheiro DDORC.
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: D
+  tabela_fonte: NT2017n1_RubricasDDORC_2019.xml
+  implementacao: nivel_3
+  lote: 1
+- codigo: DDORC-011
+  ficheiro: DDORC
+  pagina: 9
+  resumo: Saldo para a gerência seguinte (orçamentais mais tesouraria) ≤ soma dos saldos das contas 11, 12, 13.2 e 13.3 do BA
+  descricao: "O “Saldo para a gerência seguinte” agregando operações orçamentais e operações de tesouraria deve ser menor ou igual ao somatório dos saldos das contas 11, 12, 13.2 e 13.3 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: aviso, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DDORC-012
+  ficheiro: DDORC
+  pagina: 9
+  resumo: Todas as rubricas orçamentais previstas constam do ficheiro, mesmo a zero
+  descricao: Todas as rubricas orçamentais previstas para a DDORC devem constar obrigatoriamente neste ficheiro, mesmo que apresentem valor igual a zero.
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: D
+  tabela_fonte: NT2017n1_RubricasDDORC_2019.xml
+  implementacao: nivel_3
+  lote: 1
+- codigo: DOREC-001
+  ficheiro: DOREC
+  pagina: 10
+  resumo: Receitas liquidadas ≤ Previsões corrigidas, por classificador da receita; periodicidade mensal
+  descricao: "“Receitas liquidadas” menor ou igual “Previsões corrigidas” (o sistema emite apenas um aviso de alerta, porque pode não ter sido feita ainda a alteração orçamental respetiva). Esta validação é efetuada ao nível do classificador orçamental aplicável à receita (tipo de orçamento, programa, medida, classificação económica). Aplicável à periodicidade mensal."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: aviso, origem: documento 2017}
+  nivel: D
+  implementacao: nivel_3
+  lote: 2
+  notas: O documento de 2026 dá o mesmo tipo (Aviso) e os relatórios reais de 2026 também (L6 2.7.4).
+- codigo: DOREC-002
+  ficheiro: DOREC
+  pagina: 10
+  resumo: Receita cobrada líquida de períodos anteriores ≤ Receita por cobrar de períodos anteriores, por classificador; mensal
+  descricao: "“Receita cobrada líquida de períodos anteriores” menor ou igual “Receita por cobrar de períodos anteriores”. Esta validação é efetuada ao nível do classificador orçamental aplicável à receita (tipo de orçamento, programa, medida, classificação económica). Aplicável à periodicidade mensal."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: aviso, origem: documento 2026}
+  nivel: D
+  implementacao: nivel_3
+  lote: 2
+- codigo: DOREC-003
+  ficheiro: DOREC
+  pagina: 10
+  resumo: Receita cobrada líquida do período corrente ≤ Receita liquidada, por classificador; mensal
+  descricao: "“Receita cobrada líquida do período corrente” menor ou igual “Receita liquidada”. Esta validação é efetuada ao nível do classificador orçamental aplicável à receita (tipo de orçamento, programa, medida, classificação económica). Aplicável à periodicidade mensal."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: aviso, origem: documento 2026}
+  nivel: D
+  implementacao: nivel_3
+  lote: 2
+- codigo: DOREC-004
+  ficheiro: DOREC
+  pagina: 10
+  resumo: Receita cobrada líquida total ≤ Receita cobrada bruta, por classificador; mensal
+  descricao: "“Receita cobrada líquida total” menor ou igual “Receita cobrada bruta”. Esta validação é efetuada ao nível do classificador orçamental aplicável à receita (tipo de orçamento, programa, medida, classificação económica). Aplicável à periodicidade mensal."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: trimestral, origem: documento 2026}
+  nivel: D
+  implementacao: nivel_3
+  lote: 2
+- codigo: DOREC-005
+  ficheiro: DOREC
+  pagina: 10
+  resumo: Receitas por cobrar no final do período = 0 nos períodos 01 a 12; só no 14 pode ser diferente de zero
+  descricao: "“Receitas por cobrar no final do período” deve ser igual a zero nos períodos 01 a 12. Só pode apresentar um valor diferente de zero no período 14, por se tratar de saldo resultante do processo de encerramento da contabilidade orçamental."
+  descricao_transcrita: true
+  estado: ativa
+  periodos: ['001', '002', '003', '004', '005', '006', '007', 008, 009, '010', '011', '012']
+  tipo_mensagem: {esquema: trimestral, origem: documento 2026}
+  nivel: D
+  implementacao: nivel_3
+  lote: 2
+  notas: 'Período 14: etapa E7 (D-16); o período 13 fica fora (D-16).'
+- codigo: DOREC-006
+  ficheiro: DOREC
+  pagina: 10
+  resumo: Previsões corrigidas = saldo da conta 012 do BA; P14↔BA13
+  descricao: "Previsões corrigidas – Deve ser coincidente com o saldo da conta 012 da NCP26 constante do ficheiro BA. O período 14 do ficheiro DOREC é validado com o período 13 do ficheiro BA"
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DOREC-007
+  ficheiro: DOREC
+  pagina: 10
+  resumo: Previsões por liquidar = conta 014; P14↔BA13
+  descricao: "Previsões por liquidar – Deve ser coincidente com o saldo da conta 014 da NCP26 constante do ficheiro BA. O período 14 do ficheiro DOREC é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: trimestral, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DOREC-008
+  ficheiro: DOREC
+  pagina: 10
+  resumo: Receitas por cobrar de períodos anteriores = contas 0151 + 0161; P14↔BA13
+  descricao: "Receitas por cobrar de períodos anteriores – Deve ser coincidente com o saldo das contas 0151+0161da NCP26 constante do ficheiro BA. O período 14 do ficheiro DOREC é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: trimestral, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DOREC-009
+  ficheiro: DOREC
+  pagina: 10
+  resumo: Receitas liquidadas = contas 0152 + 0162; P14↔BA13
+  descricao: "Receitas liquidadas – Deve ser coincidente com o saldo das contas 0152+0162 da NCP26 constante do ficheiro BA. O período 14 do ficheiro DOREC é validado com o período 13 do ficheiro BA"
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: trimestral, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DOREC-010
+  ficheiro: DOREC
+  pagina: 10
+  resumo: Liquidações anuladas = contas 0161 + 0162; P14↔BA13
+  descricao: "Liquidações anuladas – Deve ser coincidente com o saldo das contas 0161+0162 da NCP26 constante do ficheiro BA. O período 14 do ficheiro DOREC é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: trimestral, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DOREC-011
+  ficheiro: DOREC
+  pagina: 10
+  resumo: Receitas cobradas brutas = contas 0171 + 0172 + 0182; P14↔BA13
+  descricao: "Receitas cobradas brutas – Deve ser coincidente com o saldo das contas 0171+0172+0182 da NCP26 constante do ficheiro BA. O período 14 do ficheiro DOREC é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: trimestral, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DOREC-012
+  ficheiro: DOREC
+  pagina: 10
+  resumo: Reembolsos e restituições, emitidos = contas 0181 + 0183; P14↔BA13
+  descricao: "Reembolsos e restituições-Emitidos – Deve ser coincidente com o saldo das contas 0181 + 0183 da NCP26 constante do ficheiro BA. O período 14 do ficheiro DOREC é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: trimestral, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DOREC-013
+  ficheiro: DOREC
+  pagina: 10
+  resumo: Reembolsos e restituições, pagos = conta 0182; P14↔BA13
+  descricao: "Reembolsos e restituições-Pagos – Deve ser coincidente com o saldo da conta 0182 da NCP26 constante do ficheiro BA. O período 14 do ficheiro DOREC é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: trimestral, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DOREC-014
+  ficheiro: DOREC
+  pagina: 10
+  resumo: Receitas cobradas líquidas, períodos anteriores = conta 0172; P14↔BA13
+  descricao: "Receitas cobradas líquidas-Períodos anteriores – Deve ser coincidente com o saldo da conta 0172 da NCP26 constante do ficheiro BA. O período 14 do ficheiro DOREC é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: trimestral, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DOREC-015
+  ficheiro: DOREC
+  pagina: 10
+  resumo: Receitas cobradas líquidas, período corrente = conta 0171; P14↔BA13
+  descricao: "Receitas cobradas líquidas-Período corrente – Deve ser coincidente com o saldo da conta 0171 da NCP26 constante do ficheiro BA. O período 14 do ficheiro DOREC é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: trimestral, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DOREC-016
+  ficheiro: DOREC
+  pagina: 10
+  resumo: Receitas por cobrar no final do período = conta 0154; aplicável no período 14
+  descricao: "Receitas por cobrar no final do período – Deve ser coincidente com o saldo da conta 0154 da NCP26 constante do ficheiro BA (aplicável no período 14, por se tratar de saldo resultante do processo de encerramento da contabilidade orçamental.)"
+  descricao_transcrita: true
+  estado: ativa
+  periodos: ['014']
+  tipo_mensagem: {esquema: trimestral, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DOREC-017
+  ficheiro: DOREC
+  pagina: 10
+  resumo: Recebimentos diferidos = conta 0173
+  descricao: "Recebimentos diferidos – Deve ser coincidente com o saldo da conta 0173 da NCP26 constante do ficheiro BA."
+  descricao_transcrita: true
+  estado: inativada
+  estado_literal: Inativada
+  tipo_mensagem: {esquema: por_definir, origem: por definir (regra eliminada no documento de 2026)}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+  motivo: Regra inativada na norma
+- codigo: DOREC-018
+  ficheiro: DOREC
+  pagina: 10
+  resumo: Liquidações de períodos futuros (n+1) = conta 0321; P14↔BA13
+  descricao: "Liquidações de períodos futuros (n+1) – Deve ser coincidente com o saldo da conta 0321 da NCP26 constante do ficheiro BA. O período 14 do ficheiro DOREC é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: trimestral, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DOREC-019
+  ficheiro: DOREC
+  pagina: 10
+  resumo: Liquidações de períodos futuros (n+2) = conta 0322; P14↔BA13
+  descricao: "Liquidações de períodos futuros (n+2) – Deve ser coincidente com o saldo da conta 0322 da NCP26 constante do ficheiro BA. O período 14 do ficheiro DOREC é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: trimestral, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DOREC-020
+  ficheiro: DOREC
+  pagina: 10
+  resumo: Liquidações de períodos futuros (n+3) = conta 0323; P14↔BA13
+  descricao: "Liquidações de períodos futuros (n+3) – Deve ser coincidente com o saldo da conta 0323 da NCP26 constante do ficheiro BA. O período 14 do ficheiro DOREC é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: trimestral, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DOREC-021
+  ficheiro: DOREC
+  pagina: 10
+  resumo: Liquidações de períodos futuros (n+4) = conta 0324; P14↔BA13
+  descricao: "Liquidações de períodos futuros (n+4) – Deve ser coincidente com o saldo da conta 0324 da NCP26 constante do ficheiro BA. O período 14 do ficheiro DOREC é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: trimestral, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DOREC-022
+  ficheiro: DOREC
+  pagina: 11
+  resumo: Liquidações de períodos futuros, períodos seguintes = conta 0325; P14↔BA13
+  descricao: "Liquidações de períodos futuros-Períodos seguintes – Deve ser coincidente com o saldo da conta 0325 da NCP26 constante do ficheiro BA. O período 14 do ficheiro DOREC é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: trimestral, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DOREC-023
+  ficheiro: DOREC
+  pagina: 11
+  resumo: Os valores do Resumo são coerentes com os dos Registos
+  descricao: Deve ser garantida a coerência dos valores constantes na secção do Resumo com os valores apresentados na secção dos Registos.
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: trimestral, origem: documento 2026}
+  nivel: D
+  implementacao: nivel_3
+  lote: 1
+- codigo: DOREC-024
+  ficheiro: DOREC
+  pagina: 11
+  resumo: As classificações orçamentais constam do Orçamento Corrigido da receita; exclui `LiquidacoesDePeriodosFuturos`; só Administração Central
+  descricao: "Deve ser garantido que as classificações orçamentais constam do Orçamento Corrigido da entidade relativo à receita. São excluídos desta validação alguns campos deste modelo, como é o caso das “LiquidacoesDePeriodosFuturos”. Esta regra de validação é apenas aplicável à Administração Central."
+  descricao_transcrita: true
+  estado: ativa
+  vigencia:
+    desde: {ano: 2026, periodo: '010'}
+    origem: documento 2026, nota 6
+  tipo_mensagem: {esquema: fixo, valor: aviso, origem: 'documento 2026, nota 6'}
+  nivel: EXT
+  aplicabilidade: AC
+  implementacao: nao
+  notas: No documento de 2026 passa a erro a partir do ano de 2027.
+- codigo: DODES-001
+  ficheiro: DODES
+  pagina: 11
+  resumo: Compromissos ≤ Cabimentos, por classificador da despesa; mensal
+  descricao: "“Compromissos” menor ou igual a “Cabimentos”. Esta validação é efetuada ao nível do classificador orçamental aplicável à despesa (tipo de orçamento, classificação funcional, programa, medida, classificação económica). Aplicável à periodicidade mensal."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: trimestral, origem: documento 2026}
+  nivel: D
+  implementacao: nivel_3
+  lote: 2
+- codigo: DODES-002
+  ficheiro: DODES
+  pagina: 11
+  resumo: Obrigações ≤ Compromissos, por classificador; mensal
+  descricao: "“Obrigações” menor ou igual a “Compromissos”. Esta validação é efetuada ao nível do classificador orçamental aplicável à despesa (tipo de orçamento, classificação funcional, programa, medida, classificação económica). Aplicável à periodicidade mensal."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: trimestral, origem: documento 2026}
+  nivel: D
+  implementacao: nivel_3
+  lote: 2
+- codigo: DODES-003
+  ficheiro: DODES
+  pagina: 11
+  resumo: Despesas pagas líquidas do período corrente ≤ Obrigações, por classificador; mensal
+  descricao: "“Despesas pagas líquidas período corrente” menor ou igual a “Obrigações”. Esta validação é efetuada ao nível do classificador orçamental aplicável à despesa (tipo de orçamento, classificação funcional, programa, medida, classificação económica). Aplicável à periodicidade mensal."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: trimestral, origem: documento 2026}
+  nivel: D
+  implementacao: nivel_3
+  lote: 2
+- codigo: DODES-004
+  ficheiro: DODES
+  pagina: 11
+  resumo: Despesas pagas líquidas de períodos anteriores ≤ Despesas por pagar de períodos anteriores, por classificador; mensal
+  descricao: "“Despesas pagas líquidas períodos anteriores” menor ou igual “Despesas por pagar de períodos anteriores”. Esta validação é efetuada ao nível do classificador orçamental aplicável à despesa (tipo de orçamento, classificação funcional, programa, medida, classificação económica). Aplicável à periodicidade mensal."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: trimestral, origem: documento 2026}
+  nivel: D
+  implementacao: nivel_3
+  lote: 2
+- codigo: DODES-005
+  ficheiro: DODES
+  pagina: 11
+  resumo: Despesas pagas líquidas total ≤ Despesas pagas brutas, por classificador; mensal
+  descricao: "“Despesas pagas líquidas total” menor ou igual “Despesas pagas brutas”. Esta validação é efetuada ao nível do classificador orçamental aplicável à despesa (tipo de orçamento, classificação funcional, programa, medida, classificação económica). Aplicável à periodicidade mensal."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: trimestral, origem: documento 2026}
+  nivel: D
+  implementacao: nivel_3
+  lote: 2
+- codigo: DODES-006
+  ficheiro: DODES
+  pagina: 11
+  resumo: Obrigações para períodos futuros ≤ Compromissos assumidos para períodos futuros, ano a ano (n+1 com n+1, n+2 com n+2); mensal
+  descricao: "As “Obrigações para períodos futuros” devem ser sempre inferiores ou iguais aos “Compromissos assumidos para períodos futuros”, devendo a informação ser comparável por período, segundo o exemplo seguinte: - Obrigações de períodos futuros de n+1 menor ou igual aos Compromissos assumidos para períodos futuros de n+1; - Obrigações de períodos futuros de n+2 menor ou igual aos Compromissos assumidos para períodos futuros de n+2. Aplicável à periodicidade mensal."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: trimestral, origem: documento 2026}
+  nivel: D
+  implementacao: nivel_3
+  lote: 2
+- codigo: DODES-007
+  ficheiro: DODES
+  pagina: 11
+  resumo: Compromissos a transitar = 0 nos períodos 01 a 12; só no 14 pode ser diferente de zero
+  descricao: "“Compromissos a transitar” devem ser iguais a zero nos períodos 01 a 12. Só podem apresentar um valor diferente de zero no período 14, por serem resultantes do processo de encerramento da contabilidade orçamental."
+  descricao_transcrita: true
+  estado: ativa
+  periodos: ['001', '002', '003', '004', '005', '006', '007', 008, 009, '010', '011', '012']
+  tipo_mensagem: {esquema: trimestral, origem: documento 2026}
+  nivel: D
+  implementacao: nivel_3
+  lote: 2
+  notas: 'Período 14: etapa E7 (D-16); o período 13 fica fora (D-16).'
+- codigo: DODES-008
+  ficheiro: DODES
+  pagina: 11
+  resumo: Obrigações por pagar = 0 nos períodos 01 a 12; só no 14 pode ser diferente de zero
+  descricao: "“Obrigações por pagar” devem ser iguais a zero nos períodos 01 a 12. Só podem apresentar um valor diferente de zero no período 14, por serem resultantes do processo de encerramento da contabilidade orçamental."
+  descricao_transcrita: true
+  estado: ativa
+  periodos: ['001', '002', '003', '004', '005', '006', '007', 008, 009, '010', '011', '012']
+  tipo_mensagem: {esquema: trimestral, origem: documento 2026}
+  nivel: D
+  implementacao: nivel_3
+  lote: 2
+  notas: 'Período 14: etapa E7 (D-16); o período 13 fica fora (D-16).'
+- codigo: DODES-009
+  ficheiro: DODES
+  pagina: 11
+  resumo: As classificações orçamentais constam do Orçamento Corrigido da despesa; exclui compromissos e obrigações de períodos futuros; só Administração Central
+  descricao: "Deve ser garantido que as classificações orçamentais constam do Orçamento Corrigido da entidade relativo à despesa. São excluídos desta validação alguns campos deste modelo, como é o caso das “Compromissos assumidos para períodos futuros” e “Obrigações para períodos futuros”. Esta regra de validação é apenas aplicável à Administração Central."
+  descricao_transcrita: true
+  estado: ativa
+  vigencia:
+    desde: {ano: 2026, periodo: '010'}
+    origem: documento 2026, nota 8
+  tipo_mensagem: {esquema: fixo, valor: aviso, origem: 'documento 2026, nota 8'}
+  nivel: EXT
+  aplicabilidade: AC
+  implementacao: nao
+  notas: No documento de 2026 passa a erro a partir do ano de 2027.
+- codigo: DODES-010
+  ficheiro: DODES
+  pagina: 11
+  resumo: 'Períodos 01 a 14: dotação corrigida da despesa (DODES) ≤ previsão corrigida da receita (DOREC)'
+  descricao: "Deve ser garantido, nos períodos 01 a 14, nos mapas DOREC e DODES, que a “Dotação corrigida da despesa” menor ou igual “Previsão corrigida da receita”."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: trimestral, origem: documento 2026}
+  nivel: X-ficheiro
+  cruza_com: DOREC
+  implementacao: nao
+  lote: fase7
+- codigo: DODES-011
+  ficheiro: DODES
+  pagina: 11
+  resumo: Despesas por pagar de períodos anteriores = conta 0273 do BA do período 14 do ano N-1
+  descricao: "Despesas por pagar de períodos anteriores – Deve ser coincidente com o saldo da conta 0273 da NCP26 constante do ficheiro BA do período 14 do ano N-1."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: aviso, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DODES-012
+  ficheiro: DODES
+  pagina: 11
+  resumo: Dotações corrigidas = conta 022; P14↔BA13
+  descricao: "Dotações corrigidas – Deve ser coincidente com o saldo da conta 022 da NCP26 constante do ficheiro BA. O período 14 do ficheiro DODES é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DODES-013
+  ficheiro: DODES
+  pagina: 11
+  resumo: Cativos = conta 02341; P14↔BA13
+  descricao: "Cativos – Deve ser coincidente com o saldo da conta 02341 da NCP26 constante do ficheiro BA. O período 14 do ficheiro DODES é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: trimestral, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DODES-014
+  ficheiro: DODES
+  pagina: 11
+  resumo: Descativos = conta 02342; P14↔BA13
+  descricao: "Descativos – Deve ser coincidente com o saldo da conta 02342 da NCP26 constante do ficheiro BA. O período 14 do ficheiro DODES é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: trimestral, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DODES-015
+  ficheiro: DODES
+  pagina: 11
+  resumo: Dotação disponível = conta 024; P14↔BA13
+  descricao: "Dotação disponível – Deve ser coincidente com o saldo da conta 024 da NCP26 constante do ficheiro BA. O período 14 do ficheiro DODES é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: trimestral, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DODES-016
+  ficheiro: DODES
+  pagina: 11
+  resumo: Cabimentos = conta 0251; P14↔BA13
+  descricao: "Cabimentos – Deve ser coincidente com o saldo da conta 0251 da NCP26 constante do ficheiro BA. O período 14 do ficheiro DODES é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: trimestral, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DODES-017
+  ficheiro: DODES
+  pagina: 11
+  resumo: Compromissos = conta 0261; P14↔BA13
+  descricao: "Compromissos – Deve ser coincidente com o saldo da conta 0261 da NCP26 constante do ficheiro BA. O período 14 do ficheiro DODES é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: trimestral, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DODES-018
+  ficheiro: DODES
+  pagina: 11
+  resumo: Obrigações = conta 0271; P14↔BA13
+  descricao: "Obrigações – Deve ser coincidente com o saldo da conta 0271 da NCP26 constante do ficheiro BA. O período 14 do ficheiro DODES é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: trimestral, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+  notas: A regra continua na página seguinte do PDF (páginas 11–12).
+- codigo: DODES-019
+  ficheiro: DODES
+  pagina: 12
+  resumo: Despesas pagas brutas = contas 0281 + 0282 + 0292; P14↔BA13
+  descricao: "Despesas pagas brutas – Deve ser coincidente com o saldo das contas 0281+ 0282+0292 da NCP26 constante do ficheiro BA. O período 14 do ficheiro DODES é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: trimestral, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DODES-020
+  ficheiro: DODES
+  pagina: 12
+  resumo: Reposições abatidas aos pagamentos, emitidas = conta 0291; P14↔BA13
+  descricao: "Reposições abatidas aos pagamentos-Emitidas – Deve ser coincidente com o saldo da conta 0291 da NCP26 constante do ficheiro BA. O período 14 do ficheiro DODES é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: trimestral, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DODES-021
+  ficheiro: DODES
+  pagina: 12
+  resumo: Reposições abatidas aos pagamentos, recebidas = conta 0292; P14↔BA13
+  descricao: "Reposições abatidas aos pagamentos-Recebidas – Deve ser coincidente com o saldo da conta 0292 da NCP26 constante do ficheiro BA. O período 14 do ficheiro DODES é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: trimestral, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DODES-022
+  ficheiro: DODES
+  pagina: 12
+  resumo: Despesas pagas líquidas, períodos anteriores = conta 0282; P14↔BA13
+  descricao: "Despesas pagas líquidas-Períodos anteriores – Deve ser coincidente com o saldo da conta 0282 da NCP26 constante do ficheiro BA. O período 14 do ficheiro DODES é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: trimestral, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DODES-023
+  ficheiro: DODES
+  pagina: 12
+  resumo: Despesas pagas líquidas, período corrente = conta 0281; P14↔BA13
+  descricao: "Despesas pagas líquidas-Período corrente – Deve ser coincidente com o saldo da conta 0281 da NCP26 constante do ficheiro BA. O período 14 do ficheiro DODES é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: trimestral, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DODES-024
+  ficheiro: DODES
+  pagina: 12
+  resumo: Compromissos a transitar = conta 0263; aplicável no período 14
+  descricao: "Compromissos a transitar – Deve ser coincidente com o saldo da conta 0263 da NCP26 constante do ficheiro BA (aplicável no período 14, por se tratar de saldo resultante do processo de encerramento da contabilidade orçamental)."
+  descricao_transcrita: true
+  estado: ativa
+  periodos: ['014']
+  tipo_mensagem: {esquema: trimestral, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DODES-025
+  ficheiro: DODES
+  pagina: 12
+  resumo: Obrigações por pagar = conta 0273; aplicável no período 14
+  descricao: "Obrigações por pagar – Deve ser coincidente com o saldo da conta 0273 da NCP26 constante do ficheiro BA (aplicável no período 14), por se tratar de saldo resultante do processo de encerramento da contabilidade orçamental)."
+  descricao_transcrita: true
+  estado: ativa
+  periodos: ['014']
+  tipo_mensagem: {esquema: trimestral, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DODES-026
+  ficheiro: DODES
+  pagina: 12
+  resumo: Compromissos assumidos para períodos futuros (n+1) = conta 0421; P14↔BA13
+  descricao: "Compromissos assumidos para períodos futuros (n+1) – Deve ser coincidente com o saldo da conta 0421 da NCP26 constante do ficheiro BA. O período 14 do ficheiro DODES é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: trimestral, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DODES-027
+  ficheiro: DODES
+  pagina: 12
+  resumo: Compromissos assumidos para períodos futuros (n+2) = conta 0422; P14↔BA13
+  descricao: "Compromissos assumidos para períodos futuros (n+2) – Deve ser coincidente com o saldo da conta 0422 da NCP26 constante do ficheiro BA. O período 14 do ficheiro DODES é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: trimestral, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DODES-028
+  ficheiro: DODES
+  pagina: 12
+  resumo: Compromissos assumidos para períodos futuros (n+3) = conta 0423; P14↔BA13
+  descricao: "Compromissos assumidos para períodos futuros (n+3) – Deve ser coincidente com o saldo da conta 0423 da NCP26 constante do ficheiro BA. O período 14 do ficheiro DODES é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: trimestral, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DODES-029
+  ficheiro: DODES
+  pagina: 12
+  resumo: Compromissos assumidos para períodos futuros (n+4) = conta 0424; P14↔BA13
+  descricao: "Compromissos assumidos para períodos futuros (n+4) – Deve ser coincidente com o saldo da conta 0424 da NCP26 constante do ficheiro BA. O período 14 do ficheiro DODES é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: trimestral, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DODES-030
+  ficheiro: DODES
+  pagina: 12
+  resumo: Compromissos assumidos para períodos futuros, períodos seguintes = conta 0425; P14↔BA13
+  descricao: "Compromissos assumidos para períodos futuros-Períodos seguintes – Deve ser coincidente com o saldo da conta 0425 da NCP26 constante do ficheiro BA. O período 14 do ficheiro DODES é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: trimestral, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DODES-031
+  ficheiro: DODES
+  pagina: 12
+  resumo: Obrigações para períodos futuros (n+1) = conta 0441; P14↔BA13
+  descricao: "Obrigações para períodos futuros (n+1) – Deve ser coincidente com o saldo da conta 0441 da NCP26 constante do ficheiro BA. O período 14 do ficheiro DODES é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: trimestral, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DODES-032
+  ficheiro: DODES
+  pagina: 12
+  resumo: Obrigações para períodos futuros (n+2) = conta 0442; P14↔BA13
+  descricao: "Obrigações para períodos futuros (n+2) – Deve ser coincidente com o saldo da conta 0442 da NCP26 constante do ficheiro BA. O período 14 do ficheiro DODES é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: trimestral, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DODES-033
+  ficheiro: DODES
+  pagina: 12
+  resumo: Obrigações para períodos futuros (n+3) = conta 0443; P14↔BA13
+  descricao: "Obrigações para períodos futuros (n+3) – Deve ser coincidente com o saldo da conta 0443 da NCP26 constante do ficheiro BA. O período 14 do ficheiro DODES é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: trimestral, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DODES-034
+  ficheiro: DODES
+  pagina: 12
+  resumo: Obrigações para períodos futuros (n+4) = conta 0444; P14↔BA13
+  descricao: "Obrigações para períodos futuros (n+4) – Deve ser coincidente com o saldo da conta 0444 da NCP26 constante do ficheiro BA. O período 14 do ficheiro DODES é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: trimestral, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DODES-035
+  ficheiro: DODES
+  pagina: 12
+  resumo: Obrigações para períodos futuros, períodos seguintes = conta 0445; P14↔BA13
+  descricao: "Obrigações para períodos futuros-Períodos seguintes – Deve ser coincidente com o saldo da conta 0445 da NCP26 constante do ficheiro BA. O período 14 do ficheiro DODES é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: trimestral, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DODES-036
+  ficheiro: DODES
+  pagina: 12
+  resumo: Os valores do Resumo são coerentes com os dos Registos
+  descricao: Deve ser garantida a coerência dos valores constantes na secção do Resumo com os valores apresentados na secção dos Registos.
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: trimestral, origem: documento 2026}
+  nivel: D
+  implementacao: nivel_3
+  lote: 1
+- codigo: DODES-037
+  ficheiro: DODES
+  pagina: 12
+  resumo: Projeto e Atividade não podem ter código ao mesmo tempo; E preenche Atividade, I preenche Projeto (esta parte só Administração Central e não se aplica a compromissos e obrigações de períodos futuros)
+  descricao: "Os campos Projeto e Atividade não podem apresentar códigos em simultâneo (um deles deverá ser preenchido com zeros, ou a atividade ou o projeto, cumprindo o formato do campo). O preenchimento dos campos Projeto e Atividade deve estar de acordo com o tipo de orçamento, ou seja: • Se tipo de orçamento = “E” (Exploração), então, o campo a preencher deverá ser o da atividade. • Se o tipo de orçamento = “I” (Investimento), então, o campo a preencher deverá ser o do projeto. Esta última validação é aplicável apenas às entidades da administração central e não é aplicável aos campos “Compromissos assumidos para períodos futuros” e “Obrigações para períodos futuros”."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: aviso, origem: documento 2026; confirmado por relatório do S3CP}
+  nivel: D
+  aplicabilidade: AC (2.ª parte)
+  implementacao: nivel_3
+  lote: 2
+  notas: 'Desativada a partir do relato de 2027 no documento de 2026: não se aplica a dados de 2027 em diante.'
+- codigo: DTAS-001
+  ficheiro: DTAS
+  pagina: 13
+  resumo: Vincenda de curto prazo [A] + vencida [C] = total de curto prazo [F], por agregado de classificação económica
+  descricao: A dívida vincenda de curto prazo e a dívida vencida (somatório dos valores das colunas [A] e [C]) deve ser coincidente com o total da dívida de curto prazo (coluna [F]), por agregado de classificação económica apresentado em linha no mapa.
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026; confirmado por relatório do S3CP}
+  nivel: D
+  implementacao: nivel_3
+  lote: 1
+- codigo: DTAS-002
+  ficheiro: DTAS
+  codigo_original: DTAS -002
+  pagina: 13
+  resumo: Vincenda de médio/longo prazo [B] = total de médio/longo prazo [G], por agregado
+  descricao: A dívida vincenda de médio/longo prazo (coluna [B]) deve ser coincidente com o total da dívida de médio/longo prazo (coluna [G]), por agregado de classificação económica apresentado em linha no mapa.
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: D
+  implementacao: nivel_3
+  lote: 1
+  notas: Nome impresso no documento com um espaço ("DTAS -002").
+- codigo: DTAS-003
+  ficheiro: DTAS
+  pagina: 13
+  resumo: Total de curto prazo ([F], linha Soma) = saldo credor da conta 0271 − saldo devedor da conta 0272 do BA; P14↔BA13
+  descricao: "O valor total da dívida de curto prazo (coluna [F], linha Soma) deve coincidir com o saldo credor da conta 0271 (Obrigações processadas) abatido do saldo devedor da conta 0272 (Obrigações pagas), constantes do Balancete (contas orçamentais da NCP26). O período 14 do ficheiro DTAS é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026; confirmado por relatório do S3CP}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DTAS-004
+  ficheiro: DTAS
+  pagina: 13
+  resumo: Total de médio/longo prazo ([G], linha Soma) = soma das contas 0441 a 0445 do BA; P14↔BA13
+  descricao: "O valor total da dívida de médio/longo prazo (coluna [G], linha Soma) deve coincidir com a soma dos saldos das contas 0441, 0442, 0443, 0444 e 0445 (contas orçamentais da NCP26), constantes do Balancete. O período 14 do ficheiro DTAS é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: em_branco, origem: documento 2026 (em branco)}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+  notas: No documento de 2026 a regra está em branco (estado e tipo).
+- codigo: DTAS-005
+  ficheiro: DTAS
+  pagina: 13
+  resumo: Todas as rubricas previstas constam do ficheiro, mesmo a zero
+  descricao: Todas as rubricas previstas para as DTAS devem constar obrigatoriamente neste ficheiro, mesmo que apresentem valor igual a zero.
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: D
+  tabela_fonte: NT2017n1_RubricasDTAS.xml
+  implementacao: nivel_3
+  lote: 1
+- codigo: BLC-001
+  ficheiro: BLC
+  pagina: 13
+  resumo: Total do ativo = total do património líquido e do passivo
+  descricao: "O total do ativo deve ser coincidente com o total do património líquido e do passivo."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: D
+  implementacao: nivel_3
+  lote: 2
+- codigo: BLC-002
+  ficheiro: BLC
+  pagina: 13
+  resumo: Resultado líquido do período do BLC = resultado líquido do período da DR
+  descricao: "O \"resultado líquido do período\" do ficheiro BLC deve ser coincidente com o \"resultado líquido do período\" do ficheiro DR."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: dois_primeiros_meses, origem: documento 2026}
+  nivel: X-ficheiro
+  cruza_com: DR
+  implementacao: nao
+  lote: fase7
+- codigo: BLC-003
+  ficheiro: BLC
+  pagina: 13
+  resumo: Ativos fixos tangíveis (ativo não corrente)
+  descricao: "Ativos fixos tangíveis (Ativo não corrente) – Deve ser coincidente com o saldo das contas apresentadas no BA indicadas na tabela de rubricas e contas do ficheiro BLC (TRCBLC)."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: BLC-004
+  ficheiro: BLC
+  pagina: 13
+  resumo: Propriedades de investimento (ativo não corrente)
+  descricao: "Propriedades de investimento (Ativo não corrente) – Deve ser coincidente com o saldo das contas apresentadas no BA indicadas na TRCBLC."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: BLC-005
+  ficheiro: BLC
+  pagina: 13
+  resumo: Ativos intangíveis (ativo não corrente)
+  descricao: "Ativos intangíveis (Ativo não corrente) – Deve ser coincidente com o saldo das contas apresentadas no BA indicadas na TRCBLC."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: BLC-006
+  ficheiro: BLC
+  pagina: 13
+  resumo: Participações financeiras (ativo não corrente)
+  descricao: "Participações financeiras (Ativo não corrente) – Deve ser coincidente com o saldo das contas apresentadas no BA indicadas na TRCBLC."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: BLC-007
+  ficheiro: BLC
+  pagina: 13
+  resumo: Outros ativos financeiros (ativo não corrente)
+  descricao: "Outros ativos financeiros (Ativo não corrente) – Deve ser coincidente com o saldo das contas apresentadas no BA indicadas na TRCBLC."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: BLC-008
+  ficheiro: BLC
+  pagina: 13
+  resumo: Inventários (ativo corrente)
+  descricao: "Inventários (Ativo corrente) – Deve ser coincidente com o saldo das contas apresentadas no BA indicadas na TRCBLC."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: BLC-009
+  ficheiro: BLC
+  pagina: 13
+  resumo: Ativos biológicos (ativo corrente)
+  descricao: "Ativos biológicos (Ativo corrente) – Deve ser coincidente com o saldo das contas apresentadas no BA indicadas na TRCBLC."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: BLC-010
+  ficheiro: BLC
+  pagina: 13
+  resumo: Devedores por transferências e subsídios não reembolsáveis (ativo corrente)
+  descricao: "Devedores por transferências e subsídios não reembolsáveis (Ativo corrente) – Deve ser coincidente com o saldo das contas apresentadas no BA indicadas TRCBLC."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: BLC-011
+  ficheiro: BLC
+  pagina: 13
+  resumo: Devedores por empréstimos bonificados e subsídios reembolsáveis (ativo corrente)
+  descricao: "Devedores por empréstimos bonificados e subsídios reembolsáveis (Ativo corrente) – Deve ser coincidente com o saldo das contas apresentadas no BA indicadas na TRCBLC."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: BLC-012
+  ficheiro: BLC
+  pagina: 13
+  resumo: Clientes, contribuintes e utentes (ativo corrente)
+  descricao: "Clientes, contribuintes e utentes (Ativo corrente) – Deve ser coincidente com o saldo das contas apresentadas no BA indicadas na TRCBLC."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: BLC-013
+  ficheiro: BLC
+  pagina: 13
+  resumo: Estado e outros entes públicos (ativo corrente)
+  descricao: "Estado e outros entes públicos (Ativo corrente) – Deve ser coincidente com o saldo das contas apresentadas no BA indicadas na TRCBLC."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: BLC-014
+  ficheiro: BLC
+  pagina: 13
+  resumo: Outras contas a receber (ativo corrente)
+  descricao: "Outras contas a receber (Ativo corrente) – Deve ser coincidente com o saldo das contas apresentadas no BA indicadas na TRCBLC."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: BLC-015
+  ficheiro: BLC
+  pagina: 13
+  resumo: Diferimentos (ativo não corrente)
+  descricao: "Diferimentos (Ativo não corrente) – Deve ser coincidente com o saldo das contas apresentadas no BA indicadas na TRCBLC."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: BLC-016
+  ficheiro: BLC
+  pagina: 13
+  resumo: Ativos financeiros detidos para negociação (ativo corrente)
+  descricao: "Ativos financeiros detidos para negociação (Ativo corrente) – Deve ser coincidente com o saldo das contas apresentadas no BA indicadas na TRCBLC."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: BLC-017
+  ficheiro: BLC
+  pagina: 13
+  resumo: Outros ativos financeiros (ativo corrente)
+  descricao: "Outros ativos financeiros (Ativo corrente) – Deve ser coincidente com o saldo das contas apresentadas no BA indicadas na TRCBLC."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: BLC-018
+  ficheiro: BLC
+  pagina: 13
+  resumo: Caixa e depósitos (ativo corrente)
+  descricao: "Caixa e depósitos (Ativo corrente) – Deve ser coincidente com o saldo das contas apresentadas no BA indicadas na TRCBLC."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: BLC-019
+  ficheiro: BLC
+  pagina: 13
+  resumo: Património/Capital (património líquido)
+  descricao: "Património/Capital (Património líquido) – Deve ser coincidente com o saldo das contas apresentadas no BA indicadas na TRCBLC."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: BLC-020
+  ficheiro: BLC
+  pagina: 13
+  resumo: Outros instrumentos de capital próprio (património líquido)
+  descricao: "Outros instrumentos de capital próprio (Património líquido) – Deve ser coincidente com o saldo das contas apresentadas no BA indicadas na TRCBLC."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: BLC-021
+  ficheiro: BLC
+  pagina: 14
+  resumo: Prémios de emissão (património líquido)
+  descricao: "Prémios de emissão (Património líquido) – Deve ser coincidente com o saldo das contas apresentadas no BA indicadas na TRCBLC."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: BLC-022
+  ficheiro: BLC
+  pagina: 14
+  resumo: Reservas (património líquido)
+  descricao: "Reservas (Património líquido) – Deve ser coincidente com o saldo das contas apresentadas no BA indicadas na TRCBLC."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: BLC-023
+  ficheiro: BLC
+  pagina: 14
+  resumo: Resultados transitados (património líquido)
+  descricao: "Resultados transitados (Património líquido) – Deve ser coincidente com o saldo das contas apresentadas no BA indicadas na TRCBLC."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: BLC-024
+  ficheiro: BLC
+  pagina: 14
+  resumo: Ajustamentos em ativos financeiros (património líquido)
+  descricao: "Ajustamentos em ativos financeiros (Património líquido) – Deve ser coincidente com o saldo das contas apresentadas no BA indicadas na TRCBLC."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: BLC-025
+  ficheiro: BLC
+  pagina: 14
+  resumo: Excedentes de revalorização (património líquido)
+  descricao: "Excedentes de revalorização (Património líquido) – Deve ser coincidente com o saldo das contas apresentadas no BA indicadas na TRCBLC."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: BLC-026
+  ficheiro: BLC
+  pagina: 14
+  resumo: Outras variações no património líquido (património líquido)
+  descricao: "Outras variações no Património Líquido (Património líquido) – Deve ser coincidente com o saldo das contas apresentadas no BA indicadas na TRCBLC."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: BLC-027
+  ficheiro: BLC
+  pagina: 14
+  resumo: Resultado líquido do período (património líquido); aplicável apenas ao período 14
+  descricao: "Resultado líquido do período (Património líquido) – Deve ser coincidente com o saldo das contas apresentadas no BA indicadas na TRCBLC. Aplicável apenas ao período 14."
+  descricao_transcrita: true
+  estado: ativa
+  periodos: ['014']
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: BLC-028
+  ficheiro: BLC
+  pagina: 14
+  resumo: 'Interesses que não controlam (património líquido) tem valor nulo: só se aplica a contas consolidadas'
+  descricao: "Interesses que não controlam (Património líquido) – Deve apresentar valor nulo, uma vez que esta rubrica é apenas aplicável nas demonstrações financeiras consolidadas."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: D
+  implementacao: nivel_3
+  lote: 2
+- codigo: BLC-029
+  ficheiro: BLC
+  pagina: 14
+  resumo: Provisões (passivo não corrente)
+  descricao: "Provisões (Passivo não corrente) – Deve ser coincidente com o saldo das contas apresentadas no BA indicadas na TRCBLC."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: BLC-030
+  ficheiro: BLC
+  pagina: 14
+  resumo: Financiamentos obtidos (passivo não corrente)
+  descricao: "Financiamentos obtidos (Passivo não corrente) – Deve ser coincidente com o saldo das contas apresentadas no BA indicadas na TRCBLC."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: BLC-031
+  ficheiro: BLC
+  pagina: 14
+  resumo: Fornecedores de investimentos (passivo não corrente)
+  descricao: "Fornecedores de investimentos (Passivo não corrente) – Deve ser coincidente com o saldo das contas apresentadas no BA indicadas na TRCBLC."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: BLC-032
+  ficheiro: BLC
+  pagina: 14
+  resumo: Responsabilidades por benefícios pós-emprego (passivo não corrente)
+  descricao: "Responsabilidades por benefícios pós-emprego (Passivo não corrente) – Deve ser coincidente com o saldo das contas apresentadas no BA indicadas na TRCBLC."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: BLC-033
+  ficheiro: BLC
+  pagina: 14
+  resumo: Outras contas a pagar (passivo não corrente)
+  descricao: "Outras contas a pagar (Passivo não corrente) – Deve ser coincidente com o saldo das contas apresentadas no BA indicadas na TRCBLC."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: BLC-034
+  ficheiro: BLC
+  pagina: 14
+  resumo: Credores por transferências e subsídios não reembolsáveis (passivo corrente)
+  descricao: "Credores por transferências e subsídios não reembolsáveis (Passivo corrente) – Deve ser coincidente com o saldo das contas apresentadas no BA indicadas na TRCBLC."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: BLC-035
+  ficheiro: BLC
+  pagina: 14
+  resumo: Fornecedores (passivo corrente)
+  descricao: "Fornecedores (Passivo corrente) – Deve ser coincidente com o saldo das contas apresentadas no BA indicadas na TRCBLC."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: BLC-036
+  ficheiro: BLC
+  pagina: 14
+  resumo: Adiantamentos de clientes, contribuintes e utentes (passivo corrente)
+  descricao: "Adiantamentos de clientes, contribuintes e utentes (Passivo corrente) – Deve ser coincidente com o saldo das contas apresentadas no BA indicadas na TRCBLC."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: BLC-037
+  ficheiro: BLC
+  pagina: 14
+  resumo: Estado e outros entes públicos (passivo corrente)
+  descricao: "Estado e outros entes públicos (Passivo corrente) – Deve ser coincidente com o saldo das contas apresentadas no BA indicadas na TRCBLC."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: BLC-038
+  ficheiro: BLC
+  pagina: 14
+  resumo: Financiamentos obtidos (passivo corrente)
+  descricao: "Financiamentos obtidos (Passivo corrente) – Deve ser coincidente com o saldo das contas apresentadas no BA indicadas na TRCBLC."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: BLC-039
+  ficheiro: BLC
+  pagina: 14
+  resumo: Fornecedores de investimentos (passivo corrente)
+  descricao: "Fornecedores de investimentos (Passivo corrente) – Deve ser coincidente com o saldo das contas apresentadas no BA indicadas na TRCBLC."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: BLC-040
+  ficheiro: BLC
+  pagina: 14
+  resumo: Outras contas a pagar (passivo corrente)
+  descricao: "Outras contas a pagar (Passivo corrente) – Deve ser coincidente com o saldo das contas apresentadas no BA indicadas na TRCBLC."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: BLC-041
+  ficheiro: BLC
+  pagina: 14
+  resumo: Diferimentos (passivo não corrente)
+  descricao: "Diferimentos (Passivo não corrente) – Deve ser coincidente com o saldo das contas apresentadas no BA indicadas na TRCBLC"
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: BLC-042
+  ficheiro: BLC
+  pagina: 14
+  resumo: Passivos financeiros detidos para negociação (passivo corrente)
+  descricao: "Passivos financeiros detidos para negociação (Passivo corrente) – Deve ser coincidente com o saldo das contas apresentadas no BA indicadas na TRCBLC."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: BLC-043
+  ficheiro: BLC
+  pagina: 14
+  resumo: Outros passivos financeiros (passivo corrente)
+  descricao: "Outros passivos financeiros (Passivo corrente) – Deve ser coincidente com o saldo das contas apresentadas no BA indicadas na TRCBLC."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: BLC-044
+  ficheiro: BLC
+  pagina: 14
+  resumo: Os totais e subtotais do BLC são coerentes com o detalhe
+  descricao: "Os totais e subtotais do ficheiro BLC devem ser coerentes com o detalhe apresentado."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: D
+  tabela_fonte: NT2017n1_RubricasBLC_2019.xml
+  implementacao: nivel_3
+  lote: 2
+- codigo: BLC-045
+  ficheiro: BLC
+  pagina: 14
+  resumo: Diferimentos (ativo corrente)
+  descricao: "Diferimentos (Ativo corrente) – Deve ser coincidente com o saldo das contas apresentadas no BA indicadas na TRCBLC."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: BLC-046
+  ficheiro: BLC
+  pagina: 14
+  resumo: Diferimentos (passivo corrente)
+  descricao: "Diferimentos (Passivo corrente) – Deve ser coincidente com o saldo das contas apresentadas no BA indicadas na TRCBLC"
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: BLC-047
+  ficheiro: BLC
+  pagina: 14
+  resumo: Ativos biológicos (ativo não corrente)
+  descricao: "Ativos biológicos (Ativo não corrente) – Deve ser coincidente com o saldo das contas apresentadas no BA indicadas na TRCBLC."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: BLC-048
+  ficheiro: BLC
+  pagina: 14
+  resumo: Devedores por empréstimos bonificados e subsídios reembolsáveis (ativo não corrente)
+  descricao: "Devedores por empréstimos bonificados e subsídios reembolsáveis (Ativo não corrente) – Deve ser coincidente com o saldo das contas apresentadas no BA indicadas na TRCBLC."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: BLC-049
+  ficheiro: BLC
+  pagina: 14
+  resumo: Acionistas/sócios/associados (ativo não corrente)
+  descricao: "Acionistas/sócios/associados (Ativo não corrente) - Deve ser coincidente com o saldo das contas apresentadas no BA indicadas na TRCBLC."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: BLC-050
+  ficheiro: BLC
+  pagina: 14
+  resumo: Acionistas/sócios/associados (ativo corrente)
+  descricao: "Acionistas/sócios/associados (Ativo corrente) - Deve ser coincidente com o saldo das contas apresentadas no BA indicadas na TRCBLC."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: BLC-051
+  ficheiro: BLC
+  pagina: 14
+  resumo: Acionistas/sócios/associados (passivo corrente)
+  descricao: "Acionistas/sócios/associados (Passivo corrente) - Deve ser coincidente com o saldo das contas apresentadas no BA indicadas na TRCBLC."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: BLC-052
+  ficheiro: BLC
+  pagina: 14
+  resumo: Ativos por impostos diferidos (ativo não corrente)
+  descricao: "Ativos por impostos diferidos (Ativo não corrente) - Deve ser coincidente com o saldo das contas apresentadas no BA indicadas na TRCBLC."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: BLC-053
+  ficheiro: BLC
+  pagina: 15
+  resumo: Ativos não correntes detidos para venda (ativo corrente)
+  descricao: "Ativos não correntes detidos para venda (Ativo corrente) - Deve ser coincidente com o saldo das contas apresentadas no BA indicadas na TRCBLC."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: BLC-054
+  ficheiro: BLC
+  pagina: 15
+  resumo: Ações (quotas) próprias (património líquido)
+  descricao: "Ações (quotas) próprias (Património líquido) - Deve ser coincidente com o saldo das contas apresentadas no BA indicadas na TRCBLC."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: BLC-055
+  ficheiro: BLC
+  pagina: 15
+  resumo: Dividendos antecipados (património líquido)
+  descricao: "Dividendos antecipados (Património líquido) - Deve ser coincidente com o saldo das contas apresentadas no BA indicadas na TRCBLC."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: BLC-056
+  ficheiro: BLC
+  pagina: 15
+  resumo: Passivos por impostos diferidos (passivo não corrente)
+  descricao: "Passivos por impostos diferidos (Passivo não corrente) - Deve ser coincidente com o saldo das contas apresentadas no BA indicadas na TRCBLC."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: BLC-057
+  ficheiro: BLC
+  pagina: 15
+  resumo: Clientes, contribuintes e utentes (ativo não corrente)
+  descricao: "Clientes, contribuintes e utentes (Ativo não corrente) – Deve ser coincidente com o saldo das contas apresentadas no BA indicadas na TRCBLC."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: BLC-058
+  ficheiro: BLC
+  pagina: 15
+  resumo: Outras contas a receber (ativo não corrente)
+  descricao: "Outras contas a receber (Ativo não corrente) – Deve ser coincidente com o saldo das contas apresentadas no BA indicadas na TRCBLC."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: BLC-059
+  ficheiro: BLC
+  pagina: 15
+  resumo: Fornecedores (passivo não corrente)
+  descricao: "Fornecedores (Passivo não corrente) – Deve ser coincidente com o saldo das contas apresentadas no BA indicadas na TRCBLC."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: BLC-060
+  ficheiro: BLC
+  pagina: 15
+  resumo: Todas as rubricas previstas constam do ficheiro, mesmo a zero
+  descricao: Todas as rubricas previstas para o BLC devem constar obrigatoriamente neste ficheiro, mesmo que apresentem valor igual a zero.
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: D
+  tabela_fonte: NT2017n1_RubricasBLC_2019.xml
+  implementacao: nivel_3
+  lote: 1
+- codigo: DR-001
+  ficheiro: DR
+  pagina: 15
+  resumo: O resultado líquido do período é consistente com os rendimentos e gastos
+  descricao: "O \"resultado líquido do período\" do ficheiro DR deve ser consistente com os respetivos valores de rendimentos e gastos."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: D
+  tabela_fonte: NT2017n1_RubricasDR_Desde2022.xml
+  implementacao: nivel_3
+  lote: 2
+- codigo: DR-002
+  ficheiro: DR
+  pagina: 15
+  resumo: Impostos, contribuições e taxas; P14↔BA13
+  descricao: "Impostos, contribuições e taxas – Deve ser coincidente com o saldo das contas apresentadas no ficheiro BA indicadas na tabela de rubricas e contas do ficheiro DR (TRCDR). O período 14 do ficheiro DR é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DR-003
+  ficheiro: DR
+  pagina: 15
+  resumo: Vendas; P14↔BA13
+  descricao: "Vendas – Deve ser coincidente com o saldo das contas apresentadas no ficheiro BA indicadas na TRCDR. O período 14 do ficheiro DR é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DR-004
+  ficheiro: DR
+  pagina: 15
+  resumo: Prestações de serviços e concessões; P14↔BA13
+  descricao: "Prestações de serviços e concessões – Deve ser coincidente com o saldo das contas apresentadas no ficheiro BA indicadas na TRCDR. O período 14 do ficheiro DR é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DR-005
+  ficheiro: DR
+  pagina: 15
+  resumo: Transferências e subsídios correntes obtidos; P14↔BA13
+  descricao: "Transferências e subsídios correntes obtidos – Deve ser coincidente com o saldo das contas apresentadas no ficheiro BA indicadas na TRCDR. O período 14 do ficheiro DR é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DR-006
+  ficheiro: DR
+  pagina: 15
+  resumo: Variações nos inventários da produção; P14↔BA13
+  descricao: "Variações nos inventários da produção – Deve ser coincidente com o saldo das contas apresentadas no ficheiro BA indicadas na TRCDR. O período 14 do ficheiro DR é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DR-007
+  ficheiro: DR
+  pagina: 15
+  resumo: Trabalhos para a própria entidade; P14↔BA13
+  descricao: "Trabalhos para a própria entidade – Deve ser coincidente com o saldo das contas apresentadas no ficheiro BA indicadas na TRCDR. O período 14 do ficheiro DR é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DR-008
+  ficheiro: DR
+  pagina: 15
+  resumo: Custo das mercadorias vendidas e das matérias consumidas; P14↔BA13
+  descricao: "Custo das mercadorias vendidas e das matérias consumidas – Deve ser coincidente com o saldo das contas apresentadas no ficheiro BA indicadas na TRCDR. O período 14 do ficheiro DR é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DR-009
+  ficheiro: DR
+  pagina: 15
+  resumo: Fornecimentos e serviços externos; P14↔BA13
+  descricao: "Fornecimentos e serviços externos – Deve ser coincidente com o saldo das contas apresentadas no ficheiro BA indicadas na TRCDR. O período 14 do ficheiro DR é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DR-010
+  ficheiro: DR
+  pagina: 15
+  resumo: Gastos com pessoal; P14↔BA13
+  descricao: "Gastos com pessoal – Deve ser coincidente com o saldo das contas apresentadas no ficheiro BA indicadas na TRCDR. O período 14 do ficheiro DR é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DR-011
+  ficheiro: DR
+  pagina: 15
+  resumo: Transferências e subsídios concedidos; P14↔BA13
+  descricao: "Transferências e subsídios concedidos – Deve ser coincidente com o saldo das contas apresentadas no ficheiro BA indicadas na TRCDR. O período 14 do ficheiro DR é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DR-012
+  ficheiro: DR
+  pagina: 15
+  resumo: Prestações sociais; P14↔BA13
+  descricao: "Prestações sociais – Deve ser coincidente com o saldo das contas apresentadas no ficheiro BA indicadas na TRCDR. O período 14 do ficheiro DR é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DR-013
+  ficheiro: DR
+  pagina: 15
+  resumo: Imparidade de inventários e ativos biológicos (perdas/reversões); P14↔BA13
+  descricao: "Imparidade de inventários e ativos biológicos (perdas/reversões) – Deve ser coincidente com o saldo das contas apresentadas no ficheiro BA indicadas na TRCDR. O período 14 do ficheiro DR é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DR-014
+  ficheiro: DR
+  pagina: 15
+  resumo: Imparidade de dívidas a receber (perdas/reversões); P14↔BA13
+  descricao: "Imparidade de dívidas a receber (perdas/reversões) – Deve ser coincidente com o saldo das contas apresentadas no ficheiro BA indicadas na TRCDR. O período 14 do ficheiro DR é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DR-015
+  ficheiro: DR
+  pagina: 16
+  resumo: Provisões (aumentos/reduções); P14↔BA13
+  descricao: "Provisões (aumentos/reduções) – Deve ser coincidente com o saldo das contas apresentadas no ficheiro BA indicadas na TRCDR. O período 14 do ficheiro DR é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DR-016
+  ficheiro: DR
+  pagina: 16
+  resumo: Imparidade de investimentos não depreciáveis/amortizáveis (perdas/reversões); P14↔BA13
+  descricao: "Imparidade de investimentos não depreciáveis/amortizáveis (perdas/reversões) – Deve ser coincidente com o saldo das contas apresentadas no ficheiro BA indicadas na TRCDR. O período 14 do ficheiro DR é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DR-017
+  ficheiro: DR
+  pagina: 16
+  resumo: Aumentos/reduções de justo valor; P14↔BA13
+  descricao: "Aumentos/reduções de justo valor – Deve ser coincidente com o saldo das contas apresentadas no ficheiro BA indicadas na TRCDR. O período 14 do ficheiro DR é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DR-018
+  ficheiro: DR
+  pagina: 16
+  resumo: Outros rendimentos; P14↔BA13
+  descricao: "Outros rendimentos – Deve ser coincidente com o saldo das contas apresentadas no ficheiro BA indicadas na TRCDR. O período 14 do ficheiro DR é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DR-019
+  ficheiro: DR
+  pagina: 16
+  resumo: Outros gastos; P14↔BA13
+  descricao: "Outros gastos – Deve ser coincidente com o saldo das contas apresentadas no ficheiro BA indicadas na TRCDR. O período 14 do ficheiro DR é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DR-020
+  ficheiro: DR
+  pagina: 16
+  resumo: Gastos/reversões de depreciação e amortização; P14↔BA13
+  descricao: "Gastos/reversões de depreciação e amortização – Deve ser coincidente com o saldo das contas apresentadas no ficheiro BA indicadas na TRCDR. O período 14 do ficheiro DR é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DR-021
+  ficheiro: DR
+  pagina: 16
+  resumo: Imparidade de investimentos depreciáveis/amortizáveis (perdas/reversões); P14↔BA13
+  descricao: "Imparidade de investimentos depreciáveis/amortizáveis (perdas/reversões) – Deve ser coincidente com o saldo das contas apresentadas no ficheiro BA indicadas na TRCDR. O período 14 do ficheiro DR é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DR-022
+  ficheiro: DR
+  pagina: 16
+  resumo: Juros e rendimentos similares obtidos; P14↔BA13
+  descricao: "Juros e rendimentos similares obtidos – Deve ser coincidente com o saldo das contas apresentadas no ficheiro BA indicadas na TRCDR. O período 14 do ficheiro DR é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DR-023
+  ficheiro: DR
+  pagina: 16
+  resumo: Juros e gastos similares suportados; P14↔BA13
+  descricao: "Juros e gastos similares suportados – Deve ser coincidente com o saldo das contas apresentadas no ficheiro BA indicadas na TRCDR. O período 14 do ficheiro DR é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DR-024
+  ficheiro: DR
+  pagina: 16
+  resumo: Imposto sobre o rendimento; P14↔BA13
+  descricao: "Imposto sobre o rendimento – Deve ser coincidente com o saldo das contas apresentadas no ficheiro BA indicadas na TRCDR. O período 14 do ficheiro DR é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DR-025
+  ficheiro: DR
+  pagina: 16
+  resumo: Os totais e subtotais da DR são coerentes com o detalhe
+  descricao: "Os totais e subtotais da DR devem ser coerentes com o detalhe apresentado."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: D
+  tabela_fonte: NT2017n1_RubricasDR_Desde2022.xml
+  implementacao: nivel_3
+  lote: 2
+- codigo: DR-026
+  ficheiro: DR
+  pagina: 16
+  resumo: Rendimentos/gastos imputados de entidades controladas, associadas e empreendimentos conjuntos; P14↔BA13
+  descricao: "Rendimentos / Gastos imputados de entidades controladas, associadas e empreendimentos conjuntos - Deve ser coincidente com o saldo das contas apresentadas no ficheiro BA indicadas na TRCDR. O período 14 do ficheiro DR é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DR-027
+  ficheiro: DR
+  pagina: 16
+  resumo: Todas as rubricas previstas constam do ficheiro, mesmo a zero
+  descricao: Todas as rubricas previstas para a DR devem constar obrigatoriamente neste ficheiro, mesmo que apresentem valor igual a zero.
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: D
+  tabela_fonte: NT2017n1_RubricasDR_Desde2022.xml
+  implementacao: nivel_3
+  lote: 1
+- codigo: DAPL-001
+  ficheiro: DAPL
+  pagina: 16
+  resumo: O total do património líquido coincide com o do BLC
+  descricao: "O total do património líquido deve ser coincidente com o do BLC."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-ficheiro
+  cruza_com: BLC
+  implementacao: nao
+  lote: fase7
+- codigo: DAPL-002
+  ficheiro: DAPL
+  pagina: 16
+  resumo: Todas as rubricas previstas constam do ficheiro, mesmo a zero
+  descricao: Todas as rubricas previstas para a DAPL devem constar obrigatoriamente neste ficheiro, mesmo que apresentem valor igual a zero.
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: aviso, origem: "decisão da pessoa, P-42, 2026-11-30"}
+  notas: "Antes: erro (documento 2026). Os DAPL de 2026 aceites pelo S3CP não trazem DAPL17 nem DAPL18 (D-60)."
+  nivel: D
+  tabela_fonte: NT2017n1_RubricasDAPL_2019.xml
+  implementacao: nivel_3
+  lote: 1
+- codigo: DFC-001
+  ficheiro: DFC
+  pagina: 16
+  resumo: Saldo para a gerência seguinte de execução orçamental (DFC) = saldo para a gerência seguinte de operações orçamentais (DDORC)
+  descricao: "O “saldo para a gerência seguinte de execução orçamental” do ficheiro DFC deve ser coincidente com o “saldo para a gerência seguinte de operações orçamentais” do ficheiro DDORC."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026; confirmado por relatório do S3CP}
+  nivel: X-ficheiro
+  cruza_com: DDORC
+  implementacao: nao
+  lote: fase7
+- codigo: DFC-002
+  ficheiro: DFC
+  pagina: 16
+  resumo: Saldo para a gerência seguinte de operações de tesouraria (DFC) = o mesmo saldo da DDORC
+  descricao: "O “saldo para a gerência seguinte de operações de tesouraria” do ficheiro DFC deve ser coincidente com o “saldo para a gerência seguinte de operações de tesouraria” do ficheiro DDORC."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026; confirmado por relatório do S3CP}
+  nivel: X-ficheiro
+  cruza_com: DDORC
+  implementacao: nao
+  lote: fase7
+- codigo: DFC-003
+  ficheiro: DFC
+  pagina: 16
+  resumo: Saldo para a gerência seguinte ≤ soma dos saldos das contas 11, 12, 13.2 e 13.3 do BA
+  descricao: "O “saldo para a gerência seguinte” do ficheiro DFC deve ser menor ou igual ao somatório dos saldos das contas 11, 12, 13.2 e 13.3 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: aviso, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: DFC-004
+  ficheiro: DFC
+  pagina: 16
+  resumo: Todas as rubricas previstas constam do ficheiro, mesmo a zero
+  descricao: Todas as rubricas previstas para a DFC devem constar obrigatoriamente neste ficheiro, mesmo que apresentem valor igual a zero.
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: D
+  tabela_fonte: NT2017n1_RubricasDFC_2019.xml
+  implementacao: nivel_3
+  lote: 1
+- codigo: EC-001
+  ficheiro: EC
+  pagina: 17
+  resumo: Os códigos CPV são validados contra um ficheiro de dados mestre
+  descricao: "Os códigos usados na coluna CPV (vocabulário comum para os contratos públicos) são validados contra um ficheiro de dados mestre."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: EXT
+  implementacao: nao
+- codigo: EC-002
+  ficheiro: EC
+  pagina: 17
+  resumo: Os códigos de Fonte de Financiamento são validados contra um ficheiro de dados mestre
+  descricao: "Os códigos de Fonte de Financiamento são validados contra um ficheiro de dados mestre."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: D
+  implementacao: nao
+  motivo: Depende de dados que só o S3CP tem (D-21, D-25)
+- codigo: EC-003
+  ficheiro: EC
+  pagina: 17
+  resumo: As rubricas orçamentais estão conformes com a tabela fonte de rubricas do EC
+  descricao: "As rubricas orçamentais constantes no EC têm de estar em conformidade com a tabela fonte de rubricas orçamentais para o EC"
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: D
+  tabela_fonte: NT2017n1_RubricasEC_2019.xml
+  implementacao: nivel_3
+  lote: 2
+- codigo: EC-004
+  ficheiro: EC
+  pagina: 17
+  resumo: Pagamentos previstos para anos futuros, coluna [n+1] ≤ saldo da conta 0421 do BA; P14↔BA13
+  descricao: "Os montantes de “Pagamentos previstos para anos futuros” na coluna [n+1] devem ser menores ou iguais ao saldo da conta 0421 da NCP26 constante do ficheiro BA. O período 14 do ficheiro EC é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: trimestral, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: EC-005
+  ficheiro: EC
+  pagina: 17
+  resumo: Idem, coluna [n+2] ≤ conta 0422; P14↔BA13
+  descricao: "Os montantes de “Pagamentos previstos para anos futuros” na coluna [n+2] devem ser menores ou iguais ao saldo da conta 0422 da NCP26 constante do ficheiro BA. O período 14 do ficheiro EC é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: trimestral, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: EC-006
+  ficheiro: EC
+  pagina: 17
+  resumo: Idem, coluna [n+3] ≤ conta 0423; P14↔BA13
+  descricao: "Os montantes de “Pagamentos previstos para anos futuros” na coluna [n+3] devem ser menores ou iguais ao saldo da conta 0423 da NCP26 constante do ficheiro BA. O período 14 do ficheiro EC é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: trimestral, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: EC-007
+  ficheiro: EC
+  pagina: 17
+  resumo: Idem, coluna [n+4] ≤ conta 0424; P14↔BA13
+  descricao: "Os montantes de “Pagamentos previstos para anos futuros” na coluna [n+4] devem ser menores ou iguais ao saldo da conta 0424 da NCP26 constante do ficheiro BA. O período 14 do ficheiro EC é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: trimestral, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: EC-008
+  ficheiro: EC
+  pagina: 17
+  resumo: Idem, coluna "Anos seguintes" ≤ conta 0425; P14↔BA13
+  descricao: "Os montantes de “Pagamentos previstos para anos futuros” na coluna “Anos seguintes” devem ser menores ou iguais ao saldo da conta 0425 da NCP26 constante do ficheiro BA. O período 14 do ficheiro EC é validado com o período 13 do ficheiro BA."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: trimestral, origem: documento 2026}
+  nivel: X-BA
+  implementacao: nao
+  lote: fase7
+- codigo: AI-001
+  ficheiro: AI
+  codigo_original: AI/AFT/PI-001
+  pagina: 17
+  resumo: Quantia escriturada inicial = quantia escriturada final recebida no período 14 do ano n-1
+  descricao: "Os valores da coluna “quantia escriturada inicial\" devem ser coincidentes com os valores da coluna “quantia escriturada final” rececionada no período 14 do ano n-1."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: P
+  implementacao: nao
+  lote: fase7
+- codigo: AI-002
+  ficheiro: AI
+  codigo_original: AI/AFT/PI-002
+  pagina: 17
+  resumo: O total de AI-A, AFT-A e PI-A (modelo do justo valor e modelo do custo) = coluna "Adições" do ficheiro respetivo
+  descricao: "A coluna do total de cada um dos ficheiros identificados (AI-A, AFT-A e PI-A para o modelo do justo valor e modelo do custo) deve ser coincidente com a coluna “Adições” do respetivo ficheiro (AI, AFT, PI para o modelo do justo valor e modelo do custo)."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: D
+  implementacao: nivel_3
+  lote: 2
+- codigo: AI-003
+  ficheiro: AI
+  codigo_original: AI/AFT/PI-003
+  pagina: 17
+  resumo: O total de AI-D, AFT-D e PI-D = coluna "Diminuições" do ficheiro respetivo
+  descricao: "A coluna do total de cada um dos ficheiros identificados (AI-D, AFT-D e PI-D para o modelo do justo valor e modelo do custo) deve ser coincidente com a coluna “Diminuições” do respetivo ficheiro (AI, AFT, PI para o modelo do justo valor e modelo do custo)."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: D
+  implementacao: nivel_3
+  lote: 2
+- codigo: AI-004
+  ficheiro: AI
+  codigo_original: AI/AFT/PI-004
+  pagina: 17
+  resumo: Quantia escriturada final = valores do BLC do mesmo período, por natureza de ativo em linha
+  descricao: "Os valores da coluna “quantia escriturada final \" devem ser coincidentes com os valores do ficheiro BLC referente ao mesmo período, sendo esta regra aplicada a cada uma das naturezas de ativo apresentadas em linha nos respetivos ficheiros (AI, AFT e PI para o modelo do justo valor e modelo do custo)."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-ficheiro
+  cruza_com: BLC
+  implementacao: nao
+  lote: fase7
+- codigo: AI-005
+  ficheiro: AI
+  codigo_original: AI/AFT/PI-005
+  pagina: 17
+  resumo: Todas as rubricas previstas constam dos ficheiros, mesmo a zero
+  descricao: "Todas as rubricas previstas para os ficheiros AI/AFT/PI devem constar obrigatoriamente nestes ficheiros, mesmo que apresentem valor igual a zero."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: D
+  tabela_fonte: NT2017n1_RubricasAI.xml
+  implementacao: nivel_3
+  lote: 2
+- codigo: AFT-001
+  ficheiro: AFT
+  codigo_original: AI/AFT/PI-001
+  pagina: 17
+  resumo: Quantia escriturada inicial = quantia escriturada final recebida no período 14 do ano n-1
+  descricao: "Os valores da coluna “quantia escriturada inicial\" devem ser coincidentes com os valores da coluna “quantia escriturada final” rececionada no período 14 do ano n-1."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: P
+  implementacao: nao
+  lote: fase7
+- codigo: AFT-002
+  ficheiro: AFT
+  codigo_original: AI/AFT/PI-002
+  pagina: 17
+  resumo: O total de AI-A, AFT-A e PI-A (modelo do justo valor e modelo do custo) = coluna "Adições" do ficheiro respetivo
+  descricao: "A coluna do total de cada um dos ficheiros identificados (AI-A, AFT-A e PI-A para o modelo do justo valor e modelo do custo) deve ser coincidente com a coluna “Adições” do respetivo ficheiro (AI, AFT, PI para o modelo do justo valor e modelo do custo)."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: D
+  implementacao: nivel_3
+  lote: 2
+- codigo: AFT-003
+  ficheiro: AFT
+  codigo_original: AI/AFT/PI-003
+  pagina: 17
+  resumo: O total de AI-D, AFT-D e PI-D = coluna "Diminuições" do ficheiro respetivo
+  descricao: "A coluna do total de cada um dos ficheiros identificados (AI-D, AFT-D e PI-D para o modelo do justo valor e modelo do custo) deve ser coincidente com a coluna “Diminuições” do respetivo ficheiro (AI, AFT, PI para o modelo do justo valor e modelo do custo)."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: D
+  implementacao: nivel_3
+  lote: 2
+- codigo: AFT-004
+  ficheiro: AFT
+  codigo_original: AI/AFT/PI-004
+  pagina: 17
+  resumo: Quantia escriturada final = valores do BLC do mesmo período, por natureza de ativo em linha
+  descricao: "Os valores da coluna “quantia escriturada final \" devem ser coincidentes com os valores do ficheiro BLC referente ao mesmo período, sendo esta regra aplicada a cada uma das naturezas de ativo apresentadas em linha nos respetivos ficheiros (AI, AFT e PI para o modelo do justo valor e modelo do custo)."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026; confirmado por relatório do S3CP}
+  nivel: X-ficheiro
+  cruza_com: BLC
+  implementacao: nao
+  lote: fase7
+- codigo: AFT-005
+  ficheiro: AFT
+  codigo_original: AI/AFT/PI-005
+  pagina: 17
+  resumo: Todas as rubricas previstas constam dos ficheiros, mesmo a zero
+  descricao: "Todas as rubricas previstas para os ficheiros AI/AFT/PI devem constar obrigatoriamente nestes ficheiros, mesmo que apresentem valor igual a zero."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: D
+  tabela_fonte: NT2017n1_RubricasAFT.xml
+  implementacao: nivel_3
+  lote: 2
+- codigo: PI-001
+  ficheiro: PI
+  codigo_original: AI/AFT/PI-001
+  pagina: 17
+  resumo: Quantia escriturada inicial = quantia escriturada final recebida no período 14 do ano n-1
+  descricao: "Os valores da coluna “quantia escriturada inicial\" devem ser coincidentes com os valores da coluna “quantia escriturada final” rececionada no período 14 do ano n-1."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: P
+  implementacao: nao
+  lote: fase7
+- codigo: PI-002
+  ficheiro: PI
+  codigo_original: AI/AFT/PI-002
+  pagina: 17
+  resumo: O total de AI-A, AFT-A e PI-A (modelo do justo valor e modelo do custo) = coluna "Adições" do ficheiro respetivo
+  descricao: "A coluna do total de cada um dos ficheiros identificados (AI-A, AFT-A e PI-A para o modelo do justo valor e modelo do custo) deve ser coincidente com a coluna “Adições” do respetivo ficheiro (AI, AFT, PI para o modelo do justo valor e modelo do custo)."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: D
+  implementacao: nivel_3
+  lote: 2
+- codigo: PI-003
+  ficheiro: PI
+  codigo_original: AI/AFT/PI-003
+  pagina: 17
+  resumo: O total de AI-D, AFT-D e PI-D = coluna "Diminuições" do ficheiro respetivo
+  descricao: "A coluna do total de cada um dos ficheiros identificados (AI-D, AFT-D e PI-D para o modelo do justo valor e modelo do custo) deve ser coincidente com a coluna “Diminuições” do respetivo ficheiro (AI, AFT, PI para o modelo do justo valor e modelo do custo)."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: D
+  implementacao: nivel_3
+  lote: 2
+- codigo: PI-004
+  ficheiro: PI
+  codigo_original: AI/AFT/PI-004
+  pagina: 17
+  resumo: Quantia escriturada final = valores do BLC do mesmo período, por natureza de ativo em linha
+  descricao: "Os valores da coluna “quantia escriturada final \" devem ser coincidentes com os valores do ficheiro BLC referente ao mesmo período, sendo esta regra aplicada a cada uma das naturezas de ativo apresentadas em linha nos respetivos ficheiros (AI, AFT e PI para o modelo do justo valor e modelo do custo)."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: X-ficheiro
+  cruza_com: BLC
+  implementacao: nao
+  lote: fase7
+- codigo: PI-005
+  ficheiro: PI
+  codigo_original: AI/AFT/PI-005
+  pagina: 17
+  resumo: Todas as rubricas previstas constam dos ficheiros, mesmo a zero
+  descricao: "Todas as rubricas previstas para os ficheiros AI/AFT/PI devem constar obrigatoriamente nestes ficheiros, mesmo que apresentem valor igual a zero."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: D
+  tabela_fonte: NT2017n1_RubricasPI.xml
+  implementacao: nivel_3
+  lote: 2
+- codigo: DPPI-001
+  ficheiro: DPPI
+  pagina: 18
+  resumo: Montante Previsto Total, por projeto e rubrica = Previsto para o Ano N + Previsto para Períodos Futuros
+  descricao: "O Montante Previsto Total, por Projeto e, dentro deste, por rubrica orçamental, tem de ser igual à soma do Montante Previsto para o Ano N com o Montante Previsto para Períodos Futuros."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: D
+  implementacao: nivel_3
+  lote: 2
+- codigo: DPPI-002
+  ficheiro: DPPI
+  pagina: 18
+  resumo: Montante Executado Total, por projeto e rubrica = Executado de Anos Anteriores + Executado no Ano N
+  descricao: "O Montante Executado Total, por Projeto e dentro deste por rubrica orçamental, tem de ser igual à soma do Montante Executado de Anos Anteriores com o Montante Executado Ano N."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: D
+  implementacao: nivel_3
+  lote: 2
+- codigo: DPPI-003
+  ficheiro: DPPI
+  pagina: 18
+  resumo: Por projeto, os valores do Resumo são coerentes com os dos Registos
+  descricao: "Deve ser garantida, por projeto, a coerência dos valores constantes no Resumo com os valores apresentados nos Registos."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: D
+  implementacao: nivel_3
+  lote: 2
+- codigo: DPPI-004
+  ficheiro: DPPI
+  pagina: 18
+  resumo: Nível de execução financeira anual, por número de projeto = Executado no Ano N / Previsto no Ano N
+  descricao: "O nível de Execução Financeira Anual, por Número do Projeto, corresponde ao Montante Executado no Ano N / Montante Previsto no Ano N."
+  descricao_transcrita: true
+  estado: inativada
+  estado_literal: Inativada
+  tipo_mensagem: {esquema: por_definir, origem: por definir (regra eliminada no documento de 2026)}
+  nivel: D
+  implementacao: nao
+  motivo: Regra inativada na norma
+- codigo: DPPI-005
+  ficheiro: DPPI
+  pagina: 18
+  resumo: Nível de execução financeira global, por número de projeto = Executado Total / Previsto Total, sendo Previsto Total = [coluna 20] + [coluna 21]
+  descricao: "O nível de Execução Financeira Global, por Número do Projeto, corresponde ao Montante ExecutadoTotal / Montante Previsto Total. Sendo o Montante Previsto Total = Montante Previsto Total [coluna 20] + Montante executado de Anos anteriores [coluna 21]."
+  descricao_transcrita: true
+  estado: inativada
+  estado_literal: Inativada
+  tipo_mensagem: {esquema: por_definir, origem: por definir (regra eliminada no documento de 2026)}
+  nivel: D
+  implementacao: nao
+  motivo: Regra inativada na norma
+- codigo: DPPI-006
+  ficheiro: DPPI
+  pagina: 18
+  resumo: As rubricas orçamentais estão conformes com a tabela fonte de rubricas do DPPI
+  descricao: "As rubricas orçamentais constantes no DPPI têm de estar em conformidade com a tabela fonte de rubricas orçamentais para o DPPI."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: D
+  tabela_fonte: NT2017n1_RubricasDPPI_2019.xml
+  implementacao: nivel_3
+  lote: 2
+- codigo: DPPI-007
+  ficheiro: DPPI
+  pagina: 18
+  resumo: Soma das fontes de financiamento (RG + RP + UE + EMPR + ND) = Previsto Total [coluna 20] + Executado de Anos Anteriores [coluna 21]
+  descricao: "O somatório dos valores apresentados nas fontes de financiamento (RG + RP + UE + EMPR + ND) tem de ser igual ao Montante Previsto Total [coluna 20] + Montante executado de Anos anteriores [coluna 21]"
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: D
+  implementacao: nivel_3
+  lote: 2
+- codigo: DPPI-008
+  ficheiro: DPPI
+  pagina: 18
+  resumo: Executado no Ano N não pode ser superior ao Previsto no Ano N
+  descricao: "O Montante Executado no Ano N não pode ser superior ao Montante Previsto no Ano N."
+  descricao_transcrita: true
+  estado: ativa
+  tipo_mensagem: {esquema: fixo, valor: erro, origem: documento 2026}
+  nivel: D
+  implementacao: nivel_3
+  lote: 2

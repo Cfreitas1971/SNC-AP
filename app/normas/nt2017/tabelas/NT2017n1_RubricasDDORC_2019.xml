@@ -1,0 +1,994 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<TabelaRubricas>
+	<Cabecalho>
+		<Ficheiro>DDORC</Ficheiro>
+		<Descricao>Demonstração do desempenho orçamental</Descricao>
+		<DataExportacao>2019-01-21T16:05:10.893</DataExportacao>
+	</Cabecalho>
+	<MacroRubricas>
+		<MacroRubrica>
+			<Codigo>P</Codigo>
+			<Designacao>Pagamentos</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+			<ResumoDaFuncao>=DA05 + DOT1</ResumoDaFuncao>
+			<Funcao>
+				<Elemento>
+					<Tipo>RubricaAgregadora</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DA05</Codigo>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DOT1</Codigo>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+			</Funcao>
+		</MacroRubrica>
+		<MacroRubrica>
+			<Codigo>R</Codigo>
+			<Designacao>Recebimentos</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+			<ResumoDaFuncao>=RA06 + ROT1</ResumoDaFuncao>
+			<Funcao>
+				<Elemento>
+					<Tipo>RubricaAgregadora</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>RA06</Codigo>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>ROT1</Codigo>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+			</Funcao>
+		</MacroRubrica>
+	</MacroRubricas>
+	<RubricasAgregadoras>
+		<RubricaAgregadora>
+			<Codigo>DA01</Codigo>
+			<Designacao>Despesa corrente</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+			<ResumoDaFuncao>=D1 + D2 + D3 + D4 + D5</ResumoDaFuncao>
+			<Funcao>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>D1</Codigo>
+					<Designacao>Despesas com o pessoal</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>D2</Codigo>
+					<Designacao>Aquisição de bens e serviços</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>D3</Codigo>
+					<Designacao>Juros e outros encargos</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>D4</Codigo>
+					<Designacao>Transferências e subsídios correntes</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>D5</Codigo>
+					<Designacao>Outras despesas correntes</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+			</Funcao>
+		</RubricaAgregadora>
+		<RubricaAgregadora>
+			<Codigo>DA02</Codigo>
+			<Designacao>Despesa de capital</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+			<ResumoDaFuncao>=D6 + D7 + D8</ResumoDaFuncao>
+			<Funcao>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>D6</Codigo>
+					<Designacao>Aquisição de bens de capital</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>D7</Codigo>
+					<Designacao>Transferência e subsídios de capital</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>D8</Codigo>
+					<Designacao>Outras despesas de capital</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+			</Funcao>
+		</RubricaAgregadora>
+		<RubricaAgregadora>
+			<Codigo>DA03</Codigo>
+			<Designacao>Despesa efetiva [5]</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+			<ResumoDaFuncao>=DA01 + DA02</ResumoDaFuncao>
+			<Funcao>
+				<Elemento>
+					<Tipo>RubricaAgregadora</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DA01</Codigo>
+					<Designacao>Despesa corrente</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>RubricaAgregadora</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DA02</Codigo>
+					<Designacao>Despesa de capital</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+			</Funcao>
+		</RubricaAgregadora>
+		<RubricaAgregadora>
+			<Codigo>DA04</Codigo>
+			<Designacao>Despesa não efetiva [6]</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+			<ResumoDaFuncao>=D10 + D9</ResumoDaFuncao>
+			<Funcao>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>D10</Codigo>
+					<Designacao>Despesa com passivos financeiros</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>D9</Codigo>
+					<Designacao>Despesa com ativos financeiros</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+			</Funcao>
+		</RubricaAgregadora>
+		<RubricaAgregadora>
+			<Codigo>DA05</Codigo>
+			<Designacao>Soma [7] = [5] + [6]</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+			<ResumoDaFuncao>=DA03 + DA04</ResumoDaFuncao>
+			<Funcao>
+				<Elemento>
+					<Tipo>RubricaAgregadora</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DA03</Codigo>
+					<Designacao>Despesa efetiva [5]</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>RubricaAgregadora</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DA04</Codigo>
+					<Designacao>Despesa não efetiva [6]</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+			</Funcao>
+		</RubricaAgregadora>
+		<RubricaAgregadora>
+			<Codigo>DA06</Codigo>
+			<Designacao>Saldo para a gerência seguinte</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+			<ResumoDaFuncao>=DA07 + DA08</ResumoDaFuncao>
+			<Funcao>
+				<Elemento>
+					<Tipo>RubricaAgregadora</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DA07</Codigo>
+					<Designacao>Operações orçamentais [8] = [4] - [7]</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>RubricaAgregadora</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DA08</Codigo>
+					<Designacao>Operações de tesouraria [D] = [A] + [B] - [C]</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+			</Funcao>
+		</RubricaAgregadora>
+		<RubricaAgregadora>
+			<Codigo>DA07</Codigo>
+			<Designacao>Operações orçamentais [8] = [4] - [7]</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+			<ResumoDaFuncao>=RA06 - DA05</ResumoDaFuncao>
+			<Funcao>
+				<Elemento>
+					<Tipo>RubricaAgregadora</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>RA06</Codigo>
+					<Designacao>Soma [4] = [1]+[2]+[3]</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>RubricaAgregadora</Tipo>
+					<Sinal> - </Sinal>
+					<Codigo>DA05</Codigo>
+					<Designacao>Soma [7] = [5] + [6]</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+			</Funcao>
+		</RubricaAgregadora>
+		<RubricaAgregadora>
+			<Codigo>DA08</Codigo>
+			<Designacao>Operações de tesouraria [D] = [A] + [B] - [C]</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+			<ResumoDaFuncao>=RI03 + ROT1 - DOT1</ResumoDaFuncao>
+			<Funcao>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>RI03</Codigo>
+					<Designacao>Operações de tesouraria [A]</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>ROT1</Codigo>
+					<Designacao>Operações de Tesouraria [B]</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> - </Sinal>
+					<Codigo>DOT1</Codigo>
+					<Designacao>Operações de tesouraria [C]</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+			</Funcao>
+		</RubricaAgregadora>
+		<RubricaAgregadora>
+			<Codigo>DA09</Codigo>
+			<Designacao>Saldo Global [2] - [5]</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+			<ResumoDaFuncao>=RA04 - DA03</ResumoDaFuncao>
+			<Funcao>
+				<Elemento>
+					<Tipo>RubricaAgregadora</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>RA04</Codigo>
+					<Designacao>Receita Efetiva [2]</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>RubricaAgregadora</Tipo>
+					<Sinal> - </Sinal>
+					<Codigo>DA03</Codigo>
+					<Designacao>Despesa efetiva [5]</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+			</Funcao>
+		</RubricaAgregadora>
+		<RubricaAgregadora>
+			<Codigo>DA10</Codigo>
+			<Designacao>Despesa primária</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+			<ResumoDaFuncao>=DA03 - D3</ResumoDaFuncao>
+			<Funcao>
+				<Elemento>
+					<Tipo>RubricaAgregadora</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DA03</Codigo>
+					<Designacao>Despesa efetiva [5]</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> - </Sinal>
+					<Codigo>D3</Codigo>
+					<Designacao>Juros e outros encargos</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+			</Funcao>
+		</RubricaAgregadora>
+		<RubricaAgregadora>
+			<Codigo>DA11</Codigo>
+			<Designacao>Saldo corrente</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+			<ResumoDaFuncao>=RA02 - DA01</ResumoDaFuncao>
+			<Funcao>
+				<Elemento>
+					<Tipo>RubricaAgregadora</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>RA02</Codigo>
+					<Designacao>Receita Corrente</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>RubricaAgregadora</Tipo>
+					<Sinal> - </Sinal>
+					<Codigo>DA01</Codigo>
+					<Designacao>Despesa corrente</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+			</Funcao>
+		</RubricaAgregadora>
+		<RubricaAgregadora>
+			<Codigo>DA12</Codigo>
+			<Designacao>Saldo de capital</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+			<ResumoDaFuncao>=RA03 - DA02</ResumoDaFuncao>
+			<Funcao>
+				<Elemento>
+					<Tipo>RubricaAgregadora</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>RA03</Codigo>
+					<Designacao>Receita de Capital</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>RubricaAgregadora</Tipo>
+					<Sinal> - </Sinal>
+					<Codigo>DA02</Codigo>
+					<Designacao>Despesa de capital</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+			</Funcao>
+		</RubricaAgregadora>
+		<RubricaAgregadora>
+			<Codigo>DA13</Codigo>
+			<Designacao>Saldo Primário</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+			<ResumoDaFuncao>=D3 + RA04 - DA03</ResumoDaFuncao>
+			<Funcao>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>D3</Codigo>
+					<Designacao>Juros e outros encargos</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>RubricaAgregadora</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>RA04</Codigo>
+					<Designacao>Receita Efetiva [2]</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>RubricaAgregadora</Tipo>
+					<Sinal> - </Sinal>
+					<Codigo>DA03</Codigo>
+					<Designacao>Despesa efetiva [5]</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+			</Funcao>
+		</RubricaAgregadora>
+		<RubricaAgregadora>
+			<Codigo>DA14</Codigo>
+			<Designacao>Receita total [1] + [2] + [3]</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+			<ResumoDaFuncao>=RA06</ResumoDaFuncao>
+			<Funcao>
+				<Elemento>
+					<Tipo>RubricaAgregadora</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>RA06</Codigo>
+					<Designacao>Soma [4] = [1]+[2]+[3]</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+			</Funcao>
+		</RubricaAgregadora>
+		<RubricaAgregadora>
+			<Codigo>DA15</Codigo>
+			<Designacao>Despesa Total [5] + [6]</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+			<ResumoDaFuncao>=DA05</ResumoDaFuncao>
+			<Funcao>
+				<Elemento>
+					<Tipo>RubricaAgregadora</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>DA05</Codigo>
+					<Designacao>Soma [7] = [5] + [6]</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+			</Funcao>
+		</RubricaAgregadora>
+		<RubricaAgregadora>
+			<Codigo>RA01</Codigo>
+			<Designacao>Saldo de gerência anterior</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+			<ResumoDaFuncao>=RI01 + RI02 + RI03 - RI04</ResumoDaFuncao>
+			<Funcao>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>RI01</Codigo>
+					<Designacao>Operações Orçamentais [1]</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>RI02</Codigo>
+					<Designacao>Devolução do saldo oper. orçamentais </Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>RI03</Codigo>
+					<Designacao>Operações de tesouraria [A]</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> - </Sinal>
+					<Codigo>RI04</Codigo>
+					<Designacao>Recebimento do saldo devolvido por terceiras entidades</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+			</Funcao>
+		</RubricaAgregadora>
+		<RubricaAgregadora>
+			<Codigo>RA02</Codigo>
+			<Designacao>Receita Corrente</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+			<ResumoDaFuncao>=R1 + R2 + R3 + R4 + R5 + R6 + R7</ResumoDaFuncao>
+			<Funcao>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>R1</Codigo>
+					<Designacao>Receita Fiscal</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>R2</Codigo>
+					<Designacao>Contribuições para sistemas de proteção social e subsistemas de saúde</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>R3</Codigo>
+					<Designacao>Taxas, multas e outras penalidades</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>R4</Codigo>
+					<Designacao>Rendimentos de propriedade</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>R5</Codigo>
+					<Designacao>Transferências e subsídios correntes</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>R6</Codigo>
+					<Designacao>Venda de bens e serviços</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>R7</Codigo>
+					<Designacao>Outras receitas correntes</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+			</Funcao>
+		</RubricaAgregadora>
+		<RubricaAgregadora>
+			<Codigo>RA03</Codigo>
+			<Designacao>Receita de Capital</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+			<ResumoDaFuncao>=R10 + R8 + R9</ResumoDaFuncao>
+			<Funcao>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>R10</Codigo>
+					<Designacao>Outras receitas de capital</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>R8</Codigo>
+					<Designacao>Venda de bens de investimento</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>R9</Codigo>
+					<Designacao>Transferências e subsídios de capital</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+			</Funcao>
+		</RubricaAgregadora>
+		<RubricaAgregadora>
+			<Codigo>RA04</Codigo>
+			<Designacao>Receita Efetiva [2]</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+			<ResumoDaFuncao>=R11 + RA02 + RA03</ResumoDaFuncao>
+			<Funcao>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>R11</Codigo>
+					<Designacao>Reposições não abatidas aos pagamentos</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>RubricaAgregadora</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>RA02</Codigo>
+					<Designacao>Receita Corrente</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>RubricaAgregadora</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>RA03</Codigo>
+					<Designacao>Receita de Capital</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+			</Funcao>
+		</RubricaAgregadora>
+		<RubricaAgregadora>
+			<Codigo>RA05</Codigo>
+			<Designacao>Receita não efetiva [3]</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+			<ResumoDaFuncao>=R12 + R13</ResumoDaFuncao>
+			<Funcao>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>R12</Codigo>
+					<Designacao>Receita com ativos financeiros</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>R13</Codigo>
+					<Designacao>Receita com passivos financeiros</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+			</Funcao>
+		</RubricaAgregadora>
+		<RubricaAgregadora>
+			<Codigo>RA06</Codigo>
+			<Designacao>Soma [4] = [1]+[2]+[3]</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+			<ResumoDaFuncao>=RA04 + RA05 + RI01</ResumoDaFuncao>
+			<Funcao>
+				<Elemento>
+					<Tipo>RubricaAgregadora</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>RA04</Codigo>
+					<Designacao>Receita Efetiva [2]</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>RubricaAgregadora</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>RA05</Codigo>
+					<Designacao>Receita não efetiva [3]</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+				<Elemento>
+					<Tipo>Rubrica</Tipo>
+					<Sinal> + </Sinal>
+					<Codigo>RI01</Codigo>
+					<Designacao>Operações Orçamentais [1]</Designacao>
+					<Obrigatorio>true</Obrigatorio>
+				</Elemento>
+			</Funcao>
+		</RubricaAgregadora>
+	</RubricasAgregadoras>
+	<Rubricas>
+		<Rubrica>
+			<Rubrica>D1</Rubrica>
+			<Designacao>Despesas com o pessoal</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>D1.1</Rubrica>
+			<Designacao>Remunerações Certas e Permanentes</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>D1.2</Rubrica>
+			<Designacao>Abonos Variáveis ou Eventuais</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>D1.3</Rubrica>
+			<Designacao>Segurança Social</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>D10</Rubrica>
+			<Designacao>Despesa com passivos financeiros</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>D2</Rubrica>
+			<Designacao>Aquisição de bens e serviços</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>D3</Rubrica>
+			<Designacao>Juros e outros encargos</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>D4</Rubrica>
+			<Designacao>Transferências e subsídios correntes</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>D4.1</Rubrica>
+			<Designacao>Transferências correntes</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>D4.1.1</Rubrica>
+			<Designacao>Administrações Públicas</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>D4.1.1.1</Rubrica>
+			<Designacao>Administração Central - Estado Português</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>D4.1.1.2</Rubrica>
+			<Designacao>Administração Central - Outras entidades</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>D4.1.1.3</Rubrica>
+			<Designacao>Segurança Social</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>D4.1.1.4</Rubrica>
+			<Designacao>Administração Regional</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>D4.1.1.5</Rubrica>
+			<Designacao>Administração Local</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>D4.1.2</Rubrica>
+			<Designacao>Entidades do setor não lucrativo</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>D4.1.3</Rubrica>
+			<Designacao>Famílias</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>D4.1.4</Rubrica>
+			<Designacao>Outras</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>D4.2</Rubrica>
+			<Designacao>Subsídios correntes</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>D5</Rubrica>
+			<Designacao>Outras despesas correntes</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>D6</Rubrica>
+			<Designacao>Aquisição de bens de capital</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>D7</Rubrica>
+			<Designacao>Transferência e subsídios de capital</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>D7.1</Rubrica>
+			<Designacao>Transferências de capital</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>D7.1.1</Rubrica>
+			<Designacao>Administrações Públicas</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>D7.1.1.1</Rubrica>
+			<Designacao>Administração Central - Estado Português</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>D7.1.1.2</Rubrica>
+			<Designacao>Administração Central - Outras entidades</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>D7.1.1.3</Rubrica>
+			<Designacao>Segurança Social</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>D7.1.1.4</Rubrica>
+			<Designacao>Administração Regional</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>D7.1.1.5</Rubrica>
+			<Designacao>Administração Local</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>D7.1.2</Rubrica>
+			<Designacao>Entidades do setor não lucrativo</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>D7.1.3</Rubrica>
+			<Designacao>Famílias</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>D7.1.4</Rubrica>
+			<Designacao>Outras</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>D7.2</Rubrica>
+			<Designacao>Subsídios de capital</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>D8</Rubrica>
+			<Designacao>Outras despesas de capital</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>D9</Rubrica>
+			<Designacao>Despesa com ativos financeiros</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>DOT1</Rubrica>
+			<Designacao>Operações de tesouraria [C]</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>R1</Rubrica>
+			<Designacao>Receita Fiscal</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>R1.1</Rubrica>
+			<Designacao>Impostos diretos</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>R1.2</Rubrica>
+			<Designacao>Impostos indiretos</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>R10</Rubrica>
+			<Designacao>Outras receitas de capital</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>R11</Rubrica>
+			<Designacao>Reposições não abatidas aos pagamentos</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>R12</Rubrica>
+			<Designacao>Receita com ativos financeiros</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>R13</Rubrica>
+			<Designacao>Receita com passivos financeiros</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>R2</Rubrica>
+			<Designacao>Contribuições para sistemas de proteção social e subsistemas de saúde</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>R3</Rubrica>
+			<Designacao>Taxas, multas e outras penalidades</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>R4</Rubrica>
+			<Designacao>Rendimentos de propriedade</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>R5</Rubrica>
+			<Designacao>Transferências e subsídios correntes</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>R5.1</Rubrica>
+			<Designacao>Transferências correntes</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>R5.1.1</Rubrica>
+			<Designacao>Administrações Públicas</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>R5.1.1.1</Rubrica>
+			<Designacao>Administração Central - Estado Português</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>R5.1.1.2</Rubrica>
+			<Designacao>Administração Central - Outras entidades</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>R5.1.1.3</Rubrica>
+			<Designacao>Segurança Social</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>R5.1.1.4</Rubrica>
+			<Designacao>Administração Regional</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>R5.1.1.5</Rubrica>
+			<Designacao>Administração Local</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>R5.1.2</Rubrica>
+			<Designacao>Exterior - U E</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>R5.1.3</Rubrica>
+			<Designacao>Outras</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>R5.2</Rubrica>
+			<Designacao>Subsídios correntes</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>R6</Rubrica>
+			<Designacao>Venda de bens e serviços</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>R7</Rubrica>
+			<Designacao>Outras receitas correntes</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>R8</Rubrica>
+			<Designacao>Venda de bens de investimento</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>R9</Rubrica>
+			<Designacao>Transferências e subsídios de capital</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>R9.1</Rubrica>
+			<Designacao>Transferências de capital</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>R9.1.1</Rubrica>
+			<Designacao>Administrações Públicas</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>R9.1.1.1</Rubrica>
+			<Designacao>Administração Central - Estado Português</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>R9.1.1.2</Rubrica>
+			<Designacao>Administração Central - Outras entidades</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>R9.1.1.3</Rubrica>
+			<Designacao>Segurança Social</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>R9.1.1.4</Rubrica>
+			<Designacao>Administração Regional</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>R9.1.1.5</Rubrica>
+			<Designacao>Administração Local</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>R9.1.2</Rubrica>
+			<Designacao>Exterior - U E</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>R9.1.3</Rubrica>
+			<Designacao>Outras</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>R9.2</Rubrica>
+			<Designacao>Subsídios de capital</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>RI01</Rubrica>
+			<Designacao>Operações Orçamentais [1]</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>RI02</Rubrica>
+			<Designacao>Devolução do saldo oper. orçamentais </Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>RI03</Rubrica>
+			<Designacao>Operações de tesouraria [A]</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>RI04</Rubrica>
+			<Designacao>Recebimento do saldo devolvido por terceiras entidades</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+		<Rubrica>
+			<Rubrica>ROT1</Rubrica>
+			<Designacao>Operações de Tesouraria [B]</Designacao>
+			<Obrigatorio>true</Obrigatorio>
+		</Rubrica>
+	</Rubricas>
+</TabelaRubricas>

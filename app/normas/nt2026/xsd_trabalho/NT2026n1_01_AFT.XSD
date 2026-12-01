@@ -1,0 +1,267 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- Cópia de trabalho gerada por scripts/gerar_xsd_trabalho.py a partir de dados/NT2026/NT2026n1_01_AFT.XSD (SHA-256 2eeb6e0bc699d738db957aba3c025663ea682606c2ef099a7d64a2312a0ffe92). Correções: nenhuma. Não editar à mão. -->
+<xs:schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" attributeFormDefault="unqualified" elementFormDefault="qualified" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+	<xs:include schemaLocation="NT2026n1_01_TiposDadosS3CP.XSD"/>
+	<xs:include schemaLocation="NT2026n1_01_TiposDadosRubricas.XSD"/>
+	<!--
+		Proprietário: Entidade Orçamental
+		Projeto: S3CP
+		Versão: NT2026n1_01
+		Data da versão:2026/08/07
+		Observações:  
+	--> 
+	<xs:element name="AFT">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="Cabecalho">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="Entidade" type="StringNIF" />
+							<!--Neste campo deverá constar o NIF da Entidade. -->
+							<xs:element name="Data" type="DataHora" />
+							<!--A data tem o seguinte formato AAAA-MM-DDThh:mm:ss-->
+							<xs:element name="Ano" type="Ano" />
+							<!--valor inteiro maior que 2010-->
+							<xs:element name="Periodicidade" type="PeriodicidadeAFT" />
+							<!-- Consultar tabela de Periodicidade em "Periodicidade.xml" -->
+							<xs:element name="Periodo" type="StringNum3" />
+							<!-- Consultar tabela de Periodos em "Periodo.xml" -->
+							<xs:element name="PlanoContasLocal" type="xs:string" />
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="AtivosFixosTangiveis">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="ResumoAFT">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="MacroRubricas" maxOccurs="unbounded">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="ID_MacroRubrica" type="InteiroMaiorQueZero" />
+													<xs:element name="MacroRubrica" type="MacroRubricaAFT" />
+													<!-- Consultar tabela de Rubricas "RubricasAFT.xml" -->
+													<xs:element name="TotalQuantiaEscrituradaInicial" type="DecimalS3CP" />
+													<xs:element name="TotalAdicoes" type="DecimalS3CP" />
+													<xs:element name="TotalTransferenciasInternasEntidade" type="DecimalS3CP" />
+													<xs:element name="TotalRevalorizacoes" type="DecimalS3CP" />
+													<xs:element name="TotalReversoesPerdasImparidade" type="DecimalS3CP" />
+													<xs:element name="TotalPerdasImparidade" type="DecimalS3CP" />
+													<xs:element name="TotalDepreciacoesPeriodo" type="DecimalS3CP" />
+													<xs:element name="TotalDiferencasCambiais" type="DecimalS3CP" />
+													<xs:element name="TotalDiminuicoes" type="DecimalS3CP" />
+													<xs:element name="TotalQuantiaEscrituradaFinal" type="DecimalS3CP" />
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="RubricasAgregadoras" maxOccurs="unbounded">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="ID_RubricasAgregadoras" type="InteiroMaiorQueZero" />
+													<xs:element name="RubricaAgregadora" type="RubricaAgregadoraAFT" />
+													<xs:element name="MacroRubrica" type="MacroRubricaAFT" />
+													<!-- Consultar tabela de Rubricas "RubricasAFT.xml" -->
+													<xs:element name="TotalQuantiaEscrituradaInicial" type="DecimalS3CP" />
+													<xs:element name="TotalAdicoes" type="DecimalS3CP" />
+													<xs:element name="TotalTransferenciasInternasEntidade" type="DecimalS3CP" />
+													<xs:element name="TotalRevalorizacoes" type="DecimalS3CP" />
+													<xs:element name="TotalReversoesPerdasImparidade" type="DecimalS3CP" />
+													<xs:element name="TotalPerdasImparidade" type="DecimalS3CP" />
+													<xs:element name="TotalDepreciacoesPeriodo" type="DecimalS3CP" />
+													<xs:element name="TotalDiferencasCambiais" type="DecimalS3CP" />
+													<xs:element name="TotalDiminuicoes" type="DecimalS3CP" />
+													<xs:element name="TotalQuantiaEscrituradaFinal" type="DecimalS3CP" />
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="Registos">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="Registo" maxOccurs="unbounded">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="ID_Registo" type="InteiroMaiorQueZero" />
+													<xs:element name="Rubrica" type="RubricaAFT" />
+													<!-- Consultar tabela de Rubricas "RubricasAFT.xml" -->
+													<xs:element name="RubricaAgregadora" type="RubricaAgregadoraAFT" />
+													<!-- Consultar tabela de Rubricas "RubricasAFT.xml" -->
+													<xs:element name="MacroRubrica" type="MacroRubricaAFT" />
+													<!-- Consultar tabela de Rubricas "RubricasAFT.xml" -->
+													<xs:element name="QuantiaEscrituradaInicial" type="DecimalS3CP" />
+													<xs:element name="Adicoes" type="DecimalS3CP" />
+													<xs:element name="TransferenciasInternasEntidade" type="DecimalS3CP" />
+													<xs:element name="Revalorizacoes" type="DecimalS3CP" />
+													<xs:element name="ReversoesPerdasImparidade" type="DecimalS3CP" />
+													<xs:element name="PerdasImparidade" type="DecimalS3CP" />
+													<xs:element name="DepreciacoesPeriodo" type="DecimalS3CP" />
+													<xs:element name="DiferencasCambiais" type="DecimalS3CP" />
+													<xs:element name="Diminuicoes" type="DecimalS3CP" />
+													<xs:element name="QuantiaEscrituradaFinal" type="DecimalS3CP" />
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="AtivosFixosTangiveisDesagregacaoAdicoes">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="ResumoAFTDesagregacaoAdicoes">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="MacroRubricas" maxOccurs="unbounded">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="ID_MacroRubricas" type="InteiroMaiorQueZero" />
+													<xs:element name="MacroRubrica" type="MacroRubricaAFT" />
+													<!-- Consultar tabela de Rubricas "RubricasAFT.xml" -->
+													<xs:element name="TotalInternas" type="DecimalS3CP" />
+													<xs:element name="TotalCompra" type="DecimalS3CP" />
+													<xs:element name="TotalCessao" type="DecimalS3CP" />
+													<xs:element name="TotalTransferenciaTroca" type="DecimalS3CP" />
+													<xs:element name="TotalExpropriacao" type="DecimalS3CP" />
+													<xs:element name="TotalDoacaoHerancaLegadoOuPerdidoFavorEstado" type="DecimalS3CP" />
+													<xs:element name="TotalDacaoPagamento" type="DecimalS3CP" />
+													<xs:element name="TotalLocacaoFinanceira" type="DecimalS3CP" />
+													<xs:element name="TotalFusaoCisaoReestruturacao" type="DecimalS3CP" />
+													<xs:element name="TotalOutras" type="DecimalS3CP" />
+													<xs:element name="TotalGeral" type="DecimalS3CP" />
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="RubricasAgregadoras" maxOccurs="unbounded">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="ID_RubricasAgregadoras" type="InteiroMaiorQueZero" />
+													<xs:element name="RubricaAgregadora" type="RubricaAgregadoraAFT" />
+													<xs:element name="MacroRubrica" type="MacroRubricaAFT" />
+													<!-- Consultar tabela de Rubricas "RubricasAFT.xml" -->
+													<xs:element name="TotalInternas" type="DecimalS3CP" />
+													<xs:element name="TotalCompra" type="DecimalS3CP" />
+													<xs:element name="TotalCessao" type="DecimalS3CP" />
+													<xs:element name="TotalTransferenciaTroca" type="DecimalS3CP" />
+													<xs:element name="TotalExpropriacao" type="DecimalS3CP" />
+													<xs:element name="TotalDoacaoHerancaLegadoOuPerdidoFavorEstado" type="DecimalS3CP" />
+													<xs:element name="TotalDacaoPagamento" type="DecimalS3CP" />
+													<xs:element name="TotalLocacaoFinanceira" type="DecimalS3CP" />
+													<xs:element name="TotalFusaoCisaoReestruturacao" type="DecimalS3CP" />
+													<xs:element name="TotalOutras" type="DecimalS3CP" />
+													<xs:element name="TotalGeral" type="DecimalS3CP" />
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="Registos">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="Registo" maxOccurs="unbounded">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="ID_Registo" type="InteiroMaiorQueZero" />
+													<xs:element name="Rubrica" type="RubricaAFT" />
+													<!-- Consultar tabela de Rubricas "RubricasAFT.xml" -->
+													<xs:element name="RubricaAgregadora" type="RubricaAgregadoraAFT" />
+													<!-- Consultar tabela de Rubricas "RubricasAFT.xml" -->
+													<xs:element name="MacroRubrica" type="MacroRubricaAFT" />
+													<!-- Consultar tabela de Rubricas "RubricasAFT.xml" -->
+													<xs:element name="Internas" type="DecimalS3CP" />
+													<xs:element name="Compra" type="DecimalS3CP" />
+													<xs:element name="Cessao" type="DecimalS3CP" />
+													<xs:element name="TransferenciaTroca" type="DecimalS3CP" />
+													<xs:element name="Expropriacao" type="DecimalS3CP" />
+													<xs:element name="DoacaoHerancaLegadoOuPerdidoFavorEstado" type="DecimalS3CP" />
+													<xs:element name="DacaoPagamento" type="DecimalS3CP" />
+													<xs:element name="LocacaoFinanceira" type="DecimalS3CP" />
+													<xs:element name="FusaoCisaoReestruturacao" type="DecimalS3CP" />
+													<xs:element name="Outras" type="DecimalS3CP" />
+													<xs:element name="Total" type="DecimalS3CP" />
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="AtivosFixosTangiveisDesagregacaoDiminuicoes">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="ResumoAFTDesagregacaoDiminuicoes">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="MacroRubricas" maxOccurs="unbounded">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="ID_MacroRubricas" type="InteiroMaiorQueZero" />
+													<xs:element name="MacroRubrica" type="MacroRubricaAFT" />
+													<!-- Consultar tabela de Rubricas "RubricasAFT.xml" -->
+													<xs:element name="TotalAlienacaoTituloOneroso" type="DecimalS3CP" />
+													<xs:element name="TotalTransferenciaTroca" type="DecimalS3CP" />
+													<xs:element name="TotalDevolucaoReversao" type="DecimalS3CP" />
+													<xs:element name="TotalFusaoCisaoReestruturacao" type="DecimalS3CP" />
+													<xs:element name="TotalOutras" type="DecimalS3CP" />
+													<xs:element name="TotalGeral" type="DecimalS3CP" />
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="RubricasAgregadoras" maxOccurs="unbounded">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="ID_RubricasAgregadoras" type="InteiroMaiorQueZero" />
+													<xs:element name="RubricaAgregadora" type="RubricaAgregadoraAFT" />
+													<xs:element name="MacroRubrica" type="MacroRubricaAFT" />
+													<!-- Consultar tabela de Rubricas "RubricasAFT.xml" -->
+													<xs:element name="TotalAlienacaoTituloOneroso" type="DecimalS3CP" />
+													<xs:element name="TotalTransferenciaTroca" type="DecimalS3CP" />
+													<xs:element name="TotalDevolucaoReversao" type="DecimalS3CP" />
+													<xs:element name="TotalFusaoCisaoReestruturacao" type="DecimalS3CP" />
+													<xs:element name="TotalOutras" type="DecimalS3CP" />
+													<xs:element name="TotalGeral" type="DecimalS3CP" />
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="Registos">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="Registo" maxOccurs="unbounded">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="ID_Registo" type="InteiroMaiorQueZero" />
+													<xs:element name="Rubrica" type="RubricaAFT" />
+													<!-- Consultar tabela de Rubricas "RubricasAFT.xml" -->
+													<xs:element name="RubricaAgregadora" type="RubricaAgregadoraAFT" />
+													<!-- Consultar tabela de Rubricas "RubricasAFT.xml" -->
+													<xs:element name="MacroRubrica" type="MacroRubricaAFT" />
+													<!-- Consultar tabela de Rubricas "RubricasAFT.xml" -->
+													<xs:element name="AlienacaoTituloOneroso" type="DecimalS3CP" />
+													<xs:element name="TransferenciaTroca" type="DecimalS3CP" />
+													<xs:element name="DevolucaoReversao" type="DecimalS3CP" />
+													<xs:element name="FusaoCisaoReestruturacao" type="DecimalS3CP" />
+													<xs:element name="Outras" type="DecimalS3CP" />
+													<xs:element name="Total" type="DecimalS3CP" />
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

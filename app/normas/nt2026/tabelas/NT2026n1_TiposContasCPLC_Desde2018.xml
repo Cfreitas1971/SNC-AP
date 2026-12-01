@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TiposContaCPLC xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance">
+  - <TiposConta>
+    <TipoConta>A</TipoConta>
+    <Descricao>Agregadora</Descricao>
+  </TiposConta>
+  - <TiposConta>
+    <TipoConta>M</TipoConta>
+      <Descricao>Movimento</Descricao>
+    </TiposConta>
+</TiposContaCPLC>

@@ -1,0 +1,70 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- Cópia de trabalho gerada por scripts/gerar_xsd_trabalho.py a partir de dados/NT2017/NT2017n1_01_DR.XSD (SHA-256 a37ecdbee984b894c5c17d20be3ecd427f06cca1f3351188186bb0628360e2a6). Correções: P1 ×2, P2 ×2. Não editar à mão. -->
+<xs:schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" attributeFormDefault="unqualified" elementFormDefault="qualified" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+	<xs:include schemaLocation="NT2017n1_01_TiposDadosS3CP.xsd"/>
+	<xs:include schemaLocation="NT2017n1_01_TiposDadosRubricas.xsd"/>
+	<!--
+Proprietário: UNILEO
+Projeto: S3CP
+Versão: 1.4
+Data da versão:2018/12/01
+Observações:  
+--> 
+	<xs:element name="DR" >
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="Cabecalho">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="Entidade" type="StringNIF" />
+							<!--Neste campo deverá constar o NIF da Entidade. -->
+							<xs:element name="Data" type="DataHora" />
+							<!--A data tem o seguinte formato AAAA-MM-DDThh:mm:ss-->
+							<xs:element name="Ano" type="Ano" />
+							<!--valor inteiro maior que 2010-->
+							<xs:element name="Periodicidade" type="PeriodicidadeDR" />
+							<!-- Consultar tabela de Periodicidade "Periodicidade.xml" -->
+							<xs:element name="Periodo" type="StringNum3" />
+							<!-- Consultar tabela de Periodos "Periodo.xml" -->
+							<xs:element name="PlanoContasLocal" type="ValoresParaPlanoContasLocal" />
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="Resumo">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="ResumoRubricaAgregadora" maxOccurs="unbounded">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="ID_ResumoRubricaAgregadora" type="InteiroMaiorQueZero" />
+										<xs:element name="RubricaAgregadora" type="RubricaAgregadoraDR" />
+										<xs:element name="Notas" minOccurs="0" type="xs:string" />
+										<xs:element name="TotalAnoCorrente" type="DecimalS3CP" />
+										<xs:element name="TotalAnoAnterior" type="DecimalS3CP" />
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="Registos">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="Registo" maxOccurs="unbounded">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="ID_Registo" type="InteiroMaiorQueZero" />
+										<xs:element name="Rubrica" type="RubricaDR" />
+										<xs:element name="Notas" minOccurs="0" type="xs:string" />
+										<xs:element name="ValorAnoCorrente" type="DecimalS3CP" />
+										<xs:element name="ValorAnoAnterior" type="DecimalS3CP" />
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

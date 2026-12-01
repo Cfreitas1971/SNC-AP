@@ -1,0 +1,76 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- Cópia de trabalho gerada por scripts/gerar_xsd_trabalho.py a partir de dados/NT2017/NT2017n1_01_DAPL.XSD (SHA-256 3f8cf9ecf02eaa4157b8ff15b5da8a51da37b5193f2b2fa52f1791b476727bb1). Correções: P1 ×2, P2 ×2. Não editar à mão. -->
+<xs:schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" attributeFormDefault="unqualified" elementFormDefault="qualified" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+	<xs:include schemaLocation="NT2017n1_01_TiposDadosS3CP.xsd"/>
+	<xs:include schemaLocation="NT2017n1_01_TiposDadosRubricas.xsd"/>
+	<!--
+Proprietário: UNILEO
+Projeto: S3CP
+Versão: 1.5
+Data da versão:2019/03/29
+Observações:  
+--> 
+	<xs:element name="DAPL">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="Cabecalho">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="Entidade" type="StringNIF" />
+							<!--Neste campo deverá constar o NIF da Entidade. -->
+							<xs:element name="Data" type="DataHora" />
+							<!--A data tem o seguinte formato AAAA-MM-DDThh:mm:ss-->
+							<xs:element name="Ano" type="Ano" />
+							<!--valor inteiro maior que 2010-->
+							<xs:element name="Periodicidade" type="PeriodicidadeDAPL" />
+							<!-- Consultar tabela de Periodicidade "Periodicidade.xml" -->
+							<xs:element name="Periodo" type="StringNum3" />
+							<!-- Consultar tabela de Periodos "Periodo.xml" -->
+							<xs:element name="PlanoContasLocal" type="ValoresParaPlanoContasLocal" />
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="Registos">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="Registo" maxOccurs="unbounded">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="ID_Registo" type="InteiroMaiorQueZero" />
+										<xs:element name="Rubrica" type="RubricaDAPL" />
+										<xs:element name="Notas" type="xs:string" />
+										<xs:element name="CapitalPatrimonioRealizado"  minOccurs="0" type="DecimalS3CP" />
+										<!-- (A) Este campo será retirado do schema, assim que termine o reporte de 2018; -->
+										<xs:element name="CapitalPatrimonioSubscrito"  minOccurs="0" type="DecimalS3CP" />
+										<!-- (N) Este campo tornar-se-á obrigatório, assim que termine o reporte de 2018; -->
+										<xs:element name="AcoesQuotasProprias"  minOccurs="0" type="DecimalS3CP" />
+										<!-- (N) Este campo tornar-se-á obrigatório, assim que termine o reporte de 2018; -->
+										<xs:element name="OutrosInstrumentosCapitalProprio" type="DecimalS3CP" />
+										<xs:element name="PremiosEmissao"  minOccurs="0" type="DecimalS3CP" />
+										<!-- (N) Este campo tornar-se-á obrigatório, assim que termine o reporte de 2018; -->
+										<xs:element name="ReservasLegais"  minOccurs="0" type="DecimalS3CP" />
+										<!-- (A) Este campo será retirado do schema, assim que termine o reporte de 2018; -->
+										<xs:element name="ReservasDecorrentesTransferenciaAtivos"  minOccurs="0"  type="DecimalS3CP" />
+										<!-- (A) Este campo será retirado do schema, assim que termine o reporte de 2018; -->
+										<xs:element name="OutrasReservas"  minOccurs="0" type="DecimalS3CP" />
+										<!-- (A) Este campo será retirado do schema, assim que termine o reporte de 2018; -->
+										<xs:element name="Reservas"  minOccurs="0" type="DecimalS3CP" />
+										<!-- (N) Este campo tornar-se-á obrigatório, assim que termine o reporte de 2018; -->
+										<xs:element name="ResultadosTransitados" type="DecimalS3CP" />
+										<xs:element name="AjustamentosAtivosFinanceiros" type="DecimalS3CP" />
+										<xs:element name="ExcedentesRevalorizacao" type="DecimalS3CP" />
+										<xs:element name="OutrasVariacoesPatrimonioLiquido" type="DecimalS3CP" />
+										<xs:element name="ResultadoLiquidoPeriodo" type="DecimalS3CP" />
+										<xs:element name="Total" type="DecimalS3CP" />
+										<xs:element name="InteressesQueNaoControlam" type="DecimalS3CP" />
+										<xs:element name="TotalPatrimonioLiquido" type="DecimalS3CP" />
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

@@ -1,0 +1,210 @@
+{% extends "base.html" %}
+{% macro tabela_regras(linhas, com_motivo, titulo_motivo) %}
+<div class="tabela-envolve">
+  <table class="tabela">
+    <thead>
+      <tr><th>Código</th><th>Regra</th>{% if com_motivo %}<th>{{ titulo_motivo }}</th>{% endif %}<th class="num">Ocorrências</th></tr>
+    </thead>
+    <tbody>
+      {% for l in linhas %}
+      <tr id="regra-{{ l.codigo }}">
+        <td class="mono">{{ l.codigo }}</td>
+        <td>{{ l.descricao }}{% if l.e_resumo %} <span class="sub">(resumo)</span>{% endif %}</td>
+        {% if com_motivo %}<td>{{ l.motivo }}</td>{% endif %}
+        <td class="num">{{ l.ocorrencias }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endmacro %}
+{% block titulo %}{% if ficheiro %}{{ escolhida.nome }}{% else %}Ficheiro não encontrado{% endif %}{% endblock %}
+{% block conteudo %}
+{% if not ficheiro %}
+<section class="cartao">
+  <h1>Ficheiro não encontrado</h1>
+  <p class="aviso">{{ mensagem }}</p>
+  <p><a href="/">Voltar à lista de ficheiros</a></p>
+</section>
+{% else %}
+<section class="cartao">
+  <div class="linha">
+    <div>
+      <h1 class="mono">{{ escolhida.nome }}</h1>
+      <p class="sub">{{ ficheiro.tipo }} · {{ ficheiro.ano }} · período {{ ficheiro.periodo }} · periodicidade {{ ficheiro.periodicidade }}{% if ficheiro.perfil %} · norma {{ ficheiro.perfil }}{% endif %}</p>
+    </div>
+    <span class="espaco"></span>
+    <div>
+      <span class="selo-estado {{ classe_selo(ficheiro.estado, 'neutro') }}"><i></i>{{ ficheiro.estado }}</span>
+      {% if regras %}<p class="sub">{{ regras.nao_verificadas }} regras não verificadas pela aplicação</p>{% endif %}
+    </div>
+  </div>
+  {% if pode_corrigir %}
+  <form method="get" action="/ficheiros/{{ ficheiro.id }}/formulario">
+    <button type="submit" class="ligeiro">Corrigir no formulário</button>
+  </form>
+  {% endif %}
+  {% if e_a_ultima and ficheiro.estado == "CORRIGIDO" %}
+  <p class="aviso">Versão gravada; revalidação por fazer.</p>
+  {% endif %}
+  {% if e_a_ultima and pode_revalidar %}
+  <form method="post" action="/ficheiros/{{ ficheiro.id }}/revalidar">
+    <button type="submit" class="ligeiro">Revalidar com o catálogo atual</button>
+  </form>
+  {% endif %}
+  <p><a href="/">Voltar à lista de ficheiros</a></p>
+</section>
+
+<section class="cartao">
+  <h2>Versões</h2>
+  <div class="tabela-envolve">
+    <table class="tabela">
+      <thead>
+        <tr><th class="num">N.º</th><th>Origem</th><th>Nome</th><th>SHA-256</th><th>Recebida em</th><th>Autor</th></tr>
+      </thead>
+      <tbody>
+        {% for v in versoes %}
+        <tr>
+          <td class="num">{% if v.id != escolhida.id %}<a href="/ficheiros/{{ ficheiro.id }}?versao={{ v.numero }}">{{ v.numero }}</a>{% else %}<strong>{{ v.numero }}</strong>{% endif %}</td>
+          <td>{{ v.origem }}</td>
+          <td class="mono">{{ v.nome }}</td>
+          <td class="mono">{{ v.sha256 }}</td>
+          <td>{{ v.recebida_em | data_local }}</td>
+          <td>{{ v.autor }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+{% if alteracoes %}
+<section class="cartao" id="alteracoes">
+  <h2>Alterações desta versão</h2>
+  <p class="sub">Versão {{ escolhida.numero }} ({{ escolhida.origem }}){% if versao_de_partida %}, a partir da versão {{ versao_de_partida.numero }} ({{ versao_de_partida.origem }}){% endif %}: {{ alteracoes | length }} campos. O original do SAP não foi tocado.</p>
+  <div class="tabela-envolve">
+    <table class="tabela">
+      <thead>
+        <tr><th>Campo</th><th class="num">Valor anterior</th><th class="num">Valor novo</th><th>Tipo</th><th>Autor</th><th>Data</th><th>Justificação</th></tr>
+      </thead>
+      <tbody>
+        {% for a in alteracoes %}
+        <tr>
+          <td class="mono">{{ a.campo }}</td>
+          <td class="num">{{ a.valor_anterior }}</td>
+          <td class="num">{{ a.valor_novo }}</td>
+          <td>{{ a.tipo }}</td>
+          <td>{{ a.autor }}</td>
+          <td>{{ a.data_hora | data_local }}</td>
+          <td>{{ a.justificacao }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endif %}
+
+{% if regras %}
+<section class="cartao">
+  <div class="linha">
+    <h2>Regras de conteúdo (nível 3)</h2>
+  </div>
+  <p class="sub">Catálogo {{ regras.catalogo }} (versão SHA-256 {{ regras.versao_catalogo }}). Verificadas: {{ regras.verificadas }} (passou {{ regras.passou }}, com erro {{ regras.com_erro }}, com aviso {{ regras.com_aviso }}); não verificadas pela aplicação: {{ regras.nao_verificadas }}; não aplicáveis: {{ regras.nao_aplicaveis }}.</p>
+  <p class="sub">O que a aplicação não verifica aparece como «não verificada pela aplicação», nunca como «passou».</p>
+  {% if regras.provisorias %}
+  <p class="aviso">Catálogo provisório: {{ regras.provisorias }} regras mostram o resumo em vez da descrição literal (A-18).</p>
+  {% endif %}
+  {% for titulo, linhas, com_motivo, chave, titulo_motivo in regras.grupos %}
+  {% if chave in ("passou", "nao_aplicavel") %}
+  <details>
+    <summary>{{ titulo }} ({{ linhas | length }})</summary>
+    {{ tabela_regras(linhas, com_motivo, titulo_motivo) }}
+  </details>
+  {% else %}
+  <h3>{{ titulo }} ({{ linhas | length }})</h3>
+  {{ tabela_regras(linhas, com_motivo, titulo_motivo) }}
+  {% endif %}
+  {% endfor %}
+</section>
+{% endif %}
+
+{% if verificacoes_app or ocorrencias_app %}
+<section class="cartao">
+  <h2>Verificações da aplicação (sem regra numerada na norma)</h2>
+  <p class="sub">Verificações que a aplicação faz além das regras do documento de regras de validação: um código fora da tabela fonte (APP-TAB-01, erro) e identificadores repetidos (APP-ID-01, aviso).</p>
+  {% if verificacoes_app %}
+  <div class="tabela-envolve">
+    <table class="tabela">
+      <thead>
+        <tr><th>Código</th><th>Resultado</th><th>Motivo</th><th class="num">Ocorrências</th></tr>
+      </thead>
+      <tbody>
+        {% for v in verificacoes_app %}
+        <tr>
+          <td class="mono">{{ v.codigo }}</td>
+          <td>{{ v.resultado }}</td>
+          <td>{{ v.motivo }}</td>
+          <td class="num">{{ v.ocorrencias }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+  {% if ocorrencias_app %}
+  <div class="tabela-envolve">
+    <table class="tabela">
+      <thead>
+        <tr><th>Código</th><th>Tipo</th><th>Mensagem</th><th>Caminho</th><th class="num">Linha</th><th>ID</th></tr>
+      </thead>
+      <tbody>
+        {% for o in ocorrencias_app %}
+        <tr>
+          <td class="mono">{{ o.codigo }}</td>
+          <td>{{ o.tipo }}</td>
+          <td>{{ o.mensagem }}</td>
+          <td class="mono">{{ o.caminho or "" }}</td>
+          <td class="num">{{ o.linha or "" }}</td>
+          <td class="mono">{{ o.id_registo or "" }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+</section>
+{% endif %}
+
+<section class="cartao">
+  <h2>Validação da versão {{ escolhida.numero }}</h2>
+  {% if sem_erros and not regras %}
+  <p class="aviso">{{ texto_estrutura_valida }}.</p>
+  {% endif %}
+  {% if ocorrencias %}
+  <div class="tabela-envolve">
+    <table class="tabela">
+      <thead>
+        <tr><th class="num">Nível</th><th>Código</th><th>Tipo</th><th>Mensagem</th><th>Caminho</th><th class="num">Linha</th><th>ID</th></tr>
+      </thead>
+      <tbody>
+        {% for o in ocorrencias %}
+        <tr>
+          <td class="num">{{ o.nivel }}</td>
+          <td class="mono">{% if o.nivel == 3 %}<a href="#regra-{{ o.codigo }}">{{ o.codigo }}</a>{% else %}{{ o.codigo }}{% endif %}</td>
+          <td>{{ o.tipo }}</td>
+          <td>{{ o.mensagem }}</td>
+          <td class="mono">{{ o.caminho or "" }}</td>
+          <td class="num">{{ o.linha or "" }}</td>
+          <td class="mono">{{ o.id_registo or "" }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% elif not sem_erros and not ocorrencias_app %}
+  <p class="sub">Sem ocorrências registadas.</p>
+  {% endif %}
+</section>
+{% endif %}
+{% endblock %}

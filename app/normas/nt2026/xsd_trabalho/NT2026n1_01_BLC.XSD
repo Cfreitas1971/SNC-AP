@@ -1,0 +1,90 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- Cópia de trabalho gerada por scripts/gerar_xsd_trabalho.py a partir de dados/NT2026/NT2026n1_01_BLC.XSD (SHA-256 8789eac4a065d868339509dd70f2396f818d207db66c0afb61ac05c94ca7a649). Correções: nenhuma. Não editar à mão. -->
+<xs:schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" attributeFormDefault="unqualified" elementFormDefault="qualified" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+	<xs:include schemaLocation="NT2026n1_01_TiposDadosS3CP.XSD"/>
+	<xs:include schemaLocation="NT2026n1_01_TiposDadosRubricas.XSD"/>
+	<!--
+		Proprietário: Entidade Orçamental
+		Projeto: S3CP
+		Versão: NT2026n1_01
+		Data da versão:2026/08/07
+		Observações:  
+	--> 
+	<xs:element name="BLC">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="Cabecalho">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="Entidade" type="StringNIF" />
+							<!--Neste campo deverá constar o NIF da Entidade. -->
+							<xs:element name="Data" type="DataHora" />
+							<!--A data tem o seguinte formato AAAA-MM-DDThh:mm:ss-->
+							<xs:element name="Ano" type="Ano" />
+							<!--valor inteiro maior que 2010-->
+							<xs:element name="Periodicidade" type="PeriodicidadeBLC" />
+							<!-- Consultar tabela de Periodicidade "Periodicidade.xml" -->
+							<xs:element name="Periodo" type="StringNum3" />
+							<!-- Consultar tabela de Periodos "Periodo.xml" -->
+							<xs:element name="PlanoContasLocal" type="xs:string" />
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="Resumo">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element maxOccurs="unbounded" name="ResumoMacroRubrica">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="ID_ResumoMacroRubrica" type="InteiroMaiorQueZero" />
+										<xs:element name="MacroRubrica" type="MacroRubricaBLC" />
+										<!-- Consultar tabela de Rubricas "RubricasBLC.xml" -->
+										<xs:element name="Notas" minOccurs ="0" type="xs:string" />
+										<xs:element name="TotalAnoCorrente" type="DecimalS3CP" />
+										<xs:element name="TotalAnoAnterior" type="DecimalS3CP" />
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element maxOccurs="unbounded" name="ResumoRubricaAgregadora">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="ID_ResumoRubricaAgregadora" type="InteiroMaiorQueZero" />
+										<xs:element name="RubricaAgregadora" type="RubricaAgregadoraBLC" />
+										<!-- Consultar tabela de Rubricas "RubricasBLC.xml" -->
+										<xs:element name="MacroRubrica" type="MacroRubricaBLC" />
+										<!-- Consultar tabela de Rubricas "RubricasBLC.xml" -->
+										<xs:element name="Notas" minOccurs ="0" type="xs:string" />
+										<xs:element name="TotalAnoCorrente" type="DecimalS3CP" />
+										<xs:element name="TotalAnoAnterior" type="DecimalS3CP" />
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+						</xs:sequence>   
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="Registos">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element maxOccurs="unbounded" name="Registo">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="ID_Registo" type="InteiroMaiorQueZero" />
+										<xs:element name="Rubrica" type="xs:string" />
+										<!-- Consultar tabela de Rubricas "RubricasBLC.xml" -->
+										<xs:element name="RubricaAgregadora" type="RubricaAgregadoraBLC" />
+										<!-- Consultar tabela de Rubricas "RubricasBLC.xml" -->
+										<xs:element name="MacroRubrica" type="MacroRubricaBLC" />
+										<!-- Consultar tabela de Rubricas "RubricasBLC.xml" -->
+										<xs:element name="Notas"  minOccurs ="0"  type="xs:string" />
+										<xs:element name="ValorAnoCorrente" type="DecimalS3CP" />
+										<xs:element name="ValorAnoAnterior" type="DecimalS3CP" />
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

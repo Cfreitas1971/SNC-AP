@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}SNC-AP Report{% endblock %} · EDIA</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <a class="marca" href="/"><img class="logo" src="/static/img/edia.jpg" alt="EDIA"></a>
+    <div class="identidade">
+      <span class="eyebrow">Reporte ao S3CP</span>
+      <strong>SNC-AP REPORT</strong>
+    </div>
+    <nav><a href="/">Ficheiros</a><a href="/catalogo">Catálogo de regras</a></nav>
+    <span class="espaco"></span>
+    <div class="sessao">
+      <strong>Envio: {{ modo_envio }}</strong>
+      <span class="sub">{{ autor }}</span>
+    </div>
+  </header>
+  <div class="canal"></div>
+  <main class="vista{% block classe_vista %}{% endblock %}">
+    {% block conteudo %}{% endblock %}
+  </main>
+  <footer class="edia-rodape">
+    <span>EDIA · Equipa de SNC-AP</span>
+    <span class="espaco"></span>
+    <span>Envio: {{ modo_envio }} · nada é enviado ao S3CP</span>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,2198 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<PeriodosRoot>
+<Periodos>
+	<Periodo>000</Periodo>
+	<Descricao>Ano</Descricao>
+	<Periodicidade>A</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>001</Periodo>
+	<Descricao>Janeiro</Descricao>
+	<Periodicidade>M</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>002</Periodo>
+	<Descricao>Fevereiro</Descricao>
+	<Periodicidade>M</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>003</Periodo>
+	<Descricao>Março</Descricao>
+	<Periodicidade>M</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>004</Periodo>
+	<Descricao>Abril</Descricao>
+	<Periodicidade>M</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>005</Periodo>
+	<Descricao>Maio</Descricao>
+	<Periodicidade>M</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>006</Periodo>
+	<Descricao>Junho</Descricao>
+	<Periodicidade>M</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>007</Periodo>
+	<Descricao>Julho</Descricao>
+	<Periodicidade>M</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>008</Periodo>
+	<Descricao>Agosto</Descricao>
+	<Periodicidade>M</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>009</Periodo>
+	<Descricao>Setembro</Descricao>
+	<Periodicidade>M</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>010</Periodo>
+	<Descricao>Outubro</Descricao>
+	<Periodicidade>M</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>011</Periodo>
+	<Descricao>Novembro</Descricao>
+	<Periodicidade>M</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>012</Periodo>
+	<Descricao>Dezembro</Descricao>
+	<Periodicidade>M</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>013</Periodo>
+	<Descricao>Antes do apuramento dos resultados da contabilidade financeira e do encerramento da contabilidade orçamental</Descricao>
+	<Periodicidade>M</Periodicidade>
+</Periodos>
+<Periodos>
+  <Periodo>014</Periodo>
+  <Descricao>Após apuramento dos resultados da contabilidade financeira e encerramento da contabilidade orçamental</Descricao>
+  <Periodicidade>M</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>001</Periodo>
+	<Descricao>1º Trimestre</Descricao>
+	<Periodicidade>T</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>002</Periodo>
+	<Descricao>2º Trimestre</Descricao>
+	<Periodicidade>T</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>003</Periodo>
+	<Descricao>3º Trimestre</Descricao>
+	<Periodicidade>T</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>004</Periodo>
+	<Descricao>4º Trimestre</Descricao>
+	<Periodicidade>T</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>014</Periodo>
+	<Descricao>4º Trimestre - Após apuramento dos resultados da contabilidade financeira</Descricao>
+	<Periodicidade>T</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>001</Periodo>
+	<Descricao>Semana 1</Descricao>
+	<Periodicidade>S</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>002</Periodo>
+	<Descricao>Semana 2</Descricao>
+	<Periodicidade>S</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>003</Periodo>
+	<Descricao>Semana 3</Descricao>
+	<Periodicidade>S</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>004</Periodo>
+	<Descricao>Semana 4</Descricao>
+	<Periodicidade>S</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>005</Periodo>
+	<Descricao>Semana 5</Descricao>
+	<Periodicidade>S</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>006</Periodo>
+	<Descricao>Semana 6</Descricao>
+	<Periodicidade>S</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>007</Periodo>
+	<Descricao>Semana 7</Descricao>
+	<Periodicidade>S</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>008</Periodo>
+	<Descricao>Semana 8</Descricao>
+	<Periodicidade>S</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>009</Periodo>
+	<Descricao>Semana 9</Descricao>
+	<Periodicidade>S</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>010</Periodo>
+	<Descricao>Semana 10</Descricao>
+	<Periodicidade>S</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>011</Periodo>
+	<Descricao>Semana 11</Descricao>
+	<Periodicidade>S</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>012</Periodo>
+	<Descricao>Semana 12</Descricao>
+	<Periodicidade>S</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>013</Periodo>
+	<Descricao>Semana 13</Descricao>
+	<Periodicidade>S</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>014</Periodo>
+	<Descricao>Semana 14</Descricao>
+	<Periodicidade>S</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>015</Periodo>
+	<Descricao>Semana 15</Descricao>
+	<Periodicidade>S</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>016</Periodo>
+	<Descricao>Semana 16</Descricao>
+	<Periodicidade>S</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>017</Periodo>
+	<Descricao>Semana 17</Descricao>
+	<Periodicidade>S</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>018</Periodo>
+	<Descricao>Semana 18</Descricao>
+	<Periodicidade>S</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>019</Periodo>
+	<Descricao>Semana 19</Descricao>
+	<Periodicidade>S</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>020</Periodo>
+	<Descricao>Semana 20</Descricao>
+	<Periodicidade>S</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>021</Periodo>
+	<Descricao>Semana 21</Descricao>
+	<Periodicidade>S</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>022</Periodo>
+	<Descricao>Semana 22</Descricao>
+	<Periodicidade>S</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>023</Periodo>
+	<Descricao>Semana 23</Descricao>
+	<Periodicidade>S</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>024</Periodo>
+	<Descricao>Semana 24</Descricao>
+	<Periodicidade>S</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>025</Periodo>
+	<Descricao>Semana 25</Descricao>
+	<Periodicidade>S</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>026</Periodo>
+	<Descricao>Semana 26</Descricao>
+	<Periodicidade>S</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>027</Periodo>
+	<Descricao>Semana 27</Descricao>
+	<Periodicidade>S</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>028</Periodo>
+	<Descricao>Semana 28</Descricao>
+	<Periodicidade>S</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>029</Periodo>
+	<Descricao>Semana 29</Descricao>
+	<Periodicidade>S</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>030</Periodo>
+	<Descricao>Semana 30</Descricao>
+	<Periodicidade>S</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>031</Periodo>
+	<Descricao>Semana 31</Descricao>
+	<Periodicidade>S</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>032</Periodo>
+	<Descricao>Semana 32</Descricao>
+	<Periodicidade>S</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>033</Periodo>
+	<Descricao>Semana 33</Descricao>
+	<Periodicidade>S</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>034</Periodo>
+	<Descricao>Semana 34</Descricao>
+	<Periodicidade>S</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>035</Periodo>
+	<Descricao>Semana 35</Descricao>
+	<Periodicidade>S</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>036</Periodo>
+	<Descricao>Semana 36</Descricao>
+	<Periodicidade>S</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>037</Periodo>
+	<Descricao>Semana 37</Descricao>
+	<Periodicidade>S</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>038</Periodo>
+	<Descricao>Semana 38</Descricao>
+	<Periodicidade>S</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>039</Periodo>
+	<Descricao>Semana 39</Descricao>
+	<Periodicidade>S</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>040</Periodo>
+	<Descricao>Semana 40</Descricao>
+	<Periodicidade>S</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>041</Periodo>
+	<Descricao>Semana 41</Descricao>
+	<Periodicidade>S</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>042</Periodo>
+	<Descricao>Semana 42</Descricao>
+	<Periodicidade>S</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>043</Periodo>
+	<Descricao>Semana 43</Descricao>
+	<Periodicidade>S</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>044</Periodo>
+	<Descricao>Semana 44</Descricao>
+	<Periodicidade>S</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>045</Periodo>
+	<Descricao>Semana 45</Descricao>
+	<Periodicidade>S</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>046</Periodo>
+	<Descricao>Semana 46</Descricao>
+	<Periodicidade>S</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>047</Periodo>
+	<Descricao>Semana 47</Descricao>
+	<Periodicidade>S</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>048</Periodo>
+	<Descricao>Semana 48</Descricao>
+	<Periodicidade>S</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>049</Periodo>
+	<Descricao>Semana 49</Descricao>
+	<Periodicidade>S</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>050</Periodo>
+	<Descricao>Semana 50</Descricao>
+	<Periodicidade>S</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>051</Periodo>
+	<Descricao>Semana 51</Descricao>
+	<Periodicidade>S</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>052</Periodo>
+	<Descricao>Semana 52</Descricao>
+	<Periodicidade>S</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>053</Periodo>
+	<Descricao>Semana 53</Descricao>
+	<Periodicidade>S</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>001</Periodo>
+	<Descricao>Dia 1</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>002</Periodo>
+	<Descricao>Dia 2</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>003</Periodo>
+	<Descricao>Dia 3</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>004</Periodo>
+	<Descricao>Dia 4</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>005</Periodo>
+	<Descricao>Dia 5</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>006</Periodo>
+	<Descricao>Dia 6</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>007</Periodo>
+	<Descricao>Dia 7</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>008</Periodo>
+	<Descricao>Dia 8</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>009</Periodo>
+	<Descricao>Dia 9</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>010</Periodo>
+	<Descricao>Dia 10</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>011</Periodo>
+	<Descricao>Dia 11</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>012</Periodo>
+	<Descricao>Dia 12</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>013</Periodo>
+	<Descricao>Dia 13</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>014</Periodo>
+	<Descricao>Dia 14</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>015</Periodo>
+	<Descricao>Dia 15</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>016</Periodo>
+	<Descricao>Dia 16</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>017</Periodo>
+	<Descricao>Dia 17</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>018</Periodo>
+	<Descricao>Dia 18</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>019</Periodo>
+	<Descricao>Dia 19</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>020</Periodo>
+	<Descricao>Dia 20</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>021</Periodo>
+	<Descricao>Dia 21</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>022</Periodo>
+	<Descricao>Dia 22</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>023</Periodo>
+	<Descricao>Dia 23</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>024</Periodo>
+	<Descricao>Dia 24</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>025</Periodo>
+	<Descricao>Dia 25</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>026</Periodo>
+	<Descricao>Dia 26</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>027</Periodo>
+	<Descricao>Dia 27</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>028</Periodo>
+	<Descricao>Dia 28</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>029</Periodo>
+	<Descricao>Dia 29</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>030</Periodo>
+	<Descricao>Dia 30</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>031</Periodo>
+	<Descricao>Dia 31</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>032</Periodo>
+	<Descricao>Dia 32</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>033</Periodo>
+	<Descricao>Dia 33</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>034</Periodo>
+	<Descricao>Dia 34</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>035</Periodo>
+	<Descricao>Dia 35</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>036</Periodo>
+	<Descricao>Dia 36</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>037</Periodo>
+	<Descricao>Dia 37</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>038</Periodo>
+	<Descricao>Dia 38</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>039</Periodo>
+	<Descricao>Dia 39</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>040</Periodo>
+	<Descricao>Dia 40</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>041</Periodo>
+	<Descricao>Dia 41</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>042</Periodo>
+	<Descricao>Dia 42</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>043</Periodo>
+	<Descricao>Dia 43</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>044</Periodo>
+	<Descricao>Dia 44</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>045</Periodo>
+	<Descricao>Dia 45</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>046</Periodo>
+	<Descricao>Dia 46</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>047</Periodo>
+	<Descricao>Dia 47</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>048</Periodo>
+	<Descricao>Dia 48</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>049</Periodo>
+	<Descricao>Dia 49</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>050</Periodo>
+	<Descricao>Dia 50</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>051</Periodo>
+	<Descricao>Dia 51</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>052</Periodo>
+	<Descricao>Dia 52</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>053</Periodo>
+	<Descricao>Dia 53</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>054</Periodo>
+	<Descricao>Dia 54</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>055</Periodo>
+	<Descricao>Dia 55</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>056</Periodo>
+	<Descricao>Dia 56</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>057</Periodo>
+	<Descricao>Dia 57</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>058</Periodo>
+	<Descricao>Dia 58</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>059</Periodo>
+	<Descricao>Dia 59</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>060</Periodo>
+	<Descricao>Dia 60</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>061</Periodo>
+	<Descricao>Dia 61</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>062</Periodo>
+	<Descricao>Dia 62</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>063</Periodo>
+	<Descricao>Dia 63</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>064</Periodo>
+	<Descricao>Dia 64</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>065</Periodo>
+	<Descricao>Dia 65</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>066</Periodo>
+	<Descricao>Dia 66</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>067</Periodo>
+	<Descricao>Dia 67</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>068</Periodo>
+	<Descricao>Dia 68</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>069</Periodo>
+	<Descricao>Dia 69</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>070</Periodo>
+	<Descricao>Dia 70</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>071</Periodo>
+	<Descricao>Dia 71</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>072</Periodo>
+	<Descricao>Dia 72</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>073</Periodo>
+	<Descricao>Dia 73</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>074</Periodo>
+	<Descricao>Dia 74</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>075</Periodo>
+	<Descricao>Dia 75</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>076</Periodo>
+	<Descricao>Dia 76</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>077</Periodo>
+	<Descricao>Dia 77</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>078</Periodo>
+	<Descricao>Dia 78</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>079</Periodo>
+	<Descricao>Dia 79</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>080</Periodo>
+	<Descricao>Dia 80</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>081</Periodo>
+	<Descricao>Dia 81</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>082</Periodo>
+	<Descricao>Dia 82</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>083</Periodo>
+	<Descricao>Dia 83</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>084</Periodo>
+	<Descricao>Dia 84</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>085</Periodo>
+	<Descricao>Dia 85</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>086</Periodo>
+	<Descricao>Dia 86</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>087</Periodo>
+	<Descricao>Dia 87</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>088</Periodo>
+	<Descricao>Dia 88</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>089</Periodo>
+	<Descricao>Dia 89</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>090</Periodo>
+	<Descricao>Dia 90</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>091</Periodo>
+	<Descricao>Dia 91</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>092</Periodo>
+	<Descricao>Dia 92</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>093</Periodo>
+	<Descricao>Dia 93</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>094</Periodo>
+	<Descricao>Dia 94</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>095</Periodo>
+	<Descricao>Dia 95</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>096</Periodo>
+	<Descricao>Dia 96</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>097</Periodo>
+	<Descricao>Dia 97</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>098</Periodo>
+	<Descricao>Dia 98</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>099</Periodo>
+	<Descricao>Dia 99</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>100</Periodo>
+	<Descricao>Dia 100</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>101</Periodo>
+	<Descricao>Dia 101</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>102</Periodo>
+	<Descricao>Dia 102</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>103</Periodo>
+	<Descricao>Dia 103</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>104</Periodo>
+	<Descricao>Dia 104</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>105</Periodo>
+	<Descricao>Dia 105</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>106</Periodo>
+	<Descricao>Dia 106</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>107</Periodo>
+	<Descricao>Dia 107</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>108</Periodo>
+	<Descricao>Dia 108</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>109</Periodo>
+	<Descricao>Dia 109</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>110</Periodo>
+	<Descricao>Dia 110</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>111</Periodo>
+	<Descricao>Dia 111</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>112</Periodo>
+	<Descricao>Dia 112</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>113</Periodo>
+	<Descricao>Dia 113</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>114</Periodo>
+	<Descricao>Dia 114</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>115</Periodo>
+	<Descricao>Dia 115</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>116</Periodo>
+	<Descricao>Dia 116</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>117</Periodo>
+	<Descricao>Dia 117</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>118</Periodo>
+	<Descricao>Dia 118</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>119</Periodo>
+	<Descricao>Dia 119</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>120</Periodo>
+	<Descricao>Dia 120</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>121</Periodo>
+	<Descricao>Dia 121</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>122</Periodo>
+	<Descricao>Dia 122</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>123</Periodo>
+	<Descricao>Dia 123</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>124</Periodo>
+	<Descricao>Dia 124</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>125</Periodo>
+	<Descricao>Dia 125</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>126</Periodo>
+	<Descricao>Dia 126</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>127</Periodo>
+	<Descricao>Dia 127</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>128</Periodo>
+	<Descricao>Dia 128</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>129</Periodo>
+	<Descricao>Dia 129</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>130</Periodo>
+	<Descricao>Dia 130</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>131</Periodo>
+	<Descricao>Dia 131</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>132</Periodo>
+	<Descricao>Dia 132</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>133</Periodo>
+	<Descricao>Dia 133</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>134</Periodo>
+	<Descricao>Dia 134</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>135</Periodo>
+	<Descricao>Dia 135</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>136</Periodo>
+	<Descricao>Dia 136</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>137</Periodo>
+	<Descricao>Dia 137</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>138</Periodo>
+	<Descricao>Dia 138</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>139</Periodo>
+	<Descricao>Dia 139</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>140</Periodo>
+	<Descricao>Dia 140</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>141</Periodo>
+	<Descricao>Dia 141</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>142</Periodo>
+	<Descricao>Dia 142</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>143</Periodo>
+	<Descricao>Dia 143</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>144</Periodo>
+	<Descricao>Dia 144</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>145</Periodo>
+	<Descricao>Dia 145</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>146</Periodo>
+	<Descricao>Dia 146</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>147</Periodo>
+	<Descricao>Dia 147</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>148</Periodo>
+	<Descricao>Dia 148</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>149</Periodo>
+	<Descricao>Dia 149</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>150</Periodo>
+	<Descricao>Dia 150</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>151</Periodo>
+	<Descricao>Dia 151</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>152</Periodo>
+	<Descricao>Dia 152</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>153</Periodo>
+	<Descricao>Dia 153</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>154</Periodo>
+	<Descricao>Dia 154</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>155</Periodo>
+	<Descricao>Dia 155</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>156</Periodo>
+	<Descricao>Dia 156</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>157</Periodo>
+	<Descricao>Dia 157</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>158</Periodo>
+	<Descricao>Dia 158</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>159</Periodo>
+	<Descricao>Dia 159</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>160</Periodo>
+	<Descricao>Dia 160</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>161</Periodo>
+	<Descricao>Dia 161</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>162</Periodo>
+	<Descricao>Dia 162</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>163</Periodo>
+	<Descricao>Dia 163</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>164</Periodo>
+	<Descricao>Dia 164</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>165</Periodo>
+	<Descricao>Dia 165</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>166</Periodo>
+	<Descricao>Dia 166</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>167</Periodo>
+	<Descricao>Dia 167</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>168</Periodo>
+	<Descricao>Dia 168</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>169</Periodo>
+	<Descricao>Dia 169</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>170</Periodo>
+	<Descricao>Dia 170</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>171</Periodo>
+	<Descricao>Dia 171</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>172</Periodo>
+	<Descricao>Dia 172</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>173</Periodo>
+	<Descricao>Dia 173</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>174</Periodo>
+	<Descricao>Dia 174</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>175</Periodo>
+	<Descricao>Dia 175</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>176</Periodo>
+	<Descricao>Dia 176</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>177</Periodo>
+	<Descricao>Dia 177</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>178</Periodo>
+	<Descricao>Dia 178</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>179</Periodo>
+	<Descricao>Dia 179</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>180</Periodo>
+	<Descricao>Dia 180</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>181</Periodo>
+	<Descricao>Dia 181</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>182</Periodo>
+	<Descricao>Dia 182</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>183</Periodo>
+	<Descricao>Dia 183</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>184</Periodo>
+	<Descricao>Dia 184</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>185</Periodo>
+	<Descricao>Dia 185</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>186</Periodo>
+	<Descricao>Dia 186</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>187</Periodo>
+	<Descricao>Dia 187</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>188</Periodo>
+	<Descricao>Dia 188</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>189</Periodo>
+	<Descricao>Dia 189</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>190</Periodo>
+	<Descricao>Dia 190</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>191</Periodo>
+	<Descricao>Dia 191</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>192</Periodo>
+	<Descricao>Dia 192</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>193</Periodo>
+	<Descricao>Dia 193</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>194</Periodo>
+	<Descricao>Dia 194</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>195</Periodo>
+	<Descricao>Dia 195</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>196</Periodo>
+	<Descricao>Dia 196</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>197</Periodo>
+	<Descricao>Dia 197</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>198</Periodo>
+	<Descricao>Dia 198</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>199</Periodo>
+	<Descricao>Dia 199</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>200</Periodo>
+	<Descricao>Dia 200</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>201</Periodo>
+	<Descricao>Dia 201</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>202</Periodo>
+	<Descricao>Dia 202</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>203</Periodo>
+	<Descricao>Dia 203</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>204</Periodo>
+	<Descricao>Dia 204</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>205</Periodo>
+	<Descricao>Dia 205</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>206</Periodo>
+	<Descricao>Dia 206</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>207</Periodo>
+	<Descricao>Dia 207</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>208</Periodo>
+	<Descricao>Dia 208</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>209</Periodo>
+	<Descricao>Dia 209</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>210</Periodo>
+	<Descricao>Dia 210</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>211</Periodo>
+	<Descricao>Dia 211</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>212</Periodo>
+	<Descricao>Dia 212</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>213</Periodo>
+	<Descricao>Dia 213</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>214</Periodo>
+	<Descricao>Dia 214</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>215</Periodo>
+	<Descricao>Dia 215</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>216</Periodo>
+	<Descricao>Dia 216</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>217</Periodo>
+	<Descricao>Dia 217</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>218</Periodo>
+	<Descricao>Dia 218</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>219</Periodo>
+	<Descricao>Dia 219</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>220</Periodo>
+	<Descricao>Dia 220</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>221</Periodo>
+	<Descricao>Dia 221</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>222</Periodo>
+	<Descricao>Dia 222</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>223</Periodo>
+	<Descricao>Dia 223</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>224</Periodo>
+	<Descricao>Dia 224</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>225</Periodo>
+	<Descricao>Dia 225</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>226</Periodo>
+	<Descricao>Dia 226</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>227</Periodo>
+	<Descricao>Dia 227</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>228</Periodo>
+	<Descricao>Dia 228</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>229</Periodo>
+	<Descricao>Dia 229</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>230</Periodo>
+	<Descricao>Dia 230</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>231</Periodo>
+	<Descricao>Dia 231</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>232</Periodo>
+	<Descricao>Dia 232</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>233</Periodo>
+	<Descricao>Dia 233</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>234</Periodo>
+	<Descricao>Dia 234</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>235</Periodo>
+	<Descricao>Dia 235</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>236</Periodo>
+	<Descricao>Dia 236</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>237</Periodo>
+	<Descricao>Dia 237</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>238</Periodo>
+	<Descricao>Dia 238</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>239</Periodo>
+	<Descricao>Dia 239</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>240</Periodo>
+	<Descricao>Dia 240</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>241</Periodo>
+	<Descricao>Dia 241</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>242</Periodo>
+	<Descricao>Dia 242</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>243</Periodo>
+	<Descricao>Dia 243</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>244</Periodo>
+	<Descricao>Dia 244</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>245</Periodo>
+	<Descricao>Dia 245</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>246</Periodo>
+	<Descricao>Dia 246</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>247</Periodo>
+	<Descricao>Dia 247</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>248</Periodo>
+	<Descricao>Dia 248</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>249</Periodo>
+	<Descricao>Dia 249</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>250</Periodo>
+	<Descricao>Dia 250</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>251</Periodo>
+	<Descricao>Dia 251</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>252</Periodo>
+	<Descricao>Dia 252</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>253</Periodo>
+	<Descricao>Dia 253</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>254</Periodo>
+	<Descricao>Dia 254</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>255</Periodo>
+	<Descricao>Dia 255</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>256</Periodo>
+	<Descricao>Dia 256</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>257</Periodo>
+	<Descricao>Dia 257</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>258</Periodo>
+	<Descricao>Dia 258</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>259</Periodo>
+	<Descricao>Dia 259</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>260</Periodo>
+	<Descricao>Dia 260</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>261</Periodo>
+	<Descricao>Dia 261</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>262</Periodo>
+	<Descricao>Dia 262</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>263</Periodo>
+	<Descricao>Dia 263</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>264</Periodo>
+	<Descricao>Dia 264</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>265</Periodo>
+	<Descricao>Dia 265</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>266</Periodo>
+	<Descricao>Dia 266</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>267</Periodo>
+	<Descricao>Dia 267</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>268</Periodo>
+	<Descricao>Dia 268</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>269</Periodo>
+	<Descricao>Dia 269</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>270</Periodo>
+	<Descricao>Dia 270</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>271</Periodo>
+	<Descricao>Dia 271</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>272</Periodo>
+	<Descricao>Dia 272</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>273</Periodo>
+	<Descricao>Dia 273</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>274</Periodo>
+	<Descricao>Dia 274</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>275</Periodo>
+	<Descricao>Dia 275</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>276</Periodo>
+	<Descricao>Dia 276</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>277</Periodo>
+	<Descricao>Dia 277</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>278</Periodo>
+	<Descricao>Dia 278</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>279</Periodo>
+	<Descricao>Dia 279</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>280</Periodo>
+	<Descricao>Dia 280</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>281</Periodo>
+	<Descricao>Dia 281</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>282</Periodo>
+	<Descricao>Dia 282</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>283</Periodo>
+	<Descricao>Dia 283</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>284</Periodo>
+	<Descricao>Dia 284</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>285</Periodo>
+	<Descricao>Dia 285</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>286</Periodo>
+	<Descricao>Dia 286</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>287</Periodo>
+	<Descricao>Dia 287</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>288</Periodo>
+	<Descricao>Dia 288</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>289</Periodo>
+	<Descricao>Dia 289</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>290</Periodo>
+	<Descricao>Dia 290</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>291</Periodo>
+	<Descricao>Dia 291</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>292</Periodo>
+	<Descricao>Dia 292</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>293</Periodo>
+	<Descricao>Dia 293</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>294</Periodo>
+	<Descricao>Dia 294</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>295</Periodo>
+	<Descricao>Dia 295</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>296</Periodo>
+	<Descricao>Dia 296</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>297</Periodo>
+	<Descricao>Dia 297</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>298</Periodo>
+	<Descricao>Dia 298</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>299</Periodo>
+	<Descricao>Dia 299</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>300</Periodo>
+	<Descricao>Dia 300</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>301</Periodo>
+	<Descricao>Dia 301</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>302</Periodo>
+	<Descricao>Dia 302</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>303</Periodo>
+	<Descricao>Dia 303</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>304</Periodo>
+	<Descricao>Dia 304</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>305</Periodo>
+	<Descricao>Dia 305</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>306</Periodo>
+	<Descricao>Dia 306</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>307</Periodo>
+	<Descricao>Dia 307</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>308</Periodo>
+	<Descricao>Dia 308</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>309</Periodo>
+	<Descricao>Dia 309</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>310</Periodo>
+	<Descricao>Dia 310</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>311</Periodo>
+	<Descricao>Dia 311</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>312</Periodo>
+	<Descricao>Dia 312</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>313</Periodo>
+	<Descricao>Dia 313</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>314</Periodo>
+	<Descricao>Dia 314</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>315</Periodo>
+	<Descricao>Dia 315</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>316</Periodo>
+	<Descricao>Dia 316</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>317</Periodo>
+	<Descricao>Dia 317</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>318</Periodo>
+	<Descricao>Dia 318</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>319</Periodo>
+	<Descricao>Dia 319</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>320</Periodo>
+	<Descricao>Dia 320</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>321</Periodo>
+	<Descricao>Dia 321</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>322</Periodo>
+	<Descricao>Dia 322</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>323</Periodo>
+	<Descricao>Dia 323</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>324</Periodo>
+	<Descricao>Dia 324</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>325</Periodo>
+	<Descricao>Dia 325</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>326</Periodo>
+	<Descricao>Dia 326</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>327</Periodo>
+	<Descricao>Dia 327</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>328</Periodo>
+	<Descricao>Dia 328</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>329</Periodo>
+	<Descricao>Dia 329</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>330</Periodo>
+	<Descricao>Dia 330</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>331</Periodo>
+	<Descricao>Dia 331</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>332</Periodo>
+	<Descricao>Dia 332</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>333</Periodo>
+	<Descricao>Dia 333</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>334</Periodo>
+	<Descricao>Dia 334</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>335</Periodo>
+	<Descricao>Dia 335</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>336</Periodo>
+	<Descricao>Dia 336</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>337</Periodo>
+	<Descricao>Dia 337</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>338</Periodo>
+	<Descricao>Dia 338</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>339</Periodo>
+	<Descricao>Dia 339</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>340</Periodo>
+	<Descricao>Dia 340</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>341</Periodo>
+	<Descricao>Dia 341</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>342</Periodo>
+	<Descricao>Dia 342</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>343</Periodo>
+	<Descricao>Dia 343</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>344</Periodo>
+	<Descricao>Dia 344</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>345</Periodo>
+	<Descricao>Dia 345</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>346</Periodo>
+	<Descricao>Dia 346</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>347</Periodo>
+	<Descricao>Dia 347</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>348</Periodo>
+	<Descricao>Dia 348</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>349</Periodo>
+	<Descricao>Dia 349</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>350</Periodo>
+	<Descricao>Dia 350</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>351</Periodo>
+	<Descricao>Dia 351</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>352</Periodo>
+	<Descricao>Dia 352</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>353</Periodo>
+	<Descricao>Dia 353</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>354</Periodo>
+	<Descricao>Dia 354</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>355</Periodo>
+	<Descricao>Dia 355</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>356</Periodo>
+	<Descricao>Dia 356</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>357</Periodo>
+	<Descricao>Dia 357</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>358</Periodo>
+	<Descricao>Dia 358</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>359</Periodo>
+	<Descricao>Dia 259</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>360</Periodo>
+	<Descricao>Dia 360</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>361</Periodo>
+	<Descricao>Dia 361</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>362</Periodo>
+	<Descricao>Dia 362</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>363</Periodo>
+	<Descricao>Dia 363</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>364</Periodo>
+	<Descricao>Dia 364</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>365</Periodo>
+	<Descricao>Dia 365</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+<Periodos>
+	<Periodo>366</Periodo>
+	<Descricao>Dia 366</Descricao>
+	<Periodicidade>D</Periodicidade>
+</Periodos>
+</PeriodosRoot>

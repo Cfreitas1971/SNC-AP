@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<TabelaRubricas>
+  <Cabecalho>
+    <Ficheiro>AI</Ficheiro>
+    <Descricao>Ativos intangíveis</Descricao>
+    <DataExportacao>2018-03-28T16:33:03.470</DataExportacao>
+  </Cabecalho>
+  <RubricasAgregadoras>
+    <RubricaAgregadora>
+      <Codigo>AI</Codigo>
+      <Designacao>Ativos intangíveis</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+      <ResumoDaFuncao>=AI1+AI2+AI3+AI4+AI5+AI6+AI7</ResumoDaFuncao>
+      <Funcao>
+        <Elemento>
+          <Tipo>Rubrica</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>AI1</Codigo>
+          <Designacao>Ativos intangíveis</Designacao>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+        <Elemento>
+          <Tipo>Rubrica</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>AI2</Codigo>
+          <Designacao>Ativos intangíveis</Designacao>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+        <Elemento>
+          <Tipo>Rubrica</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>AI3</Codigo>
+          <Designacao>Ativos intangíveis</Designacao>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+        <Elemento>
+          <Tipo>Rubrica</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>AI4</Codigo>
+          <Designacao>Ativos intangíveis</Designacao>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+        <Elemento>
+          <Tipo>Rubrica</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>AI5</Codigo>
+          <Designacao>Ativos intangíveis</Designacao>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+        <Elemento>
+          <Tipo>Rubrica</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>AI6</Codigo>
+          <Designacao>Ativos intangíveis</Designacao>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+        <Elemento>
+          <Tipo>Rubrica</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>AI7</Codigo>
+          <Designacao>Ativos intangíveis</Designacao>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+      </Funcao>
+    </RubricaAgregadora>
+  </RubricasAgregadoras>
+  <Rubricas>
+    <Rubrica>
+      <Rubrica>AI1</Rubrica>
+      <Designacao>Ativos intangíveis de domínio público, património histórico, artístico e cultural</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+    </Rubrica>
+    <Rubrica>
+      <Rubrica>AI2</Rubrica>
+      <Designacao>Goodwill</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+    </Rubrica>
+    <Rubrica>
+      <Rubrica>AI3</Rubrica>
+      <Designacao>Projetos de desenvolvimento</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+    </Rubrica>
+    <Rubrica>
+      <Rubrica>AI4</Rubrica>
+      <Designacao>Programas de computador e sistemas de informação</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+    </Rubrica>
+    <Rubrica>
+      <Rubrica>AI5</Rubrica>
+      <Designacao>Propriedade industrial e intelectual</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+    </Rubrica>
+    <Rubrica>
+      <Rubrica>AI6</Rubrica>
+      <Designacao>Outros</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+    </Rubrica>
+    <Rubrica>
+      <Rubrica>AI7</Rubrica>
+      <Designacao>Ativos intangíveis em curso</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+    </Rubrica>
+  </Rubricas>
+</TabelaRubricas>

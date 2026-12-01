@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<TabelaRubricas>
+  <Cabecalho>
+    <Ficheiro>PI</Ficheiro>
+    <Descricao>Propriedades de investimento </Descricao>
+    <DataExportacao>2018-03-28T16:36:45.580</DataExportacao>
+  </Cabecalho>
+  <RubricasAgregadoras>
+    <RubricaAgregadora>
+      <Codigo>PI</Codigo>
+      <Designacao>Propriedades de Investimento</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+      <ResumoDaFuncao>= PI1 + PI2 + PI3 + PI4 + PI5</ResumoDaFuncao>
+      <Funcao>
+        <Elemento>
+          <Tipo>Rubrica</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>PI1</Codigo>
+          <Designacao>Propriedades de Investimento</Designacao>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+        <Elemento>
+          <Tipo>Rubrica</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>PI2</Codigo>
+          <Designacao>Propriedades de Investimento</Designacao>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+        <Elemento>
+          <Tipo>Rubrica</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>PI3</Codigo>
+          <Designacao>Propriedades de Investimento</Designacao>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+        <Elemento>
+          <Tipo>Rubrica</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>PI4</Codigo>
+          <Designacao>Propriedades de Investimento</Designacao>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+        <Elemento>
+          <Tipo>Rubrica</Tipo>
+          <Sinal> + </Sinal>
+          <Codigo>PI5</Codigo>
+          <Designacao>Propriedades de Investimento</Designacao>
+          <Obrigatorio>true</Obrigatorio>
+        </Elemento>
+      </Funcao>
+    </RubricaAgregadora>
+  </RubricasAgregadoras>
+  <Rubricas>
+    <Rubrica>
+      <Rubrica>PI1</Rubrica>
+      <Designacao>Bens de domínio público</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+    </Rubrica>
+    <Rubrica>
+      <Rubrica>PI2</Rubrica>
+      <Designacao>Terrenos e recursos naturais</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+    </Rubrica>
+    <Rubrica>
+      <Rubrica>PI3</Rubrica>
+      <Designacao>Edifícios e outras construções</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+    </Rubrica>
+    <Rubrica>
+      <Rubrica>PI4</Rubrica>
+      <Designacao>Outras propriedades de investimento</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+    </Rubrica>
+    <Rubrica>
+      <Rubrica>PI5</Rubrica>
+      <Designacao>Propriedades de Investimento em curso</Designacao>
+      <Obrigatorio>true</Obrigatorio>
+    </Rubrica>
+  </Rubricas>
+</TabelaRubricas>

@@ -1,0 +1,32 @@
+{# Fragmento: as regras em tempo real e o estado previsto. Reaproveitado pela página e pela resposta do recálculo. #}
+{% if regras is none %}
+<p class="aviso">Há valores inválidos: as regras só correm quando todos os valores são válidos.</p>
+{% else %}
+<div class="tabela-envolve">
+  <table class="tabela">
+    <thead>
+      <tr><th>Resultado</th><th>Código</th><th>Regra</th></tr>
+    </thead>
+    <tbody>
+      {% for r in regras %}
+      <tr data-regra="{{ r.codigo }}">
+        <td><span class="selo-estado {{ r.classe }}"><i></i>{{ r.legenda }}</span></td>
+        <td class="mono">{{ r.codigo }}</td>
+        <td>
+          {{ r.descricao }}
+          {% for m in r.mensagens %}<div class="erro">{{ m }}</div>{% endfor %}
+          {% if r.resultado == "nao_verificada" and r.motivo %}<div class="sub">{{ r.motivo }}</div>{% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% if ocorrencias_estrutura %}
+<h3>Ocorrências de estrutura no ficheiro que se gravaria</h3>
+<ul>
+  {% for m in ocorrencias_estrutura %}<li class="erro">{{ m }}</li>{% endfor %}
+</ul>
+{% endif %}
+<p class="sub">Estado que a versão teria: <span class="selo-estado {{ classe_selo(estado_previsto, 'neutro') }}"><i></i>{{ estado_previsto }}</span></p>
+{% endif %}

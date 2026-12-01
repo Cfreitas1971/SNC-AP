@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<PeriodicidadeRoot>
+	<Periodicidades>
+		<Periodicidade>D</Periodicidade>
+		<Descricao>Diária</Descricao>
+	</Periodicidades>
+	<Periodicidades>
+		<Periodicidade>S</Periodicidade>
+		<Descricao>Semanal</Descricao>
+	</Periodicidades>
+	<Periodicidades>
+		<Periodicidade>M</Periodicidade>
+		<Descricao>Mensal</Descricao>
+	</Periodicidades>
+	<Periodicidades>
+		<Periodicidade>T</Periodicidade>
+		<Descricao>Trimestral</Descricao>
+	</Periodicidades>
+	<Periodicidades>
+		<Periodicidade>A</Periodicidade>
+		<Descricao>Anual</Descricao>
+	</Periodicidades>
+</PeriodicidadeRoot>

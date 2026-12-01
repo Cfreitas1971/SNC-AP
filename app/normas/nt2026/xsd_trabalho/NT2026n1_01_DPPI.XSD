@@ -1,0 +1,102 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- Cópia de trabalho gerada por scripts/gerar_xsd_trabalho.py a partir de dados/NT2026/NT2026n1_01_DPPI.XSD (SHA-256 510ed30d39fef2c36770ce73826aa3b197b5acc85761cad9a9e2330ef3e9540c). Correções: nenhuma. Não editar à mão. -->
+<xs:schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" attributeFormDefault="unqualified" elementFormDefault="qualified" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+	<xs:include schemaLocation="NT2026n1_01_TiposDadosS3CP.XSD"/>
+	<xs:include schemaLocation="NT2026n1_01_TiposDadosRubricas.XSD"/>
+	<!--
+		Proprietário: Entidade Orçamental
+		Projeto: S3CP
+		Versão: NT2026n1_01
+		Data da versão:2026/08/07
+		Observações:  
+	--> 
+	<xs:element name="DPPI">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="Cabecalho">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="Entidade" type="StringNIF" />
+							<!--Neste campo deverá constar o NIF da Entidade. -->
+							<xs:element name="Data" type="DataHora" />
+							<!--A data tem o seguinte formato AAAA-MM-DDThh:mm:ss-->
+							<xs:element name="Ano" type="Ano" />
+							<!--valor inteiro maior que 2010-->
+							<xs:element name="Periodicidade" type="PeriodicidadeDPPI" />
+							<!-- Consultar tabela de Periodicidade "Periodicidade.xml" -->
+							<xs:element name="Periodo" type="StringNum3" />
+							<!-- Consultar tabela de Periodos "Periodo.xml" -->
+							<xs:element name="PlanoContasLocal" type="ValoresParaPlanoContasLocal" />
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="LstResumo" >
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="Resumo" maxOccurs="unbounded">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="ID_Resumo" type="InteiroMaiorQueZero" />
+										<xs:element name="NumeroDoProjeto" type="xs:string" />
+										<xs:element name="TotalReceitasGerais" type="DecimalS3CP" />
+										<xs:element name="TotalReceitasProprias" type="DecimalS3CP" />
+										<xs:element name="TotalFinanciamentoUniaoEuropeia" type="DecimalS3CP" />
+										<xs:element name="TotalEmprestimos" type="DecimalS3CP" />
+										<xs:element name="TotalFonteDeFinanciamentoNaoDefinida" type="DecimalS3CP" />
+										<xs:element name="TotalMontantePrevistoAnoN" type="DecimalS3CP" />
+										<xs:element name="TotalMontantePrevistoAnoNmais1" type="DecimalS3CP" />
+										<xs:element name="TotalMontantePrevistoAnoNmais2" type="DecimalS3CP" />
+										<xs:element name="TotalMontantePrevistoAnoNmais3" type="DecimalS3CP" />
+										<xs:element name="TotalMontantePrevistoAnoNmais4" type="DecimalS3CP" />
+										<xs:element name="TotalMontantePrevistoAnosSeguintes" type="DecimalS3CP" />
+										<xs:element name="TotalMontantePrevistoTotal" type="DecimalS3CP" />
+										<xs:element name="TotalMontanteExecutadoAnosAnteriores" type="DecimalS3CP" />
+										<xs:element name="TotalMontanteExecutadoAnoN" type="DecimalS3CP" />
+										<xs:element name="TotalMontanteExecutadoTotal" type="DecimalS3CP" />
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="Registos">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="Registo" maxOccurs="unbounded">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="ID_Registo" type="InteiroMaiorQueZero" />
+										<xs:element name="Objetivo" type="xs:string" />
+										<xs:element name="NumeroDoProjeto" type="xs:string" />
+										<xs:element name="DesignacaoDoProjeto"  type="xs:string" />
+										<xs:element name="FormaDeRealizacao"  type="ValoresParaFormaDeRealizacao" />
+										<xs:element name="RubricaOrcamental" type="RubricaDPPI" />
+										<!-- Consultar tabela de Rubricas "RubricasDPPI.xml" --> 
+										<xs:element name="ReceitasGerais" type="DecimalS3CP" />
+										<xs:element name="ReceitasProprias" type="DecimalS3CP" />
+										<xs:element name="FinanciamentoUniaoEuropeia" type="DecimalS3CP" />
+										<xs:element name="Emprestimos" type="DecimalS3CP" />
+										<xs:element name="FontedeFinanciamentoNaoDefinida" type="DecimalS3CP" />
+										<xs:element name="DataInicio" type="Data" />
+										<xs:element name="DataFim" type="Data" minOccurs ="0"/>
+										<xs:element name="FaseDeExecucao" type="ValoresParaFaseDeExecucao" />
+										<xs:element name="MontantePrevistoAnoN" type="DecimalS3CP" />
+										<xs:element name="MontantePrevistoAnoNmais1" type="DecimalS3CP" />
+										<xs:element name="MontantePrevistoAnoNmais2" type="DecimalS3CP" />
+										<xs:element name="MontantePrevistoAnoNmais3" type="DecimalS3CP" />
+										<xs:element name="MontantePrevistoAnoNmais4" type="DecimalS3CP" />
+										<xs:element name="MontantePrevistoAnosSeguintes" type="DecimalS3CP" />
+										<xs:element name="MontantePrevistoTotal" type="DecimalS3CP" />
+										<xs:element name="MontanteExecutadoAnosAnteriores" type="DecimalS3CP" />
+										<xs:element name="MontanteExecutadoAnoN" type="DecimalS3CP" />
+										<xs:element name="MontanteExecutadoTotal" type="DecimalS3CP" />
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

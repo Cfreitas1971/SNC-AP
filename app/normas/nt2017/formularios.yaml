@@ -1,0 +1,276 @@
+# Formulários de correção do perfil NT2017 (docs/PLANO.md 2.10, bloco "Perfil NT2017"; docs/planos/F4a_plano.md 5.2).
+# Mantido à mão. As designações das linhas vêm da tabela fonte; aqui só a ordem do layout e a classificação económica.
+formularios:
+  DTAS:
+    tabela: NT2017n1_RubricasDTAS.xml
+    layout: "Layout 5, requisitos NT 1/2017 (v1.6), p. 23–24"
+    blocos:
+      registos:    {caminho: Registos/Registo, chave: Rubrica}
+      agregadoras: {caminho: Resumo/ResumoRubricaAgregadora, chave: RubricaAgregadora}
+      macros:      {caminho: Resumo/ResumoMacroRubrica, chave: MacroRubrica}
+    colunas:
+      - {id: A, grupo: "Dívida vincenda", titulo: "Curto prazo", registo: DividaVincendaCurtoPrazo, resumo: TotalDividaVincendaCurtoPrazo}
+      - {id: B, grupo: "Dívida vincenda", titulo: "Médio/longo prazo", registo: DividaVincendaMedioLongoPrazo, resumo: TotalDividaVincendaMedioLongoPrazo}
+      - {id: "1", grupo: "Intervalos de antiguidade da dívida vencida (em dias) [C]", titulo: "< 90", registo: IntervalosAntiguidadeDividaVencidaMenor90Dias, resumo: TotalIntervalosAntiguidadeDividaVencidaMenor90Dias}
+      - {id: "2", grupo: "Intervalos de antiguidade da dívida vencida (em dias) [C]", titulo: "[90 - 180[", registo: IntervalosAntiguidadeDividaVencidaDe90a180Dias, resumo: TotalIntervalosAntiguidadeDividaVencidaDe90a180Dias}
+      - {id: "3", grupo: "Intervalos de antiguidade da dívida vencida (em dias) [C]", titulo: "[180 - 365]", registo: IntervalosAntiguidadeDividaVencidaDe180a365Dias, resumo: TotalIntervalosAntiguidadeDividaVencidaDe180a365Dias}
+      - {id: "4", grupo: "Intervalos de antiguidade da dívida vencida (em dias) [C]", titulo: "> 365 dias", registo: IntervalosAntiguidadeDividaVencidaMaior365Dias, resumo: TotalIntervalosAntiguidadeDividaVencidaMaior365Dias}
+      - {id: D, titulo: "Exceções", registo: Excecoes, resumo: TotalExcecoes}
+      # P-40, ponto 2 (D-58): [E] e [H] calculados até resposta. Sem a chave `formula`, a coluna passa a editável.
+      - {id: E, titulo: "Pagamentos em atraso", registo: PagamentosEmAtraso, resumo: TotalPagamentosEmAtraso, formula: "[2] + [3] + [4] - [D]"}
+      # [F] = [A] + [C], com [C] = [1] + [2] + [3] + [4] (A-24)
+      - {id: F, grupo: "Total dívida por natureza da despesa", titulo: "Curto prazo", registo: TotalDividaPorNaturezaDespesaCurtoPrazo, resumo: TotalDividaPorNaturezaDespesaCurtoPrazo, formula: "[A] + [1] + [2] + [3] + [4]"}
+      - {id: G, grupo: "Total dívida por natureza da despesa", titulo: "Médio/longo prazo", registo: TotalDividaPorNaturezaDespesaMedioLongoPrazo, resumo: TotalDividaPorNaturezaDespesaMedioLongoPrazo, formula: "[B]"}
+      - {id: H, grupo: "Total dívida por natureza da despesa", titulo: "Soma", registo: TotalDividaPorNaturezaDespesa, resumo: TotalGeralDividaPorNaturezaDespesa, formula: "[F] + [G]"}
+    linhas:
+      - {macro: DTAS1}
+      - {agregadora: DTAS11}
+      - {rubrica: DTAS111, classificacao: "0101"}
+      - {rubrica: DTAS112, classificacao: "0102"}
+      - {titulo: "Segurança Social das quais:", classificacao: "0103"}
+      - {agregadora: DTAS12, classificacao: "010301; 010302"}
+      - {rubrica: DTAS121, classificacao: "010301; 010302"}
+      - {rubrica: DTAS122, classificacao: "010301; 010302"}
+      - {agregadora: DTAS13, classificacao: "010305"}
+      - {rubrica: DTAS131, classificacao: "010305 A0 A0"}
+      - {rubrica: DTAS132, classificacao: "010305 A0 B0"}
+      - {rubrica: DTAS133, classificacao: "010305 A0 C0"}
+      - {agregadora: DTAS14, rubrica: DTAS141, classificacao: "010303; 010304, 010306 a 010310"}
+      - {agregadora: DTAS15, rubrica: DTAS151, classificacao: "02"}
+      - {agregadora: DTAS16, rubrica: DTAS161, classificacao: "03"}
+      - {agregadora: DTAS17, classificacao: "04"}
+      - {rubrica: DTAS171, classificacao: "0403 a 0406"}
+      - {rubrica: DTAS172, classificacao: "0401; 0402; 0407 a 0409"}
+      - {agregadora: DTAS18, rubrica: DTAS181, classificacao: "05"}
+      - {agregadora: DTAS19, rubrica: DTAS191, classificacao: "06"}
+      - {macro: DTAS2}
+      - {agregadora: DTAS21, rubrica: DTAS211, classificacao: "07"}
+      - {agregadora: DTAS22, classificacao: "08"}
+      - {rubrica: DTAS221, classificacao: "0803 a 0806"}
+      - {rubrica: DTAS222, classificacao: "0801; 0802; 0807 a 0809"}
+      - {agregadora: DTAS23, rubrica: DTAS231, classificacao: "09"}
+      - {agregadora: DTAS24, rubrica: DTAS241, classificacao: "10"}
+      - {agregadora: DTAS25, rubrica: DTAS251, classificacao: "11"}
+      - {soma: true}
+    regras_tempo_real: [DTAS-001, DTAS-002, DTAS-005]
+    regras_cruzadas: [DTAS-003, DTAS-004]
+    # F4a-T19: aprovado pela pessoa em 2026-11-30 (P-38, ponto 2); sem esta chave a página mostra o aviso de não aprovado.
+    aprovacao: "Aprovado pela pessoa em 2026-11-30 para entregas oficiais (011): «O dtas está validado e funcionado conforme» (P-38, ponto 2; P-39, (4.2)(b))."
+  DDORC:
+    tabela: NT2017n1_RubricasDDORC_2019.xml
+    layout: "Layout 2, requisitos NT 1/2017 (v1.6), p. 17–19"
+    blocos:
+      registos:    {caminho: Registos/Registo, chave: Rubrica}
+      agregadoras: {caminho: Resumo/RubricasAgregadoras, chave: RubricaAgregadora}
+      # sem `macros` (F4a-T16): o XSD do DDORC não tem resumo de macro rubricas, embora a tabela tenha P e R
+    colunas:
+      - {id: RP, grupo: "Fontes de financiamento (n)", titulo: "RP", registo: ReceitasProprias, resumo: TotalReceitasProprias}
+      - {id: RG, grupo: "Fontes de financiamento (n)", titulo: "RG", registo: ReceitasGerais, resumo: TotalReceitasGerais}
+      - {id: UE, grupo: "Fontes de financiamento (n)", titulo: "UE", registo: FinanciamentoUniaoEuropeia, resumo: TotalFinanciamentoUniaoEuropeia}
+      - {id: EMPR, grupo: "Fontes de financiamento (n)", titulo: "EMPR", registo: Emprestimos, resumo: TotalEmprestimos}
+      - {id: FA, grupo: "Fontes de financiamento (n)", titulo: "Fundos alheios", registo: FundosAlheios, resumo: TotalFundosAlheios}
+      - {id: TOTAL, grupo: "Fontes de financiamento (n)", titulo: "Total", registo: Total, resumo: TotalGeral}
+      # P-40, ponto 1: o TOTAL não se deriva no NT2017 (sem `formula`) nem se edita (é do próprio ano).
+      - {id: N1, titulo: "n-1", registo: TotalAnoAnterior, resumo: TotalGeralAnoAnterior}
+    # Resposta da pessoa de 2026-11-30: «no DDORC apenas interesa mudar o ano anterior, no próprio ano tem de vir
+    # correto de SAP». Que campos são (D-71) respondeu-o a pessoa em 2026-12-01, por escolha numa pergunta do
+    # coordenador: «(c) Coluna n-1», «a coluna do ano anterior em todas as 76 rubricas (inclui R6 e ROT1)».
+    # As agregadoras da coluna n-1 calculam-se pela tabela (F4a-T15); as colunas do ano n ficam como vêm do SAP.
+    # docs/planos/F4a_lotes2e3_plano.md, secção 2.1.
+    editaveis:
+      - bloco: registos
+        colunas: [N1]
+        linhas: [RI01, RI02, RI04, RI03, R1, R1.1, R1.2, R2, R3, R4,
+                 R5, R5.1, R5.1.1, R5.1.1.1, R5.1.1.2, R5.1.1.3, R5.1.1.4, R5.1.1.5, R5.1.2, R5.1.3,
+                 R5.2, R6, R7, R8, R9, R9.1, R9.1.1, R9.1.1.1, R9.1.1.2, R9.1.1.3,
+                 R9.1.1.4, R9.1.1.5, R9.1.2, R9.1.3, R9.2, R10, R11, R12, R13, ROT1,
+                 D1, D1.1, D1.2, D1.3, D2, D3, D4, D4.1, D4.1.1, D4.1.1.1,
+                 D4.1.1.2, D4.1.1.3, D4.1.1.4, D4.1.1.5, D4.1.2, D4.1.3, D4.1.4, D4.2, D5, D6,
+                 D7, D7.1, D7.1.1, D7.1.1.1, D7.1.1.2, D7.1.1.3, D7.1.1.4, D7.1.1.5, D7.1.2, D7.1.3,
+                 D7.1.4, D7.2, D8, D9, D10, DOT1]
+    linhas:
+      - {titulo: "Recebimentos"}
+      - {agregadora: RA01}
+      - {rubrica: RI01}
+      - {rubrica: RI02}
+      - {rubrica: RI04}
+      - {rubrica: RI03}
+      - {agregadora: RA02}
+      - {rubrica: R1}
+      - {rubrica: R1.1}
+      - {rubrica: R1.2}
+      - {rubrica: R2}
+      - {rubrica: R3}
+      - {rubrica: R4}
+      - {rubrica: R5}
+      - {rubrica: R5.1}
+      - {rubrica: R5.1.1}
+      - {rubrica: R5.1.1.1}
+      - {rubrica: R5.1.1.2}
+      - {rubrica: R5.1.1.3}
+      - {rubrica: R5.1.1.4}
+      - {rubrica: R5.1.1.5}
+      - {rubrica: R5.1.2}
+      - {rubrica: R5.1.3}
+      - {rubrica: R5.2}
+      - {rubrica: R6}
+      - {rubrica: R7}
+      - {agregadora: RA03}
+      - {rubrica: R8}
+      - {rubrica: R9}
+      - {rubrica: R9.1}
+      - {rubrica: R9.1.1}
+      - {rubrica: R9.1.1.1}
+      - {rubrica: R9.1.1.2}
+      - {rubrica: R9.1.1.3}
+      - {rubrica: R9.1.1.4}
+      - {rubrica: R9.1.1.5}
+      - {rubrica: R9.1.2}
+      - {rubrica: R9.1.3}
+      - {rubrica: R9.2}
+      - {rubrica: R10}
+      - {rubrica: R11}
+      - {agregadora: RA04}
+      - {agregadora: RA05}
+      - {rubrica: R12}
+      - {rubrica: R13}
+      - {agregadora: RA06}
+      - {rubrica: ROT1}
+      - {titulo: "Pagamentos"}
+      - {agregadora: DA01}
+      - {rubrica: D1}
+      - {rubrica: D1.1}
+      - {rubrica: D1.2}
+      - {rubrica: D1.3}
+      - {rubrica: D2}
+      - {rubrica: D3}
+      - {rubrica: D4}
+      - {rubrica: D4.1}
+      - {rubrica: D4.1.1}
+      - {rubrica: D4.1.1.1}
+      - {rubrica: D4.1.1.2}
+      - {rubrica: D4.1.1.3}
+      - {rubrica: D4.1.1.4}
+      - {rubrica: D4.1.1.5}
+      - {rubrica: D4.1.2}
+      - {rubrica: D4.1.3}
+      - {rubrica: D4.1.4}
+      - {rubrica: D4.2}
+      - {rubrica: D5}
+      - {agregadora: DA02}
+      - {rubrica: D6}
+      - {rubrica: D7}
+      - {rubrica: D7.1}
+      - {rubrica: D7.1.1}
+      - {rubrica: D7.1.1.1}
+      - {rubrica: D7.1.1.2}
+      - {rubrica: D7.1.1.3}
+      - {rubrica: D7.1.1.4}
+      - {rubrica: D7.1.1.5}
+      - {rubrica: D7.1.2}
+      - {rubrica: D7.1.3}
+      - {rubrica: D7.1.4}
+      - {rubrica: D7.2}
+      - {rubrica: D8}
+      - {agregadora: DA03}
+      - {agregadora: DA04}
+      - {rubrica: D9}
+      - {rubrica: D10}
+      - {agregadora: DA05}
+      - {rubrica: DOT1}
+      - {agregadora: DA06}
+      - {agregadora: DA07}
+      - {agregadora: DA08}
+      - {agregadora: DA09}
+      - {agregadora: DA10}
+      - {agregadora: DA11}
+      - {agregadora: DA12}
+      - {agregadora: DA13}
+      - {agregadora: DA14}
+      - {agregadora: DA15}
+    regras_tempo_real: [DDORC-003, DDORC-004, DDORC-005, DDORC-006, DDORC-007, DDORC-008, DDORC-009, DDORC-010, DDORC-012]
+    regras_cruzadas: [DDORC-001, DDORC-002, DDORC-011, DFC-001, DFC-002]
+  DFC:
+    tabela: NT2017n1_RubricasDFC_2019.xml
+    layout: "Layout 9, requisitos NT 1/2017 (v1.6), p. 30–31"
+    blocos:
+      registos:    {caminho: Registos/Registo, chave: Rubrica}
+      agregadoras: {caminho: Resumo/ResumoRubricaAgregadora, chave: RubricaAgregadora}
+      # F4a-T17: as rubricas da conciliação vão também em RegistosConciliacao, com os mesmos valores (a forma do SAP; A-35).
+      # O espelho só se lê: nenhuma célula sua é editável.
+      espelho:     {caminho: RegistosConciliacao/Conciliacao, chave: Rubrica,
+                    rubricas: [DFC31, DFC32, DFC42, DFC33, DFC34, DFC35, DFC43, DFC36]}
+    colunas:
+      - {id: N,  grupo: "Períodos", titulo: "N",   registo: ValorAnoCorrente, resumo: TotalAnoCorrente}
+      - {id: N1, grupo: "Períodos", titulo: "N-1", registo: ValorAnoAnterior, resumo: TotalAnoAnterior}
+    # Resposta da pessoa de 2026-11-30: «no DFC apenas alterar os saldos do ano anterior (saldo orçamental e de
+    # operações de tesouraria)». D-71; A-43, confirmado pela pessoa em 2026-12-01: «Sim, só X08 e X09».
+    # Outras leituras: docs/planos/F4a_lotes2e3_plano.md, secção 2.2.
+    # Correção da pessoa, 2026-12-01: «O DFC não está correto o saldo que se pretende alterar é o n-1 (saldo de
+    # gerencia anterior) OU SEJA O n1». A coluna editável é a N-1 (`N1`), não a N. I-84.
+    editaveis:
+      - {bloco: agregadoras, linhas: [DFCX08, DFCX09], colunas: [N1]}
+    linhas:
+      - {titulo: "Fluxos de caixa das atividades operacionais"}
+      - {rubrica: DFC01}
+      - {rubrica: DFC02}
+      - {rubrica: DFC37}
+      - {rubrica: DFC03}
+      - {rubrica: DFC04}
+      - {rubrica: DFC05}
+      - {rubrica: DFC38}
+      - {rubrica: DFC39}
+      - {rubrica: DFC40}
+      - {agregadora: DFCX01}
+      - {rubrica: DFC41}
+      - {rubrica: DFC06}
+      - {agregadora: DFCX02}
+      - {titulo: "Fluxos de caixa das atividades de investimento"}
+      - {rubrica: DFC07}
+      - {rubrica: DFC08}
+      - {rubrica: DFC09}
+      - {rubrica: DFC10}
+      - {rubrica: DFC11}
+      - {rubrica: DFC12}
+      - {rubrica: DFC13}
+      - {rubrica: DFC14}
+      - {rubrica: DFC15}
+      - {rubrica: DFC16}
+      - {rubrica: DFC17}
+      - {rubrica: DFC18}
+      - {rubrica: DFC19}
+      - {rubrica: DFC20}
+      - {agregadora: DFCX03}
+      - {titulo: "Fluxos de caixa das atividades de financiamento"}
+      - {rubrica: DFC21}
+      - {rubrica: DFC22}
+      - {rubrica: DFC23}
+      - {rubrica: DFC24}
+      - {rubrica: DFC25}
+      - {rubrica: DFC26}
+      - {rubrica: DFC27}
+      - {rubrica: DFC28}
+      - {rubrica: DFC29}
+      - {rubrica: DFC30}
+      - {agregadora: DFCX04}
+      - {agregadora: DFCX05}
+      - {agregadora: DFCX06}
+      - {rubrica: DFC31, repete: true}
+      - {rubrica: DFC34, repete: true}
+      - {titulo: "Conciliação entre caixa e seus equivalentes e saldo de gerência"}
+      - {rubrica: DFC31}
+      - {rubrica: DFC32}
+      - {rubrica: DFC42}
+      - {rubrica: DFC33}
+      - {agregadora: DFCX07}
+      - {agregadora: DFCX08}
+      - {agregadora: DFCX09}
+      - {rubrica: DFC34}
+      - {rubrica: DFC35}
+      - {rubrica: DFC43}
+      - {rubrica: DFC36}
+      - {agregadora: DFCX10}
+      - {agregadora: DFCX11}
+      - {agregadora: DFCX12}
+    regras_tempo_real: [DFC-004]
+    regras_cruzadas: [DFC-001, DFC-002, DFC-003]

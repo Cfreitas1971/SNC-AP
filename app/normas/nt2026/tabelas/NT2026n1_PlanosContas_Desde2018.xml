@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<PlanosContas>
+  <PlanoContasLocais>
+    <PlanoContasLocal>SNC-AP</PlanoContasLocal>
+    <PlanoContasLocal>IAS/IFRS</PlanoContasLocal>
+    </PlanoContasLocais>
+</PlanosContas>
+

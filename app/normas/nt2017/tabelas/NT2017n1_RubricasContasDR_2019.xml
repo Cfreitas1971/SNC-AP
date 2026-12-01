@@ -1,0 +1,7297 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<RelacaoContasRubricas>
+	<Conta>
+		<ID_Conta>1047</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>60.1</CodConta>
+		<Designacao>Transferências correntes concedidas</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1047</ID_Conta>
+				<CodRubrica>DR11</CodRubrica>
+				<Designacao>Transferências e subsídios concedidos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1050</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>60.2</CodConta>
+		<Designacao>Subsídios correntes concedidos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1050</ID_Conta>
+				<CodRubrica>DR11</CodRubrica>
+				<Designacao>Transferências e subsídios concedidos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1051</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>60.3</CodConta>
+		<Designacao>Prestações sociais concedidas</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1051</ID_Conta>
+				<CodRubrica>DR12</CodRubrica>
+				<Designacao>Prestações sociais</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1054</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>60.4</CodConta>
+		<Designacao>Transferências de capital concedidas</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1054</ID_Conta>
+				<CodRubrica>DR11</CodRubrica>
+				<Designacao>Transferências e subsídios concedidos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1056</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>60.5</CodConta>
+		<Designacao>Subsídios de capital concedidos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1056</ID_Conta>
+				<CodRubrica>DR11</CodRubrica>
+				<Designacao>Transferências e subsídios concedidos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1057</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>60.6</CodConta>
+		<Designacao>Transferências para cobertura de prejuízos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1057</ID_Conta>
+				<CodRubrica>DR11</CodRubrica>
+				<Designacao>Transferências e subsídios concedidos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1059</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>60.7</CodConta>
+		<Designacao>Transferências e subsídios para reforço de liquidez</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1059</ID_Conta>
+				<CodRubrica>DR11</CodRubrica>
+				<Designacao>Transferências e subsídios concedidos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1061</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>60.8</CodConta>
+		<Designacao>Transferências e subsídios para amortização de dívida</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1061</ID_Conta>
+				<CodRubrica>DR11</CodRubrica>
+				<Designacao>Transferências e subsídios concedidos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1063</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>60.9</CodConta>
+		<Designacao>Outros subsídios e transferências de capital</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1063</ID_Conta>
+				<CodRubrica>DR11</CodRubrica>
+				<Designacao>Transferências e subsídios concedidos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1065</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>61.1.1</CodConta>
+		<Designacao>Restauração</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1065</ID_Conta>
+				<CodRubrica>DR08</CodRubrica>
+				<Designacao>Custo das mercadorias vendidas e das matérias consumidas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1068</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>61.1.2</CodConta>
+		<Designacao>Livraria, papelaria e artigos institucionais para venda</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1068</ID_Conta>
+				<CodRubrica>DR08</CodRubrica>
+				<Designacao>Custo das mercadorias vendidas e das matérias consumidas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1070</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>61.1.3</CodConta>
+		<Designacao>Medicamentos e outros produtos de higiene e saúde para venda</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1070</ID_Conta>
+				<CodRubrica>DR08</CodRubrica>
+				<Designacao>Custo das mercadorias vendidas e das matérias consumidas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1072</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>61.1.4</CodConta>
+		<Designacao>Terrenos e propriedades</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1072</ID_Conta>
+				<CodRubrica>DR08</CodRubrica>
+				<Designacao>Custo das mercadorias vendidas e das matérias consumidas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1073</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>61.1.7</CodConta>
+		<Designacao>Água</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1073</ID_Conta>
+				<CodRubrica>DR08</CodRubrica>
+				<Designacao>Custo das mercadorias vendidas e das matérias consumidas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1076</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>61.1.9</CodConta>
+		<Designacao>Outras mercadorias</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1076</ID_Conta>
+				<CodRubrica>DR08</CodRubrica>
+				<Designacao>Custo das mercadorias vendidas e das matérias consumidas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1077</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>61.2.1</CodConta>
+		<Designacao>Matérias-primas</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1077</ID_Conta>
+				<CodRubrica>DR08</CodRubrica>
+				<Designacao>Custo das mercadorias vendidas e das matérias consumidas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1079</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>61.2.2</CodConta>
+		<Designacao>Matérias subsidiárias</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1079</ID_Conta>
+				<CodRubrica>DR08</CodRubrica>
+				<Designacao>Custo das mercadorias vendidas e das matérias consumidas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1082</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>61.2.3</CodConta>
+		<Designacao>Embalagens</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1082</ID_Conta>
+				<CodRubrica>DR08</CodRubrica>
+				<Designacao>Custo das mercadorias vendidas e das matérias consumidas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1083</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>61.2.4</CodConta>
+		<Designacao>Matérias de consumo clínico</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1083</ID_Conta>
+				<CodRubrica>DR08</CodRubrica>
+				<Designacao>Custo das mercadorias vendidas e das matérias consumidas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1085</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>61.2.5</CodConta>
+		<Designacao>Peças e outros materiais de manutenção</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1085</ID_Conta>
+				<CodRubrica>DR08</CodRubrica>
+				<Designacao>Custo das mercadorias vendidas e das matérias consumidas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1088</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>61.2.6</CodConta>
+		<Designacao>Alimentação - géneros para confecionar</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1088</ID_Conta>
+				<CodRubrica>DR08</CodRubrica>
+				<Designacao>Custo das mercadorias vendidas e das matérias consumidas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1090</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>61.2.9</CodConta>
+		<Designacao>Outros materiais diversos de consumo</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1090</ID_Conta>
+				<CodRubrica>DR08</CodRubrica>
+				<Designacao>Custo das mercadorias vendidas e das matérias consumidas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1091</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>61.3</CodConta>
+		<Designacao>Ativos biológicos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1091</ID_Conta>
+				<CodRubrica>DR08</CodRubrica>
+				<Designacao>Custo das mercadorias vendidas e das matérias consumidas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1094</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>62.1.1</CodConta>
+		<Designacao>Serviços de saúde</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1094</ID_Conta>
+				<CodRubrica>DR09</CodRubrica>
+				<Designacao>Fornecimentos e serviços externos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1096</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>62.1.2</CodConta>
+		<Designacao>Infraestruturas de transportes e parques de estacionamento</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1096</ID_Conta>
+				<CodRubrica>DR09</CodRubrica>
+				<Designacao>Fornecimentos e serviços externos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1097</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>62.1.3</CodConta>
+		<Designacao>Serviços de transporte</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1097</ID_Conta>
+				<CodRubrica>DR09</CodRubrica>
+				<Designacao>Fornecimentos e serviços externos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1100</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>62.1.4</CodConta>
+		<Designacao>Serviços de alojamento e de restauração</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1100</ID_Conta>
+				<CodRubrica>DR09</CodRubrica>
+				<Designacao>Fornecimentos e serviços externos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1102</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>62.1.5</CodConta>
+		<Designacao>Espaços de desporto, cultura e lazer</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1102</ID_Conta>
+				<CodRubrica>DR09</CodRubrica>
+				<Designacao>Fornecimentos e serviços externos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1104</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>62.1.6</CodConta>
+		<Designacao>Serviços de fornecimento de água</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1104</ID_Conta>
+				<CodRubrica>DR09</CodRubrica>
+				<Designacao>Fornecimentos e serviços externos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1106</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>62.1.7</CodConta>
+		<Designacao>Serviços de recolha e tratamento de resíduos sólidos e urbanos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1106</ID_Conta>
+				<CodRubrica>DR09</CodRubrica>
+				<Designacao>Fornecimentos e serviços externos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1107</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>62.1.8</CodConta>
+		<Designacao>Tecnologias de informação e comunicação</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1107</ID_Conta>
+				<CodRubrica>DR09</CodRubrica>
+				<Designacao>Fornecimentos e serviços externos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1109</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>62.1.9</CodConta>
+		<Designacao>Outros subcontratos ou concessões</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1109</ID_Conta>
+				<CodRubrica>DR09</CodRubrica>
+				<Designacao>Fornecimentos e serviços externos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1112</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>62.2.1.1</CodConta>
+		<Designacao>Estudos, pareceres e consultoria jurídica</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1112</ID_Conta>
+				<CodRubrica>DR09</CodRubrica>
+				<Designacao>Fornecimentos e serviços externos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1114</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>62.2.1.2</CodConta>
+		<Designacao>Projetos e serviços de informática</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1114</ID_Conta>
+				<CodRubrica>DR09</CodRubrica>
+				<Designacao>Fornecimentos e serviços externos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1116</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>62.2.1.3</CodConta>
+		<Designacao>Estudos e projetos de arquitetura e fiscalização de obras</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1116</ID_Conta>
+				<CodRubrica>DR09</CodRubrica>
+				<Designacao>Fornecimentos e serviços externos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1117</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>62.2.1.4</CodConta>
+		<Designacao>Estudos de organização, económico-financeiros e de auditoria</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1117</ID_Conta>
+				<CodRubrica>DR09</CodRubrica>
+				<Designacao>Fornecimentos e serviços externos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1119</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>62.2.1.5</CodConta>
+		<Designacao>Qualidade e segurança no trabalho</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1119</ID_Conta>
+				<CodRubrica>DR09</CodRubrica>
+				<Designacao>Fornecimentos e serviços externos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1122</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>62.2.1.6</CodConta>
+		<Designacao>Organização de eventos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1122</ID_Conta>
+				<CodRubrica>DR09</CodRubrica>
+				<Designacao>Fornecimentos e serviços externos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1124</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>62.2.1.7</CodConta>
+		<Designacao>Formação ao pessoal</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1124</ID_Conta>
+				<CodRubrica>DR09</CodRubrica>
+				<Designacao>Fornecimentos e serviços externos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1126</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>62.2.1.9</CodConta>
+		<Designacao>Outros trabalhos especializados</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1126</ID_Conta>
+				<CodRubrica>DR09</CodRubrica>
+				<Designacao>Fornecimentos e serviços externos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1127</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>62.2.2</CodConta>
+		<Designacao>Publicidade, comunicação e imagem</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1127</ID_Conta>
+				<CodRubrica>DR09</CodRubrica>
+				<Designacao>Fornecimentos e serviços externos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1129</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>62.2.3</CodConta>
+		<Designacao>Vigilância e segurança</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1129</ID_Conta>
+				<CodRubrica>DR09</CodRubrica>
+				<Designacao>Fornecimentos e serviços externos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1131</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>62.2.4.1</CodConta>
+		<Designacao>Contratos individuais de tarefa</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1131</ID_Conta>
+				<CodRubrica>DR09</CodRubrica>
+				<Designacao>Fornecimentos e serviços externos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1133</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>62.2.4.2</CodConta>
+		<Designacao>Contratos individuais por avença</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1133</ID_Conta>
+				<CodRubrica>DR09</CodRubrica>
+				<Designacao>Fornecimentos e serviços externos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1136</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>62.2.4.3</CodConta>
+		<Designacao>Apoio judiciário</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1136</ID_Conta>
+				<CodRubrica>DR09</CodRubrica>
+				<Designacao>Fornecimentos e serviços externos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1137</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>62.2.4.9</CodConta>
+		<Designacao>Outros honorários</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1137</ID_Conta>
+				<CodRubrica>DR09</CodRubrica>
+				<Designacao>Fornecimentos e serviços externos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1140</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>62.2.5.1</CodConta>
+		<Designacao>De cobrança de impostos e taxas</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1140</ID_Conta>
+				<CodRubrica>DR09</CodRubrica>
+				<Designacao>Fornecimentos e serviços externos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1142</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>62.2.5.2</CodConta>
+		<Designacao>De outras cobranças</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1142</ID_Conta>
+				<CodRubrica>DR09</CodRubrica>
+				<Designacao>Fornecimentos e serviços externos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1143</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>62.2.5.3</CodConta>
+		<Designacao>De serviços financeiros</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1143</ID_Conta>
+				<CodRubrica>DR09</CodRubrica>
+				<Designacao>Fornecimentos e serviços externos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1145</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>62.2.5.9</CodConta>
+		<Designacao>Outras comissões</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1145</ID_Conta>
+				<CodRubrica>DR09</CodRubrica>
+				<Designacao>Fornecimentos e serviços externos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1148</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>62.2.6.1</CodConta>
+		<Designacao>Conservação e reparação de ativos fixos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1148</ID_Conta>
+				<CodRubrica>DR09</CodRubrica>
+				<Designacao>Fornecimentos e serviços externos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1150</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>62.2.6.2</CodConta>
+		<Designacao>Assistência técnica</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1150</ID_Conta>
+				<CodRubrica>DR09</CodRubrica>
+				<Designacao>Fornecimentos e serviços externos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1152</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>62.2.6.9</CodConta>
+		<Designacao>Outros gastos de conservação e reparação</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1152</ID_Conta>
+				<CodRubrica>DR09</CodRubrica>
+				<Designacao>Fornecimentos e serviços externos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1154</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>62.2.9</CodConta>
+		<Designacao>Outros serviços especializados</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1154</ID_Conta>
+				<CodRubrica>DR09</CodRubrica>
+				<Designacao>Fornecimentos e serviços externos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1155</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>62.3.1</CodConta>
+		<Designacao>Peças, ferramentas e utensílios de desgaste rápido</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1155</ID_Conta>
+				<CodRubrica>DR09</CodRubrica>
+				<Designacao>Fornecimentos e serviços externos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1158</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>62.3.2</CodConta>
+		<Designacao>Livros e documentação técnica</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1158</ID_Conta>
+				<CodRubrica>DR09</CodRubrica>
+				<Designacao>Fornecimentos e serviços externos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1159</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>62.3.3</CodConta>
+		<Designacao>Material de escritório</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1159</ID_Conta>
+				<CodRubrica>DR09</CodRubrica>
+				<Designacao>Fornecimentos e serviços externos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1161</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>62.3.4</CodConta>
+		<Designacao>Artigos para oferta e de publicidade e divulgação</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1161</ID_Conta>
+				<CodRubrica>DR09</CodRubrica>
+				<Designacao>Fornecimentos e serviços externos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1163</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>62.3.5</CodConta>
+		<Designacao>Material de educação, cultura e recreio</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1163</ID_Conta>
+				<CodRubrica>DR09</CodRubrica>
+				<Designacao>Fornecimentos e serviços externos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1166</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>62.3.6</CodConta>
+		<Designacao>Artigos de higiene e limpeza, vestuário e artigos pessoais</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1166</ID_Conta>
+				<CodRubrica>DR09</CodRubrica>
+				<Designacao>Fornecimentos e serviços externos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1168</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>62.3.7</CodConta>
+		<Designacao>Medicamentos e artigos para a saúde</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1168</ID_Conta>
+				<CodRubrica>DR09</CodRubrica>
+				<Designacao>Fornecimentos e serviços externos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1169</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>62.3.8</CodConta>
+		<Designacao>Produtos químicos e de laboratórios</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1169</ID_Conta>
+				<CodRubrica>DR09</CodRubrica>
+				<Designacao>Fornecimentos e serviços externos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1171</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>62.3.9</CodConta>
+		<Designacao>Outros materiais diversos de consumo</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1171</ID_Conta>
+				<CodRubrica>DR09</CodRubrica>
+				<Designacao>Fornecimentos e serviços externos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1174</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>62.4.1</CodConta>
+		<Designacao>Eletricidade</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1174</ID_Conta>
+				<CodRubrica>DR09</CodRubrica>
+				<Designacao>Fornecimentos e serviços externos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1176</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>62.4.2</CodConta>
+		<Designacao>Combustíveis e lubrificantes</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1176</ID_Conta>
+				<CodRubrica>DR09</CodRubrica>
+				<Designacao>Fornecimentos e serviços externos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1178</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>62.4.3</CodConta>
+		<Designacao>Água</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1178</ID_Conta>
+				<CodRubrica>DR09</CodRubrica>
+				<Designacao>Fornecimentos e serviços externos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1180</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>62.4.9</CodConta>
+		<Designacao>Outros</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1180</ID_Conta>
+				<CodRubrica>DR09</CodRubrica>
+				<Designacao>Fornecimentos e serviços externos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1182</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>62.5.1</CodConta>
+		<Designacao>Deslocações e estadas</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1182</ID_Conta>
+				<CodRubrica>DR09</CodRubrica>
+				<Designacao>Fornecimentos e serviços externos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1184</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>62.5.2</CodConta>
+		<Designacao>Transportes de pessoal</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1184</ID_Conta>
+				<CodRubrica>DR09</CodRubrica>
+				<Designacao>Fornecimentos e serviços externos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1186</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>62.5.3</CodConta>
+		<Designacao>Transportes de mercadorias e outros bens vendidos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1186</ID_Conta>
+				<CodRubrica>DR09</CodRubrica>
+				<Designacao>Fornecimentos e serviços externos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1187</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>62.5.4</CodConta>
+		<Designacao>Transporte escolar</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1187</ID_Conta>
+				<CodRubrica>DR09</CodRubrica>
+				<Designacao>Fornecimentos e serviços externos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1190</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>62.5.5</CodConta>
+		<Designacao>Transporte de doentes</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1190</ID_Conta>
+				<CodRubrica>DR09</CodRubrica>
+				<Designacao>Fornecimentos e serviços externos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1192</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>62.5.9</CodConta>
+		<Designacao>Outros</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1192</ID_Conta>
+				<CodRubrica>DR09</CodRubrica>
+				<Designacao>Fornecimentos e serviços externos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1194</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>62.6.1</CodConta>
+		<Designacao>Rendas e alugueres</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1194</ID_Conta>
+				<CodRubrica>DR09</CodRubrica>
+				<Designacao>Fornecimentos e serviços externos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1195</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>62.6.2</CodConta>
+		<Designacao>Comunicação</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1195</ID_Conta>
+				<CodRubrica>DR09</CodRubrica>
+				<Designacao>Fornecimentos e serviços externos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1198</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>62.6.3</CodConta>
+		<Designacao>Seguros</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1198</ID_Conta>
+				<CodRubrica>DR09</CodRubrica>
+				<Designacao>Fornecimentos e serviços externos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1199</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>62.6.4</CodConta>
+		<Designacao>Royalties</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1199</ID_Conta>
+				<CodRubrica>DR09</CodRubrica>
+				<Designacao>Fornecimentos e serviços externos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1202</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>62.6.5</CodConta>
+		<Designacao>Contencioso e notariado</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1202</ID_Conta>
+				<CodRubrica>DR09</CodRubrica>
+				<Designacao>Fornecimentos e serviços externos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1203</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>62.6.6</CodConta>
+		<Designacao>Despesas de representação dos serviços</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1203</ID_Conta>
+				<CodRubrica>DR09</CodRubrica>
+				<Designacao>Fornecimentos e serviços externos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1206</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>62.6.7</CodConta>
+		<Designacao>Limpeza, higiene e conforto</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1206</ID_Conta>
+				<CodRubrica>DR09</CodRubrica>
+				<Designacao>Fornecimentos e serviços externos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1208</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>62.6.9</CodConta>
+		<Designacao>Outros serviços</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1208</ID_Conta>
+				<CodRubrica>DR09</CodRubrica>
+				<Designacao>Fornecimentos e serviços externos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1210</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.0.1.1</CodConta>
+		<Designacao>Remuneração base</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1210</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1212</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.0.1.2</CodConta>
+		<Designacao>Subsídio de férias</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1212</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1214</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.0.1.3</CodConta>
+		<Designacao>Subsídio de Natal</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1214</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1215</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.0.1.4</CodConta>
+		<Designacao>Despesas de representação</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1215</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1217</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.0.1.5</CodConta>
+		<Designacao>Subsídio de refeição</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1217</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1219</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.0.1.6</CodConta>
+		<Designacao>Gratificações e senhas de presença</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1219</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1221</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.0.1.9</CodConta>
+		<Designacao>Outras</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1221</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1222</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.0.2.1</CodConta>
+		<Designacao>Subsídio e abono de fixação, residência e alojamento</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1222</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1224</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.0.2.2</CodConta>
+		<Designacao>Alimentação e alojamento</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1224</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1226</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.0.2.3</CodConta>
+		<Designacao>Ajudas de custo</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1226</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1228</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.0.2.8</CodConta>
+		<Designacao>Formação</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1228</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1231</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.0.2.9</CodConta>
+		<Designacao>Outros</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1231</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1232</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.1.1.1</CodConta>
+		<Designacao>Remuneração base</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1232</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1234</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.1.1.2</CodConta>
+		<Designacao>Subsídio de férias</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1234</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1237</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.1.1.3</CodConta>
+		<Designacao>Subsídio de Natal</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1237</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1239</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.1.1.4</CodConta>
+		<Designacao>Despesas de representação</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1239</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1240</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.1.1.5</CodConta>
+		<Designacao>Subsídio de refeição</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1240</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1242</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.1.1.6</CodConta>
+		<Designacao>Gratificações</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1242</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1245</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.1.1.7</CodConta>
+		<Designacao>Suplementos e prémios</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1245</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1246</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.1.1.9</CodConta>
+		<Designacao>Outras</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1246</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1249</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.1.2.1</CodConta>
+		<Designacao>Subsídio e abono de fixação, residência e alojamento</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1249</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1251</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.1.2.2</CodConta>
+		<Designacao>Alimentação e alojamento</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1251</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1252</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.1.2.3</CodConta>
+		<Designacao>Ajudas de custo</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1252</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1254</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.1.2.4</CodConta>
+		<Designacao>Trabalho extraordinário ao fim de semana e feriados</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1254</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1257</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.1.2.8</CodConta>
+		<Designacao>Formação</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1257</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1258</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.1.2.9</CodConta>
+		<Designacao>Outros</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1258</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1260</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.2.1.1.1</CodConta>
+		<Designacao>Pessoal em regime de nomeação definitiva e contrato de trabalho em funções públicas por tempo indeterminado</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1260</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1263</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.2.1.1.2</CodConta>
+		<Designacao>Pessoal em regime de nomeação transitória e contrato de trabalho em funções públicas a termo resolutivo</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1263</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1264</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.2.1.1.3</CodConta>
+		<Designacao>Pessoal em regime de contrato individual de trabalho a termo resolutivo incerto</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1264</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1267</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.2.1.1.4</CodConta>
+		<Designacao>Pessoal em regime de contrato individual de trabalho a termo resolutivo certo</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1267</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1269</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.2.1.1.5</CodConta>
+		<Designacao>Pessoal em regime de contrato individual de trabalho sem termo</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1269</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1271</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.2.1.1.6</CodConta>
+		<Designacao>Pessoal em cedência de interesse público e em comissão de serviço</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1271</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1272</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.2.1.1.7</CodConta>
+		<Designacao>Pessoal em comissão de Serviço – Dirigentes</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1272</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1275</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.2.1.1.8</CodConta>
+		<Designacao>Pessoal em mobilidade especial</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1275</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1276</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.2.1.1.9</CodConta>
+		<Designacao>Pessoal em qualquer outra situação</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1276</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1279</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.2.1.2</CodConta>
+		<Designacao>Subsídio de férias</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1279</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1281</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.2.1.3</CodConta>
+		<Designacao>Subsídio de Natal</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1281</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1282</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.2.1.4</CodConta>
+		<Designacao>Despesas de Representação</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1282</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1284</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.2.1.5</CodConta>
+		<Designacao>Subsídio de refeição</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1284</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1286</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.2.1.6</CodConta>
+		<Designacao>Gratificações</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1286</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1289</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.2.1.7</CodConta>
+		<Designacao>Suplementos e prémios</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1289</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1290</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.2.1.9</CodConta>
+		<Designacao>Outras</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1290</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1292</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.2.2.01</CodConta>
+		<Designacao>Subsídio e abono de fixação, residência e alojamento</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1292</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1295</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.2.2.02</CodConta>
+		<Designacao>Alimentação e alojamento</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1295</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1296</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.2.2.03</CodConta>
+		<Designacao>Ajudas de custo</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1296</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1298</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.2.2.04</CodConta>
+		<Designacao>Trabalho extraordinário</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1298</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1301</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.2.2.05</CodConta>
+		<Designacao>Gratificações variáveis ou eventuais</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1301</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1303</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.2.2.06</CodConta>
+		<Designacao>Abono para falhas</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1303</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1305</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.2.2.07</CodConta>
+		<Designacao>Subsídio de prevenção, trabalho noturno e de turno</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1305</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1306</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.2.2.08</CodConta>
+		<Designacao>Formação</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1306</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1308</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.2.2.09</CodConta>
+		<Designacao>Colaboração técnica e especializada</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1308</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1310</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.2.2.99</CodConta>
+		<Designacao>Outros abonos variáveis</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1310</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1312</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.3.1</CodConta>
+		<Designacao>Prémios para pensões</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1312</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1315</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.3.9</CodConta>
+		<Designacao>Outros benefícios</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1315</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1316</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.4.0</CodConta>
+		<Designacao>Titulares de orgãos de soberania e membros de orgãos autárquicos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1316</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1319</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.4.1</CodConta>
+		<Designacao>Orgãos sociais e de gestão</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1319</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1321</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.4.2.1</CodConta>
+		<Designacao>Abonos devidos pela cessação da relação jurídica</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1321</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1323</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.4.2.2</CodConta>
+		<Designacao>Rescisões por mútuo acordo</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1323</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1324</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.4.2.9</CodConta>
+		<Designacao>Outras indemnizações</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1324</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1326</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.5.1</CodConta>
+		<Designacao>Sistemas de proteção social</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1326</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1328</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.5.2</CodConta>
+		<Designacao>Subsistemas de saúde</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1328</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1331</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.5.9</CodConta>
+		<Designacao>Outros</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1331</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1333</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.6.1</CodConta>
+		<Designacao>Acidentes no trabalho</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1333</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1334</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.6.2</CodConta>
+		<Designacao>Doenças profissionais</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1334</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1337</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.6.3</CodConta>
+		<Designacao>Seguro de acidentes no trabalho</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1337</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1339</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.6.9</CodConta>
+		<Designacao>Outros</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1339</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1340</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.7.1</CodConta>
+		<Designacao>Serviços sociais da administração pública</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1340</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1343</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.7.2</CodConta>
+		<Designacao>Encargos sociais voluntários</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1343</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1344</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.7.9</CodConta>
+		<Designacao>Outros</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1344</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1347</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.8.1</CodConta>
+		<Designacao>Vestuário e artigos pessoais</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1347</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1349</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.8.2</CodConta>
+		<Designacao>Transporte de pessoal</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1349</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1350</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.8.3</CodConta>
+		<Designacao>Serviço médico, de enfermagem e assistência social</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1350</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1352</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.8.4</CodConta>
+		<Designacao>Subsídio por doença</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1352</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1355</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.8.9</CodConta>
+		<Designacao>Outros</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1355</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1356</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.9.1</CodConta>
+		<Designacao>Remunerações por doença</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1356</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1359</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.9.2</CodConta>
+		<Designacao>Subsídios de parentalidade</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1359</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1361</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.9.3.1</CodConta>
+		<Designacao>Pessoal a aguardar aposentação</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1361</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1362</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.9.3.2</CodConta>
+		<Designacao>Pensões de reserva</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1362</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1364</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.9.4</CodConta>
+		<Designacao>Outras pensões</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1364</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1367</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.9.5</CodConta>
+		<Designacao>Encargos com a saúde</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1367</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1368</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.9.6</CodConta>
+		<Designacao>Subsídio familiar a crianças e jovens</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1368</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1371</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.9.7</CodConta>
+		<Designacao>Outras prestações familiares</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1371</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1373</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.9.8</CodConta>
+		<Designacao>Seguros com o pessoal</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1373</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1374</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>63.9.9</CodConta>
+		<Designacao>Outras despesas de segurança social</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1374</ID_Conta>
+				<CodRubrica>DR10</CodRubrica>
+				<Designacao>Gastos com pessoal</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1376</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>64.1.1</CodConta>
+		<Designacao>Bens de domínio público</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1376</ID_Conta>
+				<CodRubrica>DR20</CodRubrica>
+				<Designacao>Gastos reversões de depreciação e amortização</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1379</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>64.1.2</CodConta>
+		<Designacao>Terrenos e recursos naturais</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1379</ID_Conta>
+				<CodRubrica>DR20</CodRubrica>
+				<Designacao>Gastos reversões de depreciação e amortização</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1380</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>64.1.3</CodConta>
+		<Designacao>Edifícios e outras construções</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1380</ID_Conta>
+				<CodRubrica>DR20</CodRubrica>
+				<Designacao>Gastos reversões de depreciação e amortização</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1383</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>64.1.4</CodConta>
+		<Designacao>Outras propriedades de investimento</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1383</ID_Conta>
+				<CodRubrica>DR20</CodRubrica>
+				<Designacao>Gastos reversões de depreciação e amortização</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1385</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>64.2.0</CodConta>
+		<Designacao>Bens de domínio público, património histórico, artístico e cultural</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1385</ID_Conta>
+				<CodRubrica>DR20</CodRubrica>
+				<Designacao>Gastos reversões de depreciação e amortização</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1387</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>64.2.1</CodConta>
+		<Designacao>Terrenos e recursos naturais</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1387</ID_Conta>
+				<CodRubrica>DR20</CodRubrica>
+				<Designacao>Gastos reversões de depreciação e amortização</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1389</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>64.2.2</CodConta>
+		<Designacao>Edifícios e outras construções</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1389</ID_Conta>
+				<CodRubrica>DR20</CodRubrica>
+				<Designacao>Gastos reversões de depreciação e amortização</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1390</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>64.2.3</CodConta>
+		<Designacao>Equipamento básico</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1390</ID_Conta>
+				<CodRubrica>DR20</CodRubrica>
+				<Designacao>Gastos reversões de depreciação e amortização</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1392</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>64.2.4</CodConta>
+		<Designacao>Equipamento de transporte</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1392</ID_Conta>
+				<CodRubrica>DR20</CodRubrica>
+				<Designacao>Gastos reversões de depreciação e amortização</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1395</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>64.2.5</CodConta>
+		<Designacao>Equipamento administrativo</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1395</ID_Conta>
+				<CodRubrica>DR20</CodRubrica>
+				<Designacao>Gastos reversões de depreciação e amortização</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1396</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>64.2.6</CodConta>
+		<Designacao>Equipamentos biológicos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1396</ID_Conta>
+				<CodRubrica>DR20</CodRubrica>
+				<Designacao>Gastos reversões de depreciação e amortização</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1398</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>64.2.7</CodConta>
+		<Designacao>Outros ativos fixos tangíveis</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1398</ID_Conta>
+				<CodRubrica>DR20</CodRubrica>
+				<Designacao>Gastos reversões de depreciação e amortização</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1401</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>64.3.0</CodConta>
+		<Designacao>Ativos intangíveis de domínio público, património histórico, artístico e cultural</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1401</ID_Conta>
+				<CodRubrica>DR20</CodRubrica>
+				<Designacao>Gastos reversões de depreciação e amortização</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1403</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>64.3.1</CodConta>
+		<Designacao>Goodwill</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1403</ID_Conta>
+				<CodRubrica>DR20</CodRubrica>
+				<Designacao>Gastos reversões de depreciação e amortização</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1404</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>64.3.2</CodConta>
+		<Designacao>Projetos de desenvolvimento</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1404</ID_Conta>
+				<CodRubrica>DR20</CodRubrica>
+				<Designacao>Gastos reversões de depreciação e amortização</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1406</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>64.3.3</CodConta>
+		<Designacao>Programas de computador e sistemas de informação</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1406</ID_Conta>
+				<CodRubrica>DR20</CodRubrica>
+				<Designacao>Gastos reversões de depreciação e amortização</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1408</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>64.3.4</CodConta>
+		<Designacao>Propriedade industrial e intelectual</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1408</ID_Conta>
+				<CodRubrica>DR20</CodRubrica>
+				<Designacao>Gastos reversões de depreciação e amortização</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1410</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>64.3.6</CodConta>
+		<Designacao>Outros ativos intangíveis</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1410</ID_Conta>
+				<CodRubrica>DR20</CodRubrica>
+				<Designacao>Gastos reversões de depreciação e amortização</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1412</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>64.4</CodConta>
+		<Designacao>Ativos biológicos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1412</ID_Conta>
+				<CodRubrica>DR20</CodRubrica>
+				<Designacao>Gastos reversões de depreciação e amortização</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1413</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>64.9</CodConta>
+		<Designacao>Outros ativos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1413</ID_Conta>
+				<CodRubrica>DR20</CodRubrica>
+				<Designacao>Gastos reversões de depreciação e amortização</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1414</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>65.1.0</CodConta>
+		<Designacao>Devedores por transferências, subsídios e empréstimos bonificados</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1414</ID_Conta>
+				<CodRubrica>DR14</CodRubrica>
+				<Designacao>Imparidade de dívidas a receber (perdas reversões)</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1415</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>65.1.1</CodConta>
+		<Designacao>Clientes, contribuintes e utentes</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1415</ID_Conta>
+				<CodRubrica>DR14</CodRubrica>
+				<Designacao>Imparidade de dívidas a receber (perdas reversões)</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1418</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>65.1.9</CodConta>
+		<Designacao>Outros devedores</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1418</ID_Conta>
+				<CodRubrica>DR14</CodRubrica>
+				<Designacao>Imparidade de dívidas a receber (perdas reversões)</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1419</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>65.2</CodConta>
+		<Designacao>Em inventários</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1419</ID_Conta>
+				<CodRubrica>DR13</CodRubrica>
+				<Designacao>Imparidade de inventários e ativos biológicos (perdas reversões)</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1422</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>65.3.1</CodConta>
+		<Designacao>Goodwill</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1422</ID_Conta>
+				<CodRubrica>DR21</CodRubrica>
+				<Designacao>Imparidade de investimentos depreciáveis amortizáveis (perdas reversões)</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1423</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>65.3.2</CodConta>
+		<Designacao>Outros</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1423</ID_Conta>
+				<CodRubrica>DR16</CodRubrica>
+				<Designacao>Imparidade de investimentos não depreciáveis amortizáveis (perdas reversões)</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1424</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>65.4</CodConta>
+		<Designacao>Em propriedades de investimento</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1424</ID_Conta>
+				<CodRubrica>DR21</CodRubrica>
+				<Designacao>Imparidade de investimentos depreciáveis amortizáveis (perdas reversões)</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1426</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>65.5</CodConta>
+		<Designacao>Em ativos fixos tangíveis</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1426</ID_Conta>
+				<CodRubrica>DR21</CodRubrica>
+				<Designacao>Imparidade de investimentos depreciáveis amortizáveis (perdas reversões)</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1428</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>65.6</CodConta>
+		<Designacao>Em ativos intangíveis</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1428</ID_Conta>
+				<CodRubrica>DR21</CodRubrica>
+				<Designacao>Imparidade de investimentos depreciáveis amortizáveis (perdas reversões)</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1430</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>65.7</CodConta>
+		<Designacao>Em investimentos em curso</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1430</ID_Conta>
+				<CodRubrica>DR16</CodRubrica>
+				<Designacao>Imparidade de investimentos não depreciáveis amortizáveis (perdas reversões)</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1432</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>65.8</CodConta>
+		<Designacao>Em ativos não correntes detidos para venda</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1432</ID_Conta>
+				<CodRubrica>DR16</CodRubrica>
+				<Designacao>Imparidade de investimentos não depreciáveis amortizáveis (perdas reversões)</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1433</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>65.9.1</CodConta>
+		<Designacao>Outros ativos financeiros</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1433</ID_Conta>
+				<CodRubrica>DR19</CodRubrica>
+				<Designacao>Outros gastos </Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1434</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>65.9.2</CodConta>
+		<Designacao>Ativos biológicos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1434</ID_Conta>
+				<CodRubrica>DR13</CodRubrica>
+				<Designacao>Imparidade de inventários e ativos biológicos (perdas reversões)</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1435</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>65.9.9</CodConta>
+		<Designacao>Outros</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1435</ID_Conta>
+				<CodRubrica>DR19</CodRubrica>
+				<Designacao>Outros gastos </Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1437</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>66.1</CodConta>
+		<Designacao>Em instrumentos financeiros</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1437</ID_Conta>
+				<CodRubrica>DR17</CodRubrica>
+				<Designacao>Aumentos reduções de justo valor</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1438</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>66.2</CodConta>
+		<Designacao>Em investimentos financeiros</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1438</ID_Conta>
+				<CodRubrica>DR17</CodRubrica>
+				<Designacao>Aumentos reduções de justo valor</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1441</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>66.3</CodConta>
+		<Designacao>Em propriedades de investimento</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1441</ID_Conta>
+				<CodRubrica>DR17</CodRubrica>
+				<Designacao>Aumentos reduções de justo valor</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1442</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>66.4</CodConta>
+		<Designacao>Em ativos biológicos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1442</ID_Conta>
+				<CodRubrica>DR17</CodRubrica>
+				<Designacao>Aumentos reduções de justo valor</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1444</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>67.1.1</CodConta>
+		<Designacao>Impostos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1444</ID_Conta>
+				<CodRubrica>DR15</CodRubrica>
+				<Designacao>Provisões (aumentos reduções)</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1446</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>67.1.2</CodConta>
+		<Designacao>Contribuições</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1446</ID_Conta>
+				<CodRubrica>DR15</CodRubrica>
+				<Designacao>Provisões (aumentos reduções)</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1448</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>67.1.3</CodConta>
+		<Designacao>Juros de mora</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1448</ID_Conta>
+				<CodRubrica>DR15</CodRubrica>
+				<Designacao>Provisões (aumentos reduções)</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1450</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>67.2</CodConta>
+		<Designacao>Garantias a clientes</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1450</ID_Conta>
+				<CodRubrica>DR15</CodRubrica>
+				<Designacao>Provisões (aumentos reduções)</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1452</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>67.3</CodConta>
+		<Designacao>Processos judiciais em curso</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1452</ID_Conta>
+				<CodRubrica>DR15</CodRubrica>
+				<Designacao>Provisões (aumentos reduções)</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1455</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>67.4</CodConta>
+		<Designacao>Acidentes de trabalho e doenças profissionais</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1455</ID_Conta>
+				<CodRubrica>DR15</CodRubrica>
+				<Designacao>Provisões (aumentos reduções)</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1456</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>67.5</CodConta>
+		<Designacao>Matérias ambientais</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1456</ID_Conta>
+				<CodRubrica>DR15</CodRubrica>
+				<Designacao>Provisões (aumentos reduções)</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1459</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>67.6</CodConta>
+		<Designacao>Contratos onerosos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1459</ID_Conta>
+				<CodRubrica>DR15</CodRubrica>
+				<Designacao>Provisões (aumentos reduções)</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1460</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>67.7</CodConta>
+		<Designacao>Reestruturação</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1460</ID_Conta>
+				<CodRubrica>DR15</CodRubrica>
+				<Designacao>Provisões (aumentos reduções)</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1463</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>67.9</CodConta>
+		<Designacao>Outras provisões</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1463</ID_Conta>
+				<CodRubrica>DR15</CodRubrica>
+				<Designacao>Provisões (aumentos reduções)</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1465</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>68.1.1</CodConta>
+		<Designacao>Impostos diretos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1465</ID_Conta>
+				<CodRubrica>DR19</CodRubrica>
+				<Designacao>Outros gastos </Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1466</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>68.1.2.1</CodConta>
+		<Designacao>IVA Suportado não dedutível</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1466</ID_Conta>
+				<CodRubrica>DR19</CodRubrica>
+				<Designacao>Outros gastos </Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1469</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>68.1.2.2</CodConta>
+		<Designacao>IVA Liquidações oficiosas</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1469</ID_Conta>
+				<CodRubrica>DR19</CodRubrica>
+				<Designacao>Outros gastos </Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1471</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>68.1.2.9</CodConta>
+		<Designacao>Outros</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1471</ID_Conta>
+				<CodRubrica>DR19</CodRubrica>
+				<Designacao>Outros gastos </Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1473</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>68.1.3</CodConta>
+		<Designacao>Taxas</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1473</ID_Conta>
+				<CodRubrica>DR19</CodRubrica>
+				<Designacao>Outros gastos </Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1474</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>68.2</CodConta>
+		<Designacao>Descontos de pronto pagamento concedidos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1474</ID_Conta>
+				<CodRubrica>DR23</CodRubrica>
+				<Designacao>Juros e gastos similares suportados</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1477</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>68.3</CodConta>
+		<Designacao>Dívidas incobráveis</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1477</ID_Conta>
+				<CodRubrica>DR19</CodRubrica>
+				<Designacao>Outros gastos </Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1478</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>68.4.1</CodConta>
+		<Designacao>Sinistros</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1478</ID_Conta>
+				<CodRubrica>DR19</CodRubrica>
+				<Designacao>Outros gastos </Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1481</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>68.4.2</CodConta>
+		<Designacao>Quebras</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1481</ID_Conta>
+				<CodRubrica>DR19</CodRubrica>
+				<Designacao>Outros gastos </Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1483</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>68.4.9</CodConta>
+		<Designacao>Outras</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1483</ID_Conta>
+				<CodRubrica>DR19</CodRubrica>
+				<Designacao>Outros gastos </Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1485</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>68.5.1</CodConta>
+		<Designacao>Cobertura de prejuízos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1485</ID_Conta>
+				<CodRubrica>DR05</CodRubrica>
+				<Designacao>Rendimentos Gastos imputados de entidades controladas, associadas e empreendimentos conjuntos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1486</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>68.5.2</CodConta>
+		<Designacao>Aplicação do método da equivalência patrimonial</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1486</ID_Conta>
+				<CodRubrica>DR05</CodRubrica>
+				<Designacao>Rendimentos Gastos imputados de entidades controladas, associadas e empreendimentos conjuntos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1489</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>68.5.3</CodConta>
+		<Designacao>Alienações</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1489</ID_Conta>
+				<CodRubrica>DR05</CodRubrica>
+				<Designacao>Rendimentos Gastos imputados de entidades controladas, associadas e empreendimentos conjuntos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1491</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>68.5.9</CodConta>
+		<Designacao>Outros gastos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1491</ID_Conta>
+				<CodRubrica>DR05</CodRubrica>
+				<Designacao>Rendimentos Gastos imputados de entidades controladas, associadas e empreendimentos conjuntos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1493</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>68.6.1</CodConta>
+		<Designacao>Cobertura de prejuízos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1493</ID_Conta>
+				<CodRubrica>DR19</CodRubrica>
+				<Designacao>Outros gastos </Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1495</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>68.6.2</CodConta>
+		<Designacao>Alienações</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1495</ID_Conta>
+				<CodRubrica>DR19</CodRubrica>
+				<Designacao>Outros gastos </Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1497</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>68.6.3</CodConta>
+		<Designacao>Diferenças de câmbio desfavoráveis na atividade de investimento</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1497</ID_Conta>
+				<CodRubrica>DR19</CodRubrica>
+				<Designacao>Outros gastos </Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1499</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>68.6.9</CodConta>
+		<Designacao>Outros gastos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1499</ID_Conta>
+				<CodRubrica>DR19</CodRubrica>
+				<Designacao>Outros gastos </Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1501</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>68.7.1.1</CodConta>
+		<Designacao>Propriedades de investimento</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1501</ID_Conta>
+				<CodRubrica>DR19</CodRubrica>
+				<Designacao>Outros gastos </Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1503</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>68.7.1.2</CodConta>
+		<Designacao>Ativos fixos tangíveis</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1503</ID_Conta>
+				<CodRubrica>DR19</CodRubrica>
+				<Designacao>Outros gastos </Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1505</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>68.7.1.3</CodConta>
+		<Designacao>Ativos intangíveis</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1505</ID_Conta>
+				<CodRubrica>DR19</CodRubrica>
+				<Designacao>Outros gastos </Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1507</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>68.7.2</CodConta>
+		<Designacao>Sinistros</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1507</ID_Conta>
+				<CodRubrica>DR19</CodRubrica>
+				<Designacao>Outros gastos </Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1508</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>68.7.3</CodConta>
+		<Designacao>Abates</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1508</ID_Conta>
+				<CodRubrica>DR19</CodRubrica>
+				<Designacao>Outros gastos </Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1510</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>68.7.4</CodConta>
+		<Designacao>Gastos em propriedades de investimento</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1510</ID_Conta>
+				<CodRubrica>DR19</CodRubrica>
+				<Designacao>Outros gastos </Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1513</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>68.7.9</CodConta>
+		<Designacao>Outros gastos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1513</ID_Conta>
+				<CodRubrica>DR19</CodRubrica>
+				<Designacao>Outros gastos </Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1514</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>68.8.1.1.1</CodConta>
+		<Designacao>Imposto sobre o rendimento das pessoas singulares</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1514</ID_Conta>
+				<CodRubrica>DR19</CodRubrica>
+				<Designacao>Outros gastos </Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1517</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>68.8.1.1.2</CodConta>
+		<Designacao>Imposto sobre o rendimento das pessoas coletivas</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1517</ID_Conta>
+				<CodRubrica>DR19</CodRubrica>
+				<Designacao>Outros gastos </Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1519</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>68.8.1.1.3</CodConta>
+		<Designacao>Derrama</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1519</ID_Conta>
+				<CodRubrica>DR19</CodRubrica>
+				<Designacao>Outros gastos </Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1521</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>68.8.1.1.4</CodConta>
+		<Designacao>Imposto do selo sobre sucessões e doações</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1521</ID_Conta>
+				<CodRubrica>DR19</CodRubrica>
+				<Designacao>Outros gastos </Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1523</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>68.8.1.1.5</CodConta>
+		<Designacao>Imposto municipal sobre imóveis</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1523</ID_Conta>
+				<CodRubrica>DR19</CodRubrica>
+				<Designacao>Outros gastos </Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1524</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>68.8.1.1.6</CodConta>
+		<Designacao>Imposto único de circulação</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1524</ID_Conta>
+				<CodRubrica>DR19</CodRubrica>
+				<Designacao>Outros gastos </Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1527</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>68.8.1.1.7</CodConta>
+		<Designacao>Imposto do uso, porte e detenção de armas</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1527</ID_Conta>
+				<CodRubrica>DR19</CodRubrica>
+				<Designacao>Outros gastos </Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1528</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>68.8.1.1.8</CodConta>
+		<Designacao>Impostos abolidos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1528</ID_Conta>
+				<CodRubrica>DR19</CodRubrica>
+				<Designacao>Outros gastos </Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1530</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>68.8.1.1.9</CodConta>
+		<Designacao>Outros</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1530</ID_Conta>
+				<CodRubrica>DR19</CodRubrica>
+				<Designacao>Outros gastos </Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1533</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>68.8.1.2.1</CodConta>
+		<Designacao>Imposto sobre produtos petrolíferos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1533</ID_Conta>
+				<CodRubrica>DR19</CodRubrica>
+				<Designacao>Outros gastos </Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1534</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>68.8.1.2.2</CodConta>
+		<Designacao>Imposto sobre valor acrescentado</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1534</ID_Conta>
+				<CodRubrica>DR19</CodRubrica>
+				<Designacao>Outros gastos </Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1536</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>68.8.1.2.3</CodConta>
+		<Designacao>Imposto sobre veículos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1536</ID_Conta>
+				<CodRubrica>DR19</CodRubrica>
+				<Designacao>Outros gastos </Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1539</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>68.8.1.2.4</CodConta>
+		<Designacao>Imposto de consumo sobre o tabaco</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1539</ID_Conta>
+				<CodRubrica>DR19</CodRubrica>
+				<Designacao>Outros gastos </Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1541</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>68.8.1.2.5</CodConta>
+		<Designacao>Imposto sobre álcool e bebidas alcoólicas</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1541</ID_Conta>
+				<CodRubrica>DR19</CodRubrica>
+				<Designacao>Outros gastos </Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1542</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>68.8.1.2.6</CodConta>
+		<Designacao>Lotarias, apostas mútuas e imposto de jogo</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1542</ID_Conta>
+				<CodRubrica>DR19</CodRubrica>
+				<Designacao>Outros gastos </Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1545</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>68.8.1.2.7</CodConta>
+		<Designacao>Imposto do selo</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1545</ID_Conta>
+				<CodRubrica>DR19</CodRubrica>
+				<Designacao>Outros gastos </Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1547</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>68.8.1.2.9</CodConta>
+		<Designacao>Outros</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1547</ID_Conta>
+				<CodRubrica>DR19</CodRubrica>
+				<Designacao>Outros gastos </Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1549</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>68.8.1.3.1</CodConta>
+		<Designacao>Taxas</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1549</ID_Conta>
+				<CodRubrica>DR19</CodRubrica>
+				<Designacao>Outros gastos </Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1551</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>68.8.1.3.9</CodConta>
+		<Designacao>Outras</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1551</ID_Conta>
+				<CodRubrica>DR19</CodRubrica>
+				<Designacao>Outros gastos </Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1552</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>68.8.1.4</CodConta>
+		<Designacao>Devolução de transferências e subsídios obtidos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1552</ID_Conta>
+				<CodRubrica>DR19</CodRubrica>
+				<Designacao>Outros gastos </Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1555</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>68.8.1.5</CodConta>
+		<Designacao>Regularizações a contribuições declaradas</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1555</ID_Conta>
+				<CodRubrica>DR19</CodRubrica>
+				<Designacao>Outros gastos </Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1557</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>68.8.1.6</CodConta>
+		<Designacao>Regularizações a prestações sociais</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1557</ID_Conta>
+				<CodRubrica>DR19</CodRubrica>
+				<Designacao>Outros gastos </Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1559</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>68.8.1.9</CodConta>
+		<Designacao>Outras</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1559</ID_Conta>
+				<CodRubrica>DR19</CodRubrica>
+				<Designacao>Outros gastos </Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1561</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>68.8.2.1</CodConta>
+		<Designacao>Em numerário</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1561</ID_Conta>
+				<CodRubrica>DR19</CodRubrica>
+				<Designacao>Outros gastos </Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1563</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>68.8.2.9</CodConta>
+		<Designacao>Em outros ativos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1563</ID_Conta>
+				<CodRubrica>DR19</CodRubrica>
+				<Designacao>Outros gastos </Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1565</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>68.8.3</CodConta>
+		<Designacao>Quotizações</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1565</ID_Conta>
+				<CodRubrica>DR19</CodRubrica>
+				<Designacao>Outros gastos </Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1567</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>68.8.4</CodConta>
+		<Designacao>Ofertas e amostras de inventários</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1567</ID_Conta>
+				<CodRubrica>DR19</CodRubrica>
+				<Designacao>Outros gastos </Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1569</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>68.8.5</CodConta>
+		<Designacao>Insuficiência da estimativa para impostos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1569</ID_Conta>
+				<CodRubrica>DR19</CodRubrica>
+				<Designacao>Outros gastos </Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1571</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>68.8.6</CodConta>
+		<Designacao>Perdas em instrumentos financeiros</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1571</ID_Conta>
+				<CodRubrica>DR19</CodRubrica>
+				<Designacao>Outros gastos </Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1573</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>68.8.7</CodConta>
+		<Designacao>Diferenças de câmbio desfavoráveis na atividade operacional</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1573</ID_Conta>
+				<CodRubrica>DR19</CodRubrica>
+				<Designacao>Outros gastos </Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1576</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>68.8.9.1</CodConta>
+		<Designacao>Correntes</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1576</ID_Conta>
+				<CodRubrica>DR19</CodRubrica>
+				<Designacao>Outros gastos </Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1579</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>68.8.9.2</CodConta>
+		<Designacao>De capital</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1579</ID_Conta>
+				<CodRubrica>DR19</CodRubrica>
+				<Designacao>Outros gastos </Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1580</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>69.1.0.1</CodConta>
+		<Designacao>Juros</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1580</ID_Conta>
+				<CodRubrica>DR23</CodRubrica>
+				<Designacao>Juros e gastos similares suportados</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1582</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>69.1.0.2</CodConta>
+		<Designacao>Encargos correntes da dívida pública</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1582</ID_Conta>
+				<CodRubrica>DR23</CodRubrica>
+				<Designacao>Juros e gastos similares suportados</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1585</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>69.1.1</CodConta>
+		<Designacao>Juros de financiamentos obtidos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1585</ID_Conta>
+				<CodRubrica>DR23</CodRubrica>
+				<Designacao>Juros e gastos similares suportados</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1587</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>69.1.2.1</CodConta>
+		<Designacao>Terrenos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1587</ID_Conta>
+				<CodRubrica>DR23</CodRubrica>
+				<Designacao>Juros e gastos similares suportados</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1589</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>69.1.2.2</CodConta>
+		<Designacao>Habitações</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1589</ID_Conta>
+				<CodRubrica>DR23</CodRubrica>
+				<Designacao>Juros e gastos similares suportados</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1591</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>69.1.2.3</CodConta>
+		<Designacao>Edifícios</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1591</ID_Conta>
+				<CodRubrica>DR23</CodRubrica>
+				<Designacao>Juros e gastos similares suportados</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1593</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>69.1.2.4</CodConta>
+		<Designacao>Construções diversas</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1593</ID_Conta>
+				<CodRubrica>DR23</CodRubrica>
+				<Designacao>Juros e gastos similares suportados</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1594</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>69.1.2.5</CodConta>
+		<Designacao>Viaturas e outro material de transporte</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1594</ID_Conta>
+				<CodRubrica>DR23</CodRubrica>
+				<Designacao>Juros e gastos similares suportados</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1597</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>69.1.2.6</CodConta>
+		<Designacao>Material de informática</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1597</ID_Conta>
+				<CodRubrica>DR23</CodRubrica>
+				<Designacao>Juros e gastos similares suportados</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1599</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>69.1.2.7</CodConta>
+		<Designacao>Maquinaria e equipamento</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1599</ID_Conta>
+				<CodRubrica>DR23</CodRubrica>
+				<Designacao>Juros e gastos similares suportados</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1600</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>69.1.2.8</CodConta>
+		<Designacao>Recursos militares</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1600</ID_Conta>
+				<CodRubrica>DR23</CodRubrica>
+				<Designacao>Juros e gastos similares suportados</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1602</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>69.1.2.9</CodConta>
+		<Designacao>Outros investimentos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1602</ID_Conta>
+				<CodRubrica>DR23</CodRubrica>
+				<Designacao>Juros e gastos similares suportados</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1605</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>69.1.3.1</CodConta>
+		<Designacao>Indemnizatórios</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1605</ID_Conta>
+				<CodRubrica>DR23</CodRubrica>
+				<Designacao>Juros e gastos similares suportados</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1606</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>69.1.3.2</CodConta>
+		<Designacao>Juros de mora</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1606</ID_Conta>
+				<CodRubrica>DR23</CodRubrica>
+				<Designacao>Juros e gastos similares suportados</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1608</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>69.1.3.9</CodConta>
+		<Designacao>Outros</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1608</ID_Conta>
+				<CodRubrica>DR23</CodRubrica>
+				<Designacao>Juros e gastos similares suportados</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1611</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>69.1.8.1</CodConta>
+		<Designacao>Remuneração de depósitos no Tesouro</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1611</ID_Conta>
+				<CodRubrica>DR23</CodRubrica>
+				<Designacao>Juros e gastos similares suportados</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1612</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>69.1.8.2</CodConta>
+		<Designacao>Valor temporal do dinheiro</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1612</ID_Conta>
+				<CodRubrica>DR23</CodRubrica>
+				<Designacao>Juros e gastos similares suportados</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1614</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>69.1.8.9</CodConta>
+		<Designacao>Outros</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1614</ID_Conta>
+				<CodRubrica>DR23</CodRubrica>
+				<Designacao>Juros e gastos similares suportados</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1615</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>69.2.1</CodConta>
+		<Designacao>Relativas a financiamentos obtidos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1615</ID_Conta>
+				<CodRubrica>DR23</CodRubrica>
+				<Designacao>Juros e gastos similares suportados</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1618</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>69.2.9</CodConta>
+		<Designacao>Outras</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1618</ID_Conta>
+				<CodRubrica>DR23</CodRubrica>
+				<Designacao>Juros e gastos similares suportados</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1619</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>69.8.1</CodConta>
+		<Designacao>Relativos a financiamentos obtidos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1619</ID_Conta>
+				<CodRubrica>DR23</CodRubrica>
+				<Designacao>Juros e gastos similares suportados</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1622</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>69.8.9</CodConta>
+		<Designacao>Outros</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1622</ID_Conta>
+				<CodRubrica>DR23</CodRubrica>
+				<Designacao>Juros e gastos similares suportados</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1624</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.1.01</CodConta>
+		<Designacao>Imposto sobre o rendimento das pessoas singulares</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1624</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1626</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.1.02</CodConta>
+		<Designacao>Imposto sobre o rendimento das pessoas coletivas</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1626</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1627</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.1.03</CodConta>
+		<Designacao>Derrama</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1627</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1629</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.1.04</CodConta>
+		<Designacao>Imposto do selo sobre sucessões e doações</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1629</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1631</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.1.05</CodConta>
+		<Designacao>Imposto municipal sobre imóveis</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1631</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1634</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.1.06.1</CodConta>
+		<Designacao>Empresas</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1634</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1635</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.1.06.2</CodConta>
+		<Designacao>Famílias</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1635</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1638</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.1.07</CodConta>
+		<Designacao>Imposto do uso, porte e detenção de armas</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1638</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1640</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.1.99</CodConta>
+		<Designacao>Outros</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1640</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1642</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.2.01</CodConta>
+		<Designacao>Imposto sobre produtos petrolíferos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1642</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1644</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.2.02</CodConta>
+		<Designacao>Imposto sobre valor acrescentado</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1644</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1646</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.2.03</CodConta>
+		<Designacao>Imposto sobre veículos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1646</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1647</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.2.04</CodConta>
+		<Designacao>Imposto de consumo sobre o tabaco</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1647</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1649</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.2.05</CodConta>
+		<Designacao>Imposto sobre álcool e bebidas alcoólicas</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1649</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1652</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.2.06</CodConta>
+		<Designacao>Lotarias, apostas mútuas e imposto do jogo</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1652</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1653</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.2.07</CodConta>
+		<Designacao>Imposto do selo</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1653</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1656</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.2.08</CodConta>
+		<Designacao>Impostos indiretos específicos das autarquias locais</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1656</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1658</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.2.09</CodConta>
+		<Designacao>Impostos indiretos específicos das regiões autónomas</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1658</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1660</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.2.10</CodConta>
+		<Designacao>Imposto municipal sobre as transmissões onerosas de imóveis</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1660</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1662</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.2.11</CodConta>
+		<Designacao>Contribuição do serviço rodoviário</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1662</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1663</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.2.12</CodConta>
+		<Designacao>Contribuição do audiovisual</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1663</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1665</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.2.13</CodConta>
+		<Designacao>Contribuição sobre o setor bancário</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1665</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1668</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.2.14</CodConta>
+		<Designacao>Contribuição sobre o setor energético</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1668</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1670</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.2.99</CodConta>
+		<Designacao>Outros</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1670</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1671</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.3.1.1</CodConta>
+		<Designacao>Quotizações dos trabalhadores</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1671</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1674</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.3.1.2</CodConta>
+		<Designacao>Contribuições do empregador</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1674</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1675</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.3.1.3</CodConta>
+		<Designacao>Contribuições de trabalhadores independentes</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1675</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1678</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.3.1.4</CodConta>
+		<Designacao>Contribuições de inscrição facultativa</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1678</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1680</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.3.1.9</CodConta>
+		<Designacao>Outras</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1680</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1681</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.3.2.1</CodConta>
+		<Designacao>Quotizações dos trabalhadores</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1681</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1684</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.3.2.2</CodConta>
+		<Designacao>Contribuições da entidade empregadora pública</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1684</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1686</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.3.9</CodConta>
+		<Designacao>Outras contribuições</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1686</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1688</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.4.1.01</CodConta>
+		<Designacao>Taxas de justiça</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1688</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1689</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.4.1.02</CodConta>
+		<Designacao>Taxas de registo de notariado</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1689</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1692</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.4.1.03</CodConta>
+		<Designacao>Taxas de registo predial</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1692</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1694</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.4.1.04</CodConta>
+		<Designacao>Taxas de registo civil</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1694</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1696</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.4.1.05</CodConta>
+		<Designacao>Taxas de registo comercial</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1696</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1697</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.4.1.06</CodConta>
+		<Designacao>Taxas florestais e ambientais</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1697</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1699</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.4.1.07</CodConta>
+		<Designacao>Taxas vinícolas</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1699</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1701</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.4.1.08</CodConta>
+		<Designacao>Taxas moderadoras</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1701</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1703</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.4.1.09</CodConta>
+		<Designacao>Taxas sobre espetáculos e divertimentos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1703</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1705</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.4.1.10</CodConta>
+		<Designacao>Taxas sobre energia</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1705</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1707</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.4.1.11</CodConta>
+		<Designacao>Taxas sobre geologia e minas</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1707</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1710</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.4.1.12</CodConta>
+		<Designacao>Taxas sobre comercialização e abate de gado</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1710</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1711</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.4.1.13</CodConta>
+		<Designacao>Taxas de portos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1711</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1714</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.4.1.14</CodConta>
+		<Designacao>Taxas sobre operações de bolsa</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1714</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1715</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.4.1.15</CodConta>
+		<Designacao>Taxas sobre controlo metrológico e de qualidade</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1715</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1717</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.4.1.16</CodConta>
+		<Designacao>Taxas sobre fiscalização de atividades comerciais e industriais</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1717</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1719</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.4.1.17</CodConta>
+		<Designacao>Taxas sobre licenciamentos diversos concedidos a empresas</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1719</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1721</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.4.1.18</CodConta>
+		<Designacao>Taxas sobre o valor de adjudicação de obras públicas</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1721</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1724</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.4.1.19</CodConta>
+		<Designacao>Adicionais</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1724</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1726</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.4.1.20</CodConta>
+		<Designacao>Emolumentos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1726</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1727</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.4.1.21</CodConta>
+		<Designacao>Portagens</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1727</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1729</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.4.1.22</CodConta>
+		<Designacao>Propinas</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1729</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1732</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.4.1.23</CodConta>
+		<Designacao>Taxas de supervisão e regulação</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1732</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1733</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.4.1.99</CodConta>
+		<Designacao>Outras</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1733</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1735</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.4.2</CodConta>
+		<Designacao>Taxas específicas das regiões autónomas</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1735</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1737</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.4.3.01</CodConta>
+		<Designacao>Mercados e feiras</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1737</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1739</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.4.3.02</CodConta>
+		<Designacao>Loteamentos e obras</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1739</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1741</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.4.3.03</CodConta>
+		<Designacao>Ocupação da via pública</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1741</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1743</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.4.3.04</CodConta>
+		<Designacao>Animais</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1743</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1746</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.4.3.05</CodConta>
+		<Designacao>Caça e pesca</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1746</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1747</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.4.3.06</CodConta>
+		<Designacao>Saneamento</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1747</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1750</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.4.3.07</CodConta>
+		<Designacao>Arrendamento urbano</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1750</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1752</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.4.3.08</CodConta>
+		<Designacao>Taxa municipal de direitos de passagem</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1752</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1754</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.4.3.09</CodConta>
+		<Designacao>Taxa sobre o ruído</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1754</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1756</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.4.3.10</CodConta>
+		<Designacao>Licença sobre o ruído</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1756</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1758</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.4.3.99</CodConta>
+		<Designacao>Outras</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1758</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1759</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.4.4.1</CodConta>
+		<Designacao>Juros de mora</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1759</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1762</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.4.4.2</CodConta>
+		<Designacao>Juros compensatórios</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1762</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1764</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.4.4.3</CodConta>
+		<Designacao>Multas e coimas por infrações ao Código da Estrada e legislação afim</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1764</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1765</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.4.4.4</CodConta>
+		<Designacao>Coimas e penalidades por contraordenações</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1765</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1768</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>70.4.4.9</CodConta>
+		<Designacao>Outras multas e penalidades</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1768</ID_Conta>
+				<CodRubrica>DR01</CodRubrica>
+				<Designacao>Impostos, contribuições e taxas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1770</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>71.1</CodConta>
+		<Designacao>Mercadorias</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1770</ID_Conta>
+				<CodRubrica>DR02</CodRubrica>
+				<Designacao>Vendas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1771</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>71.2.01</CodConta>
+		<Designacao>Produtos agrícolas e pecuários</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1771</ID_Conta>
+				<CodRubrica>DR02</CodRubrica>
+				<Designacao>Vendas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1773</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>71.2.02</CodConta>
+		<Designacao>Produtos alimentares e bebidas</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1773</ID_Conta>
+				<CodRubrica>DR02</CodRubrica>
+				<Designacao>Vendas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1776</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>71.2.03</CodConta>
+		<Designacao>Livros e documentação técnica</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1776</ID_Conta>
+				<CodRubrica>DR02</CodRubrica>
+				<Designacao>Vendas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1777</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>71.2.04</CodConta>
+		<Designacao>Publicações e impressos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1777</ID_Conta>
+				<CodRubrica>DR02</CodRubrica>
+				<Designacao>Vendas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1780</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>71.2.05</CodConta>
+		<Designacao>Material de escritório</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1780</ID_Conta>
+				<CodRubrica>DR02</CodRubrica>
+				<Designacao>Vendas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1782</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>71.2.06</CodConta>
+		<Designacao>Fardamentos e artigos pessoais</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1782</ID_Conta>
+				<CodRubrica>DR02</CodRubrica>
+				<Designacao>Vendas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1783</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>71.2.07</CodConta>
+		<Designacao>Bens inutilizados</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1783</ID_Conta>
+				<CodRubrica>DR02</CodRubrica>
+				<Designacao>Vendas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1785</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>71.2.08</CodConta>
+		<Designacao>Matérias de consumo</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1785</ID_Conta>
+				<CodRubrica>DR02</CodRubrica>
+				<Designacao>Vendas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1787</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>71.2.99</CodConta>
+		<Designacao>Outros</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1787</ID_Conta>
+				<CodRubrica>DR02</CodRubrica>
+				<Designacao>Vendas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1790</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>71.3</CodConta>
+		<Designacao>Subprodutos, desperdícios, resíduos e refugos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1790</ID_Conta>
+				<CodRubrica>DR02</CodRubrica>
+				<Designacao>Vendas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1791</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>71.4</CodConta>
+		<Designacao>Ativos biológicos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1791</ID_Conta>
+				<CodRubrica>DR02</CodRubrica>
+				<Designacao>Vendas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1794</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>71.7</CodConta>
+		<Designacao>Devoluções de vendas</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1794</ID_Conta>
+				<CodRubrica>DR02</CodRubrica>
+				<Designacao>Vendas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1795</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>71.8</CodConta>
+		<Designacao>Descontos e abatimentos em vendas</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1795</ID_Conta>
+				<CodRubrica>DR02</CodRubrica>
+				<Designacao>Vendas</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1798</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>72.01</CodConta>
+		<Designacao>Serviços específicos do setor da saúde</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1798</ID_Conta>
+				<CodRubrica>DR03</CodRubrica>
+				<Designacao>Prestações de serviços e concessões</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1799</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>72.02</CodConta>
+		<Designacao>Serviços específicos do setor da educação</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1799</ID_Conta>
+				<CodRubrica>DR03</CodRubrica>
+				<Designacao>Prestações de serviços e concessões</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1801</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>72.03</CodConta>
+		<Designacao>Serviços específicos das autarquias locais</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1801</ID_Conta>
+				<CodRubrica>DR03</CodRubrica>
+				<Designacao>Prestações de serviços e concessões</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1803</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>72.04</CodConta>
+		<Designacao>Serviços específicos de outros setores</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1803</ID_Conta>
+				<CodRubrica>DR03</CodRubrica>
+				<Designacao>Prestações de serviços e concessões</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1806</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>72.05.01</CodConta>
+		<Designacao>Serviços de saúde</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1806</ID_Conta>
+				<CodRubrica>DR03</CodRubrica>
+				<Designacao>Prestações de serviços e concessões</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1808</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>72.05.02</CodConta>
+		<Designacao>Infraestruturas de transportes e parques de estacionamento</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1808</ID_Conta>
+				<CodRubrica>DR03</CodRubrica>
+				<Designacao>Prestações de serviços e concessões</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1810</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>72.05.03</CodConta>
+		<Designacao>Serviços de transporte</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1810</ID_Conta>
+				<CodRubrica>DR03</CodRubrica>
+				<Designacao>Prestações de serviços e concessões</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1812</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>72.05.04</CodConta>
+		<Designacao>Serviços de alojamento e de restauração</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1812</ID_Conta>
+				<CodRubrica>DR03</CodRubrica>
+				<Designacao>Prestações de serviços e concessões</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1814</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>72.05.05</CodConta>
+		<Designacao>Espaços de desporto, cultura e lazer</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1814</ID_Conta>
+				<CodRubrica>DR03</CodRubrica>
+				<Designacao>Prestações de serviços e concessões</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1815</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>72.05.06</CodConta>
+		<Designacao>Serviço de fornecimento de água</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1815</ID_Conta>
+				<CodRubrica>DR03</CodRubrica>
+				<Designacao>Prestações de serviços e concessões</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1818</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>72.05.07</CodConta>
+		<Designacao>Serviço de recolha e tratamento de resíduos sólidos urbanos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1818</ID_Conta>
+				<CodRubrica>DR03</CodRubrica>
+				<Designacao>Prestações de serviços e concessões</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1819</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>72.05.08</CodConta>
+		<Designacao>Tecnologias de informação e comunicação</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1819</ID_Conta>
+				<CodRubrica>DR03</CodRubrica>
+				<Designacao>Prestações de serviços e concessões</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1821</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>72.05.09</CodConta>
+		<Designacao>Ativos no subsolo</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1821</ID_Conta>
+				<CodRubrica>DR03</CodRubrica>
+				<Designacao>Prestações de serviços e concessões</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1823</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>72.05.99</CodConta>
+		<Designacao>Outros subcontratos ou concessões</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1823</ID_Conta>
+				<CodRubrica>DR03</CodRubrica>
+				<Designacao>Prestações de serviços e concessões</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1826</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>72.06</CodConta>
+		<Designacao>Vistorias e ensaios</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1826</ID_Conta>
+				<CodRubrica>DR03</CodRubrica>
+				<Designacao>Prestações de serviços e concessões</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1827</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>72.07</CodConta>
+		<Designacao>Estudos, pareceres, projetos e consultadoria</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1827</ID_Conta>
+				<CodRubrica>DR03</CodRubrica>
+				<Designacao>Prestações de serviços e concessões</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1829</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>72.08.1</CodConta>
+		<Designacao>Alimentação e alojamento</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1829</ID_Conta>
+				<CodRubrica>DR03</CodRubrica>
+				<Designacao>Prestações de serviços e concessões</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1832</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>72.08.2</CodConta>
+		<Designacao>Piscinas</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1832</ID_Conta>
+				<CodRubrica>DR03</CodRubrica>
+				<Designacao>Prestações de serviços e concessões</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1834</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>72.08.3</CodConta>
+		<Designacao>Recintos desportivos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1834</ID_Conta>
+				<CodRubrica>DR03</CodRubrica>
+				<Designacao>Prestações de serviços e concessões</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1836</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>72.08.4</CodConta>
+		<Designacao>Museus e bibliotecas</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1836</ID_Conta>
+				<CodRubrica>DR03</CodRubrica>
+				<Designacao>Prestações de serviços e concessões</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1837</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>72.08.9</CodConta>
+		<Designacao>Outros</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1837</ID_Conta>
+				<CodRubrica>DR03</CodRubrica>
+				<Designacao>Prestações de serviços e concessões</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1838</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>72.09</CodConta>
+		<Designacao>Transporte de doentes</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1838</ID_Conta>
+				<CodRubrica>DR03</CodRubrica>
+				<Designacao>Prestações de serviços e concessões</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1841</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>72.10</CodConta>
+		<Designacao>Serviços laboratoriais</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1841</ID_Conta>
+				<CodRubrica>DR03</CodRubrica>
+				<Designacao>Prestações de serviços e concessões</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1843</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>72.11</CodConta>
+		<Designacao>Aluguer de equipamentos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1843</ID_Conta>
+				<CodRubrica>DR03</CodRubrica>
+				<Designacao>Prestações de serviços e concessões</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1844</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>72.12</CodConta>
+		<Designacao>Arrendamento</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1844</ID_Conta>
+				<CodRubrica>DR03</CodRubrica>
+				<Designacao>Prestações de serviços e concessões</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1847</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>72.13</CodConta>
+		<Designacao>Reparações</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1847</ID_Conta>
+				<CodRubrica>DR03</CodRubrica>
+				<Designacao>Prestações de serviços e concessões</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1848</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>72.14</CodConta>
+		<Designacao>Subsistemas de saúde facultativos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1848</ID_Conta>
+				<CodRubrica>DR03</CodRubrica>
+				<Designacao>Prestações de serviços e concessões</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1850</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>72.99</CodConta>
+		<Designacao>Outros serviços</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1850</ID_Conta>
+				<CodRubrica>DR03</CodRubrica>
+				<Designacao>Prestações de serviços e concessões</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1853</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>73.1</CodConta>
+		<Designacao>Produtos acabados e intermédios</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1853</ID_Conta>
+				<CodRubrica>DR06</CodRubrica>
+				<Designacao>Variações nos inventários da produção</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1854</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>73.2</CodConta>
+		<Designacao>Subprodutos, desperdícios, resíduos e refugos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1854</ID_Conta>
+				<CodRubrica>DR06</CodRubrica>
+				<Designacao>Variações nos inventários da produção</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1857</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>73.3</CodConta>
+		<Designacao>Produtos e trabalhos em curso</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1857</ID_Conta>
+				<CodRubrica>DR06</CodRubrica>
+				<Designacao>Variações nos inventários da produção</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1858</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>73.4</CodConta>
+		<Designacao>Ativos biológicos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1858</ID_Conta>
+				<CodRubrica>DR06</CodRubrica>
+				<Designacao>Variações nos inventários da produção</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1860</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>74.1</CodConta>
+		<Designacao>Ativos fixos tangíveis</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1860</ID_Conta>
+				<CodRubrica>DR07</CodRubrica>
+				<Designacao>Trabalhos para a própria entidade</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1863</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>74.2</CodConta>
+		<Designacao>Ativos intangíveis</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1863</ID_Conta>
+				<CodRubrica>DR07</CodRubrica>
+				<Designacao>Trabalhos para a própria entidade</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1865</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>74.3</CodConta>
+		<Designacao>Propriedades de investimento</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1865</ID_Conta>
+				<CodRubrica>DR07</CodRubrica>
+				<Designacao>Trabalhos para a própria entidade</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1867</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>74.4</CodConta>
+		<Designacao>Ativos por gastos diferidos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1867</ID_Conta>
+				<CodRubrica>DR07</CodRubrica>
+				<Designacao>Trabalhos para a própria entidade</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1869</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>75.1</CodConta>
+		<Designacao>Transferências correntes</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1869</ID_Conta>
+				<CodRubrica>DR04</CodRubrica>
+				<Designacao>Transferências e subsídios correntes obtidos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1870</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>75.2.1</CodConta>
+		<Designacao>Subsídio ao produto</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1870</ID_Conta>
+				<CodRubrica>DR04</CodRubrica>
+				<Designacao>Transferências e subsídios correntes obtidos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1871</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>75.2.2</CodConta>
+		<Designacao>Subsídio à produção</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1871</ID_Conta>
+				<CodRubrica>DR04</CodRubrica>
+				<Designacao>Transferências e subsídios correntes obtidos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1873</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>76.1.1</CodConta>
+		<Designacao>Propriedades de investimento</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1873</ID_Conta>
+				<CodRubrica>DR20</CodRubrica>
+				<Designacao>Gastos reversões de depreciação e amortização</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1875</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>76.1.2</CodConta>
+		<Designacao>Ativos fixos tangíveis</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1875</ID_Conta>
+				<CodRubrica>DR20</CodRubrica>
+				<Designacao>Gastos reversões de depreciação e amortização</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1877</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>76.1.3</CodConta>
+		<Designacao>Ativos intangíveis</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1877</ID_Conta>
+				<CodRubrica>DR20</CodRubrica>
+				<Designacao>Gastos reversões de depreciação e amortização</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1878</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>76.1.4</CodConta>
+		<Designacao>Ativos biológicos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1878</ID_Conta>
+				<CodRubrica>DR20</CodRubrica>
+				<Designacao>Gastos reversões de depreciação e amortização</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1879</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>76.2.1.0</CodConta>
+		<Designacao>Devedores por transferências, subsídios e empréstimos bonificados</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1879</ID_Conta>
+				<CodRubrica>DR14</CodRubrica>
+				<Designacao>Imparidade de dívidas a receber (perdas reversões)</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1881</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>76.2.1.1</CodConta>
+		<Designacao>Clientes, contribuintes e utentes</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1881</ID_Conta>
+				<CodRubrica>DR14</CodRubrica>
+				<Designacao>Imparidade de dívidas a receber (perdas reversões)</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1883</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>76.2.1.9</CodConta>
+		<Designacao>Outros devedores</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1883</ID_Conta>
+				<CodRubrica>DR14</CodRubrica>
+				<Designacao>Imparidade de dívidas a receber (perdas reversões)</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1884</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>76.2.2</CodConta>
+		<Designacao>Em inventários</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1884</ID_Conta>
+				<CodRubrica>DR13</CodRubrica>
+				<Designacao>Imparidade de inventários e ativos biológicos (perdas reversões)</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1886</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>76.2.3</CodConta>
+		<Designacao>Em investimentos financeiros</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1886</ID_Conta>
+				<CodRubrica>DR16</CodRubrica>
+				<Designacao>Imparidade de investimentos não depreciáveis amortizáveis (perdas reversões)</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1888</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>76.2.4</CodConta>
+		<Designacao>Em propriedades de investimento</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1888</ID_Conta>
+				<CodRubrica>DR21</CodRubrica>
+				<Designacao>Imparidade de investimentos depreciáveis amortizáveis (perdas reversões)</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1891</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>76.2.5</CodConta>
+		<Designacao>Em ativos fixos tangíveis</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1891</ID_Conta>
+				<CodRubrica>DR21</CodRubrica>
+				<Designacao>Imparidade de investimentos depreciáveis amortizáveis (perdas reversões)</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1892</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>76.2.6</CodConta>
+		<Designacao>Em ativos intangíveis</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1892</ID_Conta>
+				<CodRubrica>DR21</CodRubrica>
+				<Designacao>Imparidade de investimentos depreciáveis amortizáveis (perdas reversões)</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1894</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>76.2.7</CodConta>
+		<Designacao>Em investimentos em curso</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1894</ID_Conta>
+				<CodRubrica>DR16</CodRubrica>
+				<Designacao>Imparidade de investimentos não depreciáveis amortizáveis (perdas reversões)</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1896</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>76.2.8</CodConta>
+		<Designacao>Em ativos não correntes detidos para venda</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1896</ID_Conta>
+				<CodRubrica>DR16</CodRubrica>
+				<Designacao>Imparidade de investimentos não depreciáveis amortizáveis (perdas reversões)</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1897</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>76.2.9.1</CodConta>
+		<Designacao>Outros ativos financeiros</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1897</ID_Conta>
+				<CodRubrica>DR19</CodRubrica>
+				<Designacao>Outros gastos </Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1898</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>76.2.9.2</CodConta>
+		<Designacao>Ativos biológicos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1898</ID_Conta>
+				<CodRubrica>DR13</CodRubrica>
+				<Designacao>Imparidade de inventários e ativos biológicos (perdas reversões)</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1899</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>76.2.9.9</CodConta>
+		<Designacao>Outros</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1899</ID_Conta>
+				<CodRubrica>DR19</CodRubrica>
+				<Designacao>Outros gastos </Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1900</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>76.3.1.1</CodConta>
+		<Designacao>Impostos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1900</ID_Conta>
+				<CodRubrica>DR15</CodRubrica>
+				<Designacao>Provisões (aumentos reduções)</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1903</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>76.3.1.2</CodConta>
+		<Designacao>Contribuições</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1903</ID_Conta>
+				<CodRubrica>DR15</CodRubrica>
+				<Designacao>Provisões (aumentos reduções)</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1905</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>76.3.1.3</CodConta>
+		<Designacao>Juros de mora</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1905</ID_Conta>
+				<CodRubrica>DR15</CodRubrica>
+				<Designacao>Provisões (aumentos reduções)</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1906</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>76.3.2</CodConta>
+		<Designacao>Garantias a clientes</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1906</ID_Conta>
+				<CodRubrica>DR15</CodRubrica>
+				<Designacao>Provisões (aumentos reduções)</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1908</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>76.3.3</CodConta>
+		<Designacao>Processos judiciais em curso</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1908</ID_Conta>
+				<CodRubrica>DR15</CodRubrica>
+				<Designacao>Provisões (aumentos reduções)</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1910</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>76.3.4</CodConta>
+		<Designacao>Acidentes de trabalho e doenças profissionais</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1910</ID_Conta>
+				<CodRubrica>DR15</CodRubrica>
+				<Designacao>Provisões (aumentos reduções)</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1912</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>76.3.5</CodConta>
+		<Designacao>Matérias ambientais</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1912</ID_Conta>
+				<CodRubrica>DR15</CodRubrica>
+				<Designacao>Provisões (aumentos reduções)</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1914</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>76.3.6</CodConta>
+		<Designacao>Contratos onerosos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1914</ID_Conta>
+				<CodRubrica>DR15</CodRubrica>
+				<Designacao>Provisões (aumentos reduções)</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1916</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>76.3.7</CodConta>
+		<Designacao>Reestruturação</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1916</ID_Conta>
+				<CodRubrica>DR15</CodRubrica>
+				<Designacao>Provisões (aumentos reduções)</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1919</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>76.3.9</CodConta>
+		<Designacao>Outras provisões</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1919</ID_Conta>
+				<CodRubrica>DR15</CodRubrica>
+				<Designacao>Provisões (aumentos reduções)</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1921</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>77.1</CodConta>
+		<Designacao>Em instrumentos financeiros</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1921</ID_Conta>
+				<CodRubrica>DR17</CodRubrica>
+				<Designacao>Aumentos reduções de justo valor</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1922</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>77.2</CodConta>
+		<Designacao>Em investimentos financeiros</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1922</ID_Conta>
+				<CodRubrica>DR17</CodRubrica>
+				<Designacao>Aumentos reduções de justo valor</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1925</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>77.3</CodConta>
+		<Designacao>Em propriedades de investimento</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1925</ID_Conta>
+				<CodRubrica>DR17</CodRubrica>
+				<Designacao>Aumentos reduções de justo valor</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1927</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>77.4</CodConta>
+		<Designacao>Em ativos biológicos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1927</ID_Conta>
+				<CodRubrica>DR17</CodRubrica>
+				<Designacao>Aumentos reduções de justo valor</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1928</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>78.0</CodConta>
+		<Designacao>Outros rendimentos do Estado</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1928</ID_Conta>
+				<CodRubrica>DR18</CodRubrica>
+				<Designacao>Outros rendimentos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1930</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>78.1.1</CodConta>
+		<Designacao>Serviços sociais</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1930</ID_Conta>
+				<CodRubrica>DR18</CodRubrica>
+				<Designacao>Outros rendimentos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1933</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>78.1.2</CodConta>
+		<Designacao>Arrendamento de espaços e aluguer de equipamento</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1933</ID_Conta>
+				<CodRubrica>DR18</CodRubrica>
+				<Designacao>Outros rendimentos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1934</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>78.1.3</CodConta>
+		<Designacao>Estudos, projetos e assistência tecnológica</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1934</ID_Conta>
+				<CodRubrica>DR18</CodRubrica>
+				<Designacao>Outros rendimentos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1936</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>78.1.4</CodConta>
+		<Designacao>Royalties</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1936</ID_Conta>
+				<CodRubrica>DR18</CodRubrica>
+				<Designacao>Outros rendimentos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1939</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>78.1.5</CodConta>
+		<Designacao>Desempenho de atividades noutras entidades</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1939</ID_Conta>
+				<CodRubrica>DR18</CodRubrica>
+				<Designacao>Outros rendimentos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1940</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>78.1.9</CodConta>
+		<Designacao>Outros rendimentos suplementares</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1940</ID_Conta>
+				<CodRubrica>DR18</CodRubrica>
+				<Designacao>Outros rendimentos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1944</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>78.2</CodConta>
+		<Designacao>Descontos de pronto pagamento obtidos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1944</ID_Conta>
+				<CodRubrica>DR22</CodRubrica>
+				<Designacao>Juros e rendimentos similares obtidos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1946</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>78.3</CodConta>
+		<Designacao>Recuperação de contas a receber</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1946</ID_Conta>
+				<CodRubrica>DR18</CodRubrica>
+				<Designacao>Outros rendimentos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1948</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>78.4.1</CodConta>
+		<Designacao>Sinistros</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1948</ID_Conta>
+				<CodRubrica>DR18</CodRubrica>
+				<Designacao>Outros rendimentos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1949</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>78.4.2</CodConta>
+		<Designacao>Sobras</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1949</ID_Conta>
+				<CodRubrica>DR18</CodRubrica>
+				<Designacao>Outros rendimentos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1952</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>78.4.9</CodConta>
+		<Designacao>Outros ganhos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1952</ID_Conta>
+				<CodRubrica>DR18</CodRubrica>
+				<Designacao>Outros rendimentos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1953</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>78.5.1</CodConta>
+		<Designacao>Aplicação do método da equivalência patrimonial</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1953</ID_Conta>
+				<CodRubrica>DR05</CodRubrica>
+				<Designacao>Rendimentos Gastos imputados de entidades controladas, associadas e empreendimentos conjuntos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1955</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>78.5.2</CodConta>
+		<Designacao>Alienações</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1955</ID_Conta>
+				<CodRubrica>DR05</CodRubrica>
+				<Designacao>Rendimentos Gastos imputados de entidades controladas, associadas e empreendimentos conjuntos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1958</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>78.5.9</CodConta>
+		<Designacao>Outros rendimentos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1958</ID_Conta>
+				<CodRubrica>DR05</CodRubrica>
+				<Designacao>Rendimentos Gastos imputados de entidades controladas, associadas e empreendimentos conjuntos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1960</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>78.6.1</CodConta>
+		<Designacao>Diferenças de câmbio favoráveis na atividade de investimento</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1960</ID_Conta>
+				<CodRubrica>DR18</CodRubrica>
+				<Designacao>Outros rendimentos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1961</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>78.6.2</CodConta>
+		<Designacao>Alienações</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1961</ID_Conta>
+				<CodRubrica>DR18</CodRubrica>
+				<Designacao>Outros rendimentos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1964</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>78.6.9</CodConta>
+		<Designacao>Outros rendimentos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1964</ID_Conta>
+				<CodRubrica>DR18</CodRubrica>
+				<Designacao>Outros rendimentos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1965</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>78.7.1.1</CodConta>
+		<Designacao>Propriedades de investimento</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1965</ID_Conta>
+				<CodRubrica>DR18</CodRubrica>
+				<Designacao>Outros rendimentos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1967</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>78.7.1.2</CodConta>
+		<Designacao>Ativos fixos tangíveis</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1967</ID_Conta>
+				<CodRubrica>DR18</CodRubrica>
+				<Designacao>Outros rendimentos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1970</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>78.7.1.3</CodConta>
+		<Designacao>Ativos intangíveis</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1970</ID_Conta>
+				<CodRubrica>DR18</CodRubrica>
+				<Designacao>Outros rendimentos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1972</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>78.7.2</CodConta>
+		<Designacao>Sinistros</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1972</ID_Conta>
+				<CodRubrica>DR18</CodRubrica>
+				<Designacao>Outros rendimentos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1974</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>78.7.3.0</CodConta>
+		<Designacao>Bens de domínio público</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1974</ID_Conta>
+				<CodRubrica>DR18</CodRubrica>
+				<Designacao>Outros rendimentos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1975</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>78.7.3.1</CodConta>
+		<Designacao>Terrenos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1975</ID_Conta>
+				<CodRubrica>DR18</CodRubrica>
+				<Designacao>Outros rendimentos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1978</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>78.7.3.2</CodConta>
+		<Designacao>Edifícios e outras construções</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1978</ID_Conta>
+				<CodRubrica>DR18</CodRubrica>
+				<Designacao>Outros rendimentos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1980</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>78.7.9</CodConta>
+		<Designacao>Outros rendimentos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1980</ID_Conta>
+				<CodRubrica>DR18</CodRubrica>
+				<Designacao>Outros rendimentos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1982</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>78.8.0.1.1</CodConta>
+		<Designacao>Prémios, taxas por garantia de risco e diferenças de câmbio</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1982</ID_Conta>
+				<CodRubrica>DR18</CodRubrica>
+				<Designacao>Outros rendimentos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1983</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>78.8.0.1.2</CodConta>
+		<Designacao>Produto da venda de valores desamoedados</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1983</ID_Conta>
+				<CodRubrica>DR18</CodRubrica>
+				<Designacao>Outros rendimentos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1985</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>78.8.0.1.3</CodConta>
+		<Designacao>Lucros de amoedação</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1985</ID_Conta>
+				<CodRubrica>DR18</CodRubrica>
+				<Designacao>Outros rendimentos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1987</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>78.8.0.1.9</CodConta>
+		<Designacao>Outros rendimentos correntes</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1987</ID_Conta>
+				<CodRubrica>DR18</CodRubrica>
+				<Designacao>Outros rendimentos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1989</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>78.8.0.2.1</CodConta>
+		<Designacao>Indemnizações</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1989</ID_Conta>
+				<CodRubrica>DR18</CodRubrica>
+				<Designacao>Outros rendimentos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1992</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>78.8.0.2.9</CodConta>
+		<Designacao>Outros rendimentos de capital</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1992</ID_Conta>
+				<CodRubrica>DR18</CodRubrica>
+				<Designacao>Outros rendimentos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1994</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>78.8.1.1.1</CodConta>
+		<Designacao>Imposto sobre o rendimento das pessoas singulares</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1994</ID_Conta>
+				<CodRubrica>DR18</CodRubrica>
+				<Designacao>Outros rendimentos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1996</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>78.8.1.1.2</CodConta>
+		<Designacao>Imposto sobre o rendimento das pessoas coletivas</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1996</ID_Conta>
+				<CodRubrica>DR18</CodRubrica>
+				<Designacao>Outros rendimentos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>1998</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>78.8.1.1.3</CodConta>
+		<Designacao>Derrama</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>1998</ID_Conta>
+				<CodRubrica>DR18</CodRubrica>
+				<Designacao>Outros rendimentos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>2000</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>78.8.1.1.4</CodConta>
+		<Designacao>Imposto municipal sobre imóveis</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>2000</ID_Conta>
+				<CodRubrica>DR18</CodRubrica>
+				<Designacao>Outros rendimentos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>2001</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>78.8.1.1.5</CodConta>
+		<Designacao>Imposto único de circulação</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>2001</ID_Conta>
+				<CodRubrica>DR18</CodRubrica>
+				<Designacao>Outros rendimentos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>2003</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>78.8.1.1.6</CodConta>
+		<Designacao>Imposto do uso, porte e detenção de armas</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>2003</ID_Conta>
+				<CodRubrica>DR18</CodRubrica>
+				<Designacao>Outros rendimentos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>2005</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>78.8.1.1.7</CodConta>
+		<Designacao>Impostos abolidos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>2005</ID_Conta>
+				<CodRubrica>DR18</CodRubrica>
+				<Designacao>Outros rendimentos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>2007</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>78.8.1.1.9</CodConta>
+		<Designacao>Outros</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>2007</ID_Conta>
+				<CodRubrica>DR18</CodRubrica>
+				<Designacao>Outros rendimentos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>2010</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>78.8.1.2.01</CodConta>
+		<Designacao>Imposto sobre valor acrescentado</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>2010</ID_Conta>
+				<CodRubrica>DR18</CodRubrica>
+				<Designacao>Outros rendimentos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>2011</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>78.8.1.2.02</CodConta>
+		<Designacao>Imposto sobre produtos petrolíferos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>2011</ID_Conta>
+				<CodRubrica>DR18</CodRubrica>
+				<Designacao>Outros rendimentos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>2014</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>78.8.1.2.03</CodConta>
+		<Designacao>Imposto sobre veículos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>2014</ID_Conta>
+				<CodRubrica>DR18</CodRubrica>
+				<Designacao>Outros rendimentos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>2016</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>78.8.1.2.04</CodConta>
+		<Designacao>Imposto de consumo sobre o tabaco</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>2016</ID_Conta>
+				<CodRubrica>DR18</CodRubrica>
+				<Designacao>Outros rendimentos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>2018</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>78.8.1.2.05</CodConta>
+		<Designacao>Imposto sobre álcool e bebidas alcoólicas</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>2018</ID_Conta>
+				<CodRubrica>DR18</CodRubrica>
+				<Designacao>Outros rendimentos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>2020</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>78.8.1.2.06</CodConta>
+		<Designacao>Jogos sociais e imposto de jogo</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>2020</ID_Conta>
+				<CodRubrica>DR18</CodRubrica>
+				<Designacao>Outros rendimentos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>2021</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>78.8.1.2.07</CodConta>
+		<Designacao>Imposto de selo</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>2021</ID_Conta>
+				<CodRubrica>DR18</CodRubrica>
+				<Designacao>Outros rendimentos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>2023</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>78.8.1.2.08</CodConta>
+		<Designacao>Contribuição do serviço rodoviário</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>2023</ID_Conta>
+				<CodRubrica>DR18</CodRubrica>
+				<Designacao>Outros rendimentos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>2026</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>78.8.1.2.09</CodConta>
+		<Designacao>Contribuição do audiovisual</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>2026</ID_Conta>
+				<CodRubrica>DR18</CodRubrica>
+				<Designacao>Outros rendimentos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>2027</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>78.8.1.2.99</CodConta>
+		<Designacao>Outros</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>2027</ID_Conta>
+				<CodRubrica>DR18</CodRubrica>
+				<Designacao>Outros rendimentos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>2030</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>78.8.1.3</CodConta>
+		<Designacao>Correção de taxas</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>2030</ID_Conta>
+				<CodRubrica>DR18</CodRubrica>
+				<Designacao>Outros rendimentos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>2032</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>78.8.1.4</CodConta>
+		<Designacao>Devolução de transferências concedidas por incumprimento</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>2032</ID_Conta>
+				<CodRubrica>DR18</CodRubrica>
+				<Designacao>Outros rendimentos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>2033</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>78.8.1.5</CodConta>
+		<Designacao>Regularizações a contribuições declaradas</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>2033</ID_Conta>
+				<CodRubrica>DR18</CodRubrica>
+				<Designacao>Outros rendimentos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>2035</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>78.8.1.9</CodConta>
+		<Designacao>Outras</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>2035</ID_Conta>
+				<CodRubrica>DR18</CodRubrica>
+				<Designacao>Outros rendimentos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>2038</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>78.8.2</CodConta>
+		<Designacao>Excesso de estimativa para impostos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>2038</ID_Conta>
+				<CodRubrica>DR18</CodRubrica>
+				<Designacao>Outros rendimentos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>2040</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>78.8.3</CodConta>
+		<Designacao>Imputação de subsídios e transferências para investimentos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>2040</ID_Conta>
+				<CodRubrica>DR18</CodRubrica>
+				<Designacao>Outros rendimentos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>2042</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>78.8.4</CodConta>
+		<Designacao>Ganhos em outros instrumentos financeiros</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>2042</ID_Conta>
+				<CodRubrica>DR18</CodRubrica>
+				<Designacao>Outros rendimentos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>2044</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>78.8.5</CodConta>
+		<Designacao>Restituição de impostos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>2044</ID_Conta>
+				<CodRubrica>DR18</CodRubrica>
+				<Designacao>Outros rendimentos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>2045</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>78.8.6</CodConta>
+		<Designacao>Diferenças de câmbio favoráveis na atividade operacional</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>2045</ID_Conta>
+				<CodRubrica>DR18</CodRubrica>
+				<Designacao>Outros rendimentos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>2049</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>78.8.9.1</CodConta>
+		<Designacao>Correntes</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>2049</ID_Conta>
+				<CodRubrica>DR18</CodRubrica>
+				<Designacao>Outros rendimentos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>2050</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>78.8.9.2</CodConta>
+		<Designacao>De capital</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>2050</ID_Conta>
+				<CodRubrica>DR18</CodRubrica>
+				<Designacao>Outros rendimentos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>2051</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>79.0.1</CodConta>
+		<Designacao>Emissão e gestão da dívida direta do Estado ou das Regiões Autónomas</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>2051</ID_Conta>
+				<CodRubrica>DR22</CodRubrica>
+				<Designacao>Juros e rendimentos similares obtidos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>2052</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>79.0.2</CodConta>
+		<Designacao>Gestão da Tesouraria do Estado ou das Regiões Autónomas</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>2052</ID_Conta>
+				<CodRubrica>DR22</CodRubrica>
+				<Designacao>Juros e rendimentos similares obtidos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>2054</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>79.1.1</CodConta>
+		<Designacao>Residentes</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>2054</ID_Conta>
+				<CodRubrica>DR22</CodRubrica>
+				<Designacao>Juros e rendimentos similares obtidos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>2056</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>79.1.2</CodConta>
+		<Designacao>Não residentes</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>2056</ID_Conta>
+				<CodRubrica>DR22</CodRubrica>
+				<Designacao>Juros e rendimentos similares obtidos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>2057</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>79.1.8</CodConta>
+		<Designacao>Valor temporal do dinheiro</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>2057</ID_Conta>
+				<CodRubrica>DR22</CodRubrica>
+				<Designacao>Juros e rendimentos similares obtidos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>2059</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>79.2.1</CodConta>
+		<Designacao>Entidades controladas, associadas e empreendimentos conjuntos</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>2059</ID_Conta>
+				<CodRubrica>DR05</CodRubrica>
+				<Designacao>Rendimentos Gastos imputados de entidades controladas, associadas e empreendimentos conjuntos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>2060</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>79.2.2</CodConta>
+		<Designacao>Outras entidades</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>2060</ID_Conta>
+				<CodRubrica>DR22</CodRubrica>
+				<Designacao>Juros e rendimentos similares obtidos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>2063</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>79.3</CodConta>
+		<Designacao>Diferenças de câmbio favoráveis na atividade de financiamento</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>2063</ID_Conta>
+				<CodRubrica>DR22</CodRubrica>
+				<Designacao>Juros e rendimentos similares obtidos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>2065</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>79.9</CodConta>
+		<Designacao>Outros rendimentos similares</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>2065</ID_Conta>
+				<CodRubrica>DR22</CodRubrica>
+				<Designacao>Juros e rendimentos similares obtidos</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>2067</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>81.2.1</CodConta>
+		<Designacao>Imposto estimado para o período</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>2067</ID_Conta>
+				<CodRubrica>DR24</CodRubrica>
+				<Designacao>Imposto sobre o rendimento</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+	<Conta>
+		<ID_Conta>2069</ID_Conta>
+		<TipoFicheiro>DR</TipoFicheiro>
+		<CodConta>81.2.2</CodConta>
+		<Designacao>Imposto diferido</Designacao>
+		<Tipo>M</Tipo>
+		<LstRubricas>
+			<Rubrica>
+				<ID_Conta>2069</ID_Conta>
+				<CodRubrica>DR24</CodRubrica>
+				<Designacao>Imposto sobre o rendimento</Designacao>
+			</Rubrica>
+		</LstRubricas>
+	</Conta>
+</RelacaoContasRubricas>

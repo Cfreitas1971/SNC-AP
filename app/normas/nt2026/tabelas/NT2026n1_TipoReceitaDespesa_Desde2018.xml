@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<DadosTiposReceitaDespesa>
+  <TiposReceitaDespesa>
+    <TiposReceitaDespesa>1</TiposReceitaDespesa>
+    <Descricao>Corrente</Descricao>
+  </TiposReceitaDespesa>
+  <TiposReceitaDespesa>
+    <TiposReceitaDespesa>2</TiposReceitaDespesa>
+    <Descricao>Capital</Descricao>
+  </TiposReceitaDespesa>
+</DadosTiposReceitaDespesa>

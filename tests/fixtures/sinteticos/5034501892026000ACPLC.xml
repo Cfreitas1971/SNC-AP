@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CPLC>
+  <Cabecalho>
+    <Entidade>503450189</Entidade>
+    <Data>2026-02-10T10:00:00</Data>
+    <Ano>2026</Ano>
+    <Periodicidade>A</Periodicidade>
+    <Periodo>000</Periodo>
+    <PlanoContasLocal>SNC-AP</PlanoContasLocal>
+  </Cabecalho>
+  <ContasCentrais>
+    <ContaCentral>
+      <ID_ContaCentral>1</ID_ContaCentral>
+      <ContaCentral>01</ContaCentral>
+      <Descricao>Conta sintética</Descricao>
+      <ContasLocais>
+        <ContaLocal>
+          <ID_ContaLocal>1</ID_ContaLocal>
+          <ID_ContaCentral>1</ID_ContaCentral>
+          <ContaLocal>01.1</ContaLocal>
+          <Descricao>Conta sintética</Descricao>
+          <TipoConta>Sintética</TipoConta>
+        </ContaLocal>
+      </ContasLocais>
+    </ContaCentral>
+  </ContasCentrais>
+</CPLC>
