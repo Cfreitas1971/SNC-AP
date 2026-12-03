@@ -1,7 +1,12 @@
 # Registo de erros
 
-Mantido pelo gestor do projeto. Uma linha por erro. Caminho obrigatório de cada erro nos ficheiros que a equipa escreve:
-`validador` (ou quem o detetou) → registo aqui → `planeador` (causa e plano em `docs/planos/E-xxx_correcao.md`) → `criador` (correção) → `validador` (reverificação).
+Mantido pela sessão principal, que coordena a equipa (até 2026-12-02, pelo agente gestor do projeto; as menções ao "gestor" nas linhas anteriores ficam como histórico). Uma linha por erro.
+
+Caminho de cada erro nos ficheiros que a equipa escreve, a partir de 2026-12-02 (decisão da pessoa; as condições estão no `CLAUDE.md`, "Forma de trabalhar"):
+
+- **Correção com plano:** `validador` (ou quem o detetou) → registo aqui → `planeador` (causa e plano em `docs/planos/E-xxx_correcao.md`) → `criador` (correção) → `validador` (reverificação). Até ao E-161 foi o caminho obrigatório de todos os erros.
+- **Correção direta:** `validador` (ou quem o detetou) → registo aqui → quem é dono do ficheiro corrige → `validador` (reverificação). Só para erros de correção única e evidente, que não tocam a norma, a contabilidade nem as restrições invioláveis e não mudam o que a aplicação valida, converte, grava ou envia. Na coluna "Plano de correção" escreve-se "correção direta". Na dúvida, ou se a reverificação falhar, o erro passa à correção com plano.
+
 Um erro só fecha quando o `validador` o confirma corrigido.
 
 Estados: `aberto`, `em correção`, `corrigido e verificado`, `bloqueado`, e `reclassificado: divergência da especificação (ver PLANO.md)`.
