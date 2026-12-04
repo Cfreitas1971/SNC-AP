@@ -1,8 +1,8 @@
 """Interface mínima (T1.9; Fase 2): lista de ficheiros, relatório de validação, leitura da entrada, página do
 catálogo de regras (T2.7) e revalidação a pedido (F2-T8).
 
-Sem aplicação criada ao importar o módulo: `criar_app` monta tudo. O modo de envio é a constante
-`simulado` e aparece em todas as páginas.
+Sem aplicação criada ao importar o módulo: `criar_app` monta tudo. O modo de envio vem da configuração
+(`simulado` ou `pre_producao`, F5-T1) e aparece em todas as páginas.
 """
 from __future__ import annotations
 

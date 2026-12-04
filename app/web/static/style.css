@@ -109,6 +109,12 @@ header .sessao strong { font-size: .8rem; }
 }
 .edia-rodape .espaco { flex: 1; }
 
+/* modo de envio pré-produção (F5-T1): destaca-se do simulado */
+.modo-pre-producao {
+  background: var(--terracota-claro); color: #6E3A1C;
+  padding: .1rem .45rem; border-radius: var(--raio);
+}
+
 /* ─────────── vista e cartão ─────────── */
 
 .vista {

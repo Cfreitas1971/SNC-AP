@@ -2,7 +2,7 @@
 
 O Python põe a pasta deste ficheiro no caminho de importação, por isso `app` encontra-se sempre.
 A configuração vem das variáveis `SNCAP_*` ou do `.env` na raiz; o anfitrião por omissão é
-127.0.0.1 e o modo de envio é sempre `simulado`.
+127.0.0.1 e o modo de envio é o da configuração: `simulado` por omissão, ou `pre_producao`.
 """
 import uvicorn
 

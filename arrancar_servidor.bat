@@ -42,7 +42,7 @@ if errorlevel 1 (
 rem Abre o navegador quando o servidor responder (espera ate 60 s).
 start "" /min powershell -NoProfile -WindowStyle Hidden -Command "for ($i = 0; $i -lt 60; $i++) { try { Invoke-WebRequest -UseBasicParsing '%URL%' -TimeoutSec 2 | Out-Null; Start-Process '%URL%'; break } catch { Start-Sleep -Seconds 1 } }"
 
-echo Servidor em %URL%  (envio sempre simulado)
+echo Servidor em %URL%  (modo de envio da configuracao: simulado por omissao)
 echo Para parar: feche esta janela, Ctrl+C, ou parar_servidor.bat.
 echo.
 "%PY%" arrancar.py

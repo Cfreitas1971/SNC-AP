@@ -1,10 +1,18 @@
-"""T1.2: configuração."""
+"""T1.2: configuração; F5, lote 0: modos de envio, certificado e simulador."""
+import re
+import ssl
+from dataclasses import replace
 from pathlib import Path
 
+import certifi
 import pytest
+from fastapi.testclient import TestClient
 
 from app.core import config as cfg
 from app.core.config import ConfiguracaoInvalida, carregar_config, ler_ficheiro_env
+from app.envio import ANFITRIAO_PRE_PRODUCAO, CENARIOS_SIMULADOR
+from app.web.main import criar_app
+from conftest import config_temporaria
 
 LOCAL = {"LOCALAPPDATA": r"C:\Users\teste\AppData\Local"}
 
@@ -20,9 +28,159 @@ def test_omissoes(tmp_path):
     assert c.intervalo_leitura_s == 300
 
 
-def test_modo_envio_sempre_simulado(tmp_path):
+def test_modo_envio_simulado_por_omissao_e_producao_recusada(tmp_path):
     assert _cfg(tmp_path).modo_envio == "simulado"
-    assert _cfg(tmp_path, SNCAP_MODO_ENVIO="real").modo_envio == "simulado"
+    with pytest.raises(ConfiguracaoInvalida, match="P-53"):
+        _cfg(tmp_path, SNCAP_MODO_ENVIO="real")
+
+
+# F5, lote 0 (F5-T1, F5-T3, F5-T4) ------------------------------------------------------------
+
+ENDERECO_PPR = f"https://{ANFITRIAO_PRE_PRODUCAO}/catalogoEE3A77.asmx"
+
+
+def test_modo_envio_ausente_e_simulado_sem_endereco_nem_certificado(tmp_path):
+    c = _cfg(tmp_path)
+    assert c.modo_envio == "simulado"
+    assert c.s3cp_endereco is None and c.s3cp_ca is None
+
+
+def test_pre_producao_com_endereco_https_da_constante_aceite(tmp_path):
+    c = _cfg(tmp_path, SNCAP_MODO_ENVIO="pre_producao", SNCAP_S3CP_ENDERECO=ENDERECO_PPR)
+    assert c.modo_envio == "pre_producao"
+    assert c.s3cp_endereco == ENDERECO_PPR
+    assert c.s3cp_ca is None
+
+
+@pytest.mark.parametrize("modo", ["producao", "real", "x", "PRE_PRODUCAO"])
+def test_outros_modos_recusados_com_referencia_a_p53(tmp_path, modo):
+    with pytest.raises(ConfiguracaoInvalida, match="P-53"):
+        _cfg(tmp_path, SNCAP_MODO_ENVIO=modo, SNCAP_S3CP_ENDERECO=ENDERECO_PPR)
+
+
+def test_modo_producao_no_env_tambem_recusado(tmp_path):
+    (tmp_path / ".env").write_text("SNCAP_MODO_ENVIO=producao\n", encoding="utf-8")
+    with pytest.raises(ConfiguracaoInvalida, match="P-53"):
+        _cfg(tmp_path)
+
+
+@pytest.mark.parametrize("endereco", [
+    None,
+    f"http://{ANFITRIAO_PRE_PRODUCAO}/catalogoEE3A77.asmx",
+    "https://exemplo.invalid/catalogoEE3A77.asmx",
+    f"https://{ANFITRIAO_PRE_PRODUCAO}.exemplo.invalid/catalogoEE3A77.asmx",
+    f"https://exemplo.invalid@{ANFITRIAO_PRE_PRODUCAO}/catalogoEE3A77.asmx",
+    f"https://{ANFITRIAO_PRE_PRODUCAO}:porta/catalogoEE3A77.asmx",
+])
+def test_pre_producao_sem_endereco_valido_recusada(tmp_path, endereco):
+    extra = {"SNCAP_MODO_ENVIO": "pre_producao"}
+    if endereco is not None:
+        extra["SNCAP_S3CP_ENDERECO"] = endereco
+    with pytest.raises(ConfiguracaoInvalida, match="SNCAP_S3CP_ENDERECO"):
+        _cfg(tmp_path, **extra)
+
+
+def test_endereco_com_utilizador_e_senha_nao_aparece_na_mensagem(tmp_path):
+    endereco = f"https://utilizador:SENHA-NA-URL@{ANFITRIAO_PRE_PRODUCAO}/catalogoEE3A77.asmx"
+    with pytest.raises(ConfiguracaoInvalida) as erro:
+        _cfg(tmp_path, SNCAP_MODO_ENVIO="pre_producao", SNCAP_S3CP_ENDERECO=endereco)
+    assert "SENHA-NA-URL" not in str(erro.value)
+
+
+def _pre_producao(tmp_path, ca):
+    """O projeto fica em `tmp_path/projeto`; os certificados dos testes ficam fora dele, em `tmp_path`."""
+    projeto = tmp_path / "projeto"
+    projeto.mkdir(exist_ok=True)
+    return carregar_config(
+        {**LOCAL, "SNCAP_MODO_ENVIO": "pre_producao", "SNCAP_S3CP_ENDERECO": ENDERECO_PPR,
+         "SNCAP_S3CP_CA": str(ca)},
+        raiz=projeto,
+    )
+
+
+def test_certificado_inexistente_recusado(tmp_path):
+    with pytest.raises(ConfiguracaoInvalida, match="SNCAP_S3CP_CA .*não existe"):
+        _pre_producao(tmp_path, tmp_path / "nao_existe.cer")
+
+
+def test_certificado_dentro_do_projeto_recusado(tmp_path):
+    dentro = tmp_path / "projeto" / "ca" / "inst.cer"
+    dentro.parent.mkdir(parents=True)
+    dentro.write_bytes(Path(certifi.where()).read_bytes())
+    with pytest.raises(ConfiguracaoInvalida, match="fora do projeto"):
+        _pre_producao(tmp_path, dentro)
+
+
+def test_certificado_ilegivel_recusado(tmp_path):
+    lixo = tmp_path / "lixo.cer"
+    lixo.write_bytes(b"isto nao e um certificado")
+    with pytest.raises(ConfiguracaoInvalida, match="SNCAP_S3CP_CA .*certificado legível"):
+        _pre_producao(tmp_path, lixo)
+    vazio = tmp_path / "vazio.cer"
+    vazio.write_bytes(b"")
+    with pytest.raises(ConfiguracaoInvalida, match="SNCAP_S3CP_CA .*certificado legível"):
+        _pre_producao(tmp_path, vazio)
+
+
+def test_certificado_do_certifi_aceite_em_pem_e_der(tmp_path):
+    pem = Path(certifi.where())
+    assert _pre_producao(tmp_path, pem).s3cp_ca == pem.resolve()
+    primeiro = re.search(
+        r"-----BEGIN CERTIFICATE-----.*?-----END CERTIFICATE-----", pem.read_text(encoding="ascii"), re.S
+    ).group(0)
+    der = tmp_path / "um.cer"
+    der.write_bytes(ssl.PEM_cert_to_DER_cert(primeiro))
+    assert _pre_producao(tmp_path, der).s3cp_ca == der.resolve()
+
+
+def test_no_simulado_endereco_e_certificado_ignoram_se(tmp_path):
+    c = _cfg(
+        tmp_path,
+        SNCAP_S3CP_ENDERECO="https://exemplo.invalid/x",
+        SNCAP_S3CP_CA=str(tmp_path / "nao_existe.cer"),
+    )
+    assert c.modo_envio == "simulado"
+    assert c.s3cp_endereco is None and c.s3cp_ca is None
+
+
+def test_simulador_omissoes_e_valores_aceites(tmp_path):
+    c = _cfg(tmp_path)
+    assert c.simulador_cenario == "aceite" and c.simulador_atraso_s == 20
+    for cenario in CENARIOS_SIMULADOR:
+        assert _cfg(tmp_path, SNCAP_SIMULADOR_CENARIO=cenario).simulador_cenario == cenario
+    assert _cfg(tmp_path, SNCAP_SIMULADOR_ATRASO_S="0").simulador_atraso_s == 0
+
+
+@pytest.mark.parametrize("variavel, valor", [
+    ("SNCAP_SIMULADOR_CENARIO", "desconhecido"),
+    ("SNCAP_SIMULADOR_ATRASO_S", "-1"),
+    ("SNCAP_SIMULADOR_ATRASO_S", "vinte"),
+])
+def test_simulador_cenario_desconhecido_ou_atraso_negativo_recusado(tmp_path, variavel, valor):
+    with pytest.raises(ConfiguracaoInvalida, match=variavel):
+        _cfg(tmp_path, **{variavel: valor})
+
+
+def test_pagina_em_pre_producao_mostra_o_modo_e_nao_simulado(tmp_path):
+    config = replace(config_temporaria(tmp_path), modo_envio="pre_producao", s3cp_endereco=ENDERECO_PPR)
+    r = TestClient(criar_app(config)).get("/")
+    assert r.status_code == 200
+    assert "Envio: pré-produção do S3CP · testes, não é entrega oficial" in r.text
+    assert 'class="modo-pre-producao"' in r.text
+    assert "Envio: simulado" not in r.text
+    # O cabeçalho por si (E-164): o mesmo texto e a mesma classe também estão no rodapé.
+    cabecalho = r.text.split("<header>", 1)[1].split("</header>", 1)[0]
+    assert (
+        '<strong class="modo-pre-producao">'
+        "Envio: pré-produção do S3CP · testes, não é entrega oficial</strong>"
+    ) in cabecalho
+    # O rodapé por si (E-165): no pre_producao não diz "nada é enviado ao S3CP" (I-89).
+    rodape = r.text.split('<footer class="edia-rodape">', 1)[1].split("</footer>", 1)[0]
+    assert (
+        '<span class="modo-pre-producao">'
+        "Envio: pré-produção do S3CP · testes, não é entrega oficial</span>"
+    ) in rodape
+    assert "nada é enviado ao S3CP" not in rodape
 
 
 def test_pastas_por_omissao(tmp_path):

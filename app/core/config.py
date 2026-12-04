@@ -6,12 +6,15 @@ Não cria pastas: cria-as quem as usa.
 from __future__ import annotations
 
 import os
+import ssl
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Mapping
+from urllib.parse import urlsplit
+
+from app.envio import ANFITRIAO_PRE_PRODUCAO, CENARIOS_SIMULADOR, MODOS_ENVIO
 
 RAIZ = Path(__file__).resolve().parents[2]
-MODO_ENVIO = "simulado"
 
 
 class ConfiguracaoInvalida(Exception):
@@ -28,10 +31,12 @@ class Config:
     anfitriao: str
     porta: int
     intervalo_leitura_s: int
-
-    @property
-    def modo_envio(self) -> str:
-        return MODO_ENVIO
+    # Envio (F5-T1, F5-T3, F5-T4): com omissão, para os `Config(...)` já escritos continuarem a funcionar.
+    modo_envio: str = "simulado"
+    s3cp_endereco: str | None = None
+    s3cp_ca: Path | None = None
+    simulador_cenario: str = "aceite"
+    simulador_atraso_s: int = 20
 
 
 def ler_ficheiro_env(caminho: Path) -> dict[str, str]:
@@ -94,6 +99,72 @@ def _validar_base(caminho: Path) -> None:
             f"A base de dados não pode ficar numa pasta do OneDrive: {texto}. "
             "Use o disco local do PC."
         )
+
+
+def _modo_envio(texto: str) -> str:
+    if texto not in MODOS_ENVIO:
+        raise ConfiguracaoInvalida(
+            f"SNCAP_MODO_ENVIO tem de ser 'simulado' ou 'pre_producao' (recebido: {texto!r}). "
+            "O envio em produção não está disponível nesta versão: depende da resposta à P-53 "
+            "(docs/DUVIDAS.md) e só a pessoa o liga."
+        )
+    return texto
+
+
+def _endereco_pre_producao(texto: str | None) -> str:
+    """F5-T1: `https://` e o anfitrião exato da pré-produção; nunca o `soap:address` do WSDL."""
+    exemplo = f"https://{ANFITRIAO_PRE_PRODUCAO}/catalogoEE3A77.asmx"
+    if not texto:
+        raise ConfiguracaoInvalida(
+            f"No modo pre_producao, SNCAP_S3CP_ENDERECO é obrigatório (por exemplo {exemplo})."
+        )
+    try:
+        partes = urlsplit(texto)
+        partes.port  # uma porta inválida levanta ValueError
+    except ValueError:
+        partes = None
+    # Não se repete o endereço recebido na mensagem: podia trazer utilizador e senha.
+    if partes is None or partes.username is not None or partes.password is not None:
+        raise ConfiguracaoInvalida(
+            f"SNCAP_S3CP_ENDERECO não é um endereço válido sem utilizador nem senha (por exemplo {exemplo})."
+        )
+    if partes.scheme != "https" or partes.hostname != ANFITRIAO_PRE_PRODUCAO:
+        raise ConfiguracaoInvalida(
+            f"No modo pre_producao, SNCAP_S3CP_ENDERECO tem de ser https:// e do anfitrião "
+            f"{ANFITRIAO_PRE_PRODUCAO} (recebido: esquema {partes.scheme!r}, anfitrião {partes.hostname!r})."
+        )
+    return texto
+
+
+def _certificado(caminho: Path) -> Path:
+    """F5-T3: o ficheiro existe e tem pelo menos um certificado legível, em PEM ou DER."""
+    try:
+        dados = caminho.read_bytes()
+    except OSError as exc:
+        raise ConfiguracaoInvalida(
+            f"SNCAP_S3CP_CA aponta para {caminho}, que não existe ou não se consegue ler."
+        ) from exc
+    contexto = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+    try:
+        if b"-----BEGIN" in dados:
+            contexto.load_verify_locations(cadata=dados.decode("ascii"))
+        else:
+            contexto.load_verify_locations(cadata=dados)
+    except (ssl.SSLError, ValueError, UnicodeDecodeError) as exc:
+        raise ConfiguracaoInvalida(
+            f"SNCAP_S3CP_CA aponta para {caminho}, que não tem um certificado legível (PEM ou DER)."
+        ) from exc
+    if not contexto.cert_store_stats()["x509"]:
+        raise ConfiguracaoInvalida(f"SNCAP_S3CP_CA aponta para {caminho}, que não tem nenhum certificado.")
+    return caminho
+
+
+def _cenario_simulador(texto: str) -> str:
+    if texto not in CENARIOS_SIMULADOR:
+        raise ConfiguracaoInvalida(
+            f"SNCAP_SIMULADOR_CENARIO tem de ser um de {', '.join(CENARIOS_SIMULADOR)} (recebido: {texto!r})."
+        )
+    return texto
 
 
 def carregar_config(
@@ -178,6 +249,22 @@ def carregar_config(
                 "Use o disco local do PC (por omissão, %LOCALAPPDATA%\\SNC-AP_Report)."
             )
 
+    # Envio (F5-T1, F5-T3): no `simulado`, o endereço e o certificado ignoram-se (nem se leem).
+    modo_envio = _modo_envio(obter("SNCAP_MODO_ENVIO", "simulado"))
+    s3cp_endereco = None
+    s3cp_ca = None
+    if modo_envio == "pre_producao":
+        s3cp_endereco = _endereco_pre_producao(obter("SNCAP_S3CP_ENDERECO"))
+        texto_ca = obter("SNCAP_S3CP_CA")
+        if texto_ca:
+            caminho_ca = _caminho(texto_ca, raiz)
+            if dentro(caminho_ca, raiz_resolvida):
+                raise ConfiguracaoInvalida(
+                    f"SNCAP_S3CP_CA aponta para {caminho_ca}, dentro da pasta do projeto. Guarde o certificado "
+                    "fora do projeto (por exemplo em %LOCALAPPDATA%\\SNC-AP_Report)."
+                )
+            s3cp_ca = _certificado(caminho_ca)
+
     return Config(
         raiz=raiz,
         pasta_entrada=entrada,
@@ -188,5 +275,12 @@ def carregar_config(
         porta=_inteiro("SNCAP_PORTA", obter("SNCAP_PORTA", "8000"), 1, 65535),
         intervalo_leitura_s=_inteiro(
             "SNCAP_INTERVALO_LEITURA_S", obter("SNCAP_INTERVALO_LEITURA_S", "300"), 0
+        ),
+        modo_envio=modo_envio,
+        s3cp_endereco=s3cp_endereco,
+        s3cp_ca=s3cp_ca,
+        simulador_cenario=_cenario_simulador(obter("SNCAP_SIMULADOR_CENARIO", "aceite")),
+        simulador_atraso_s=_inteiro(
+            "SNCAP_SIMULADOR_ATRASO_S", obter("SNCAP_SIMULADOR_ATRASO_S", "20"), 0
         ),
     )

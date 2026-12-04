@@ -16,7 +16,11 @@
     <nav><a href="/">Ficheiros</a><a href="/catalogo">Catálogo de regras</a></nav>
     <span class="espaco"></span>
     <div class="sessao">
+      {% if modo_envio == "pre_producao" %}
+      <strong class="modo-pre-producao">Envio: pré-produção do S3CP · testes, não é entrega oficial</strong>
+      {% else %}
       <strong>Envio: {{ modo_envio }}</strong>
+      {% endif %}
       <span class="sub">{{ autor }}</span>
     </div>
   </header>
@@ -27,7 +31,11 @@
   <footer class="edia-rodape">
     <span>EDIA · Equipa de SNC-AP</span>
     <span class="espaco"></span>
+    {% if modo_envio == "pre_producao" %}
+    <span class="modo-pre-producao">Envio: pré-produção do S3CP · testes, não é entrega oficial</span>
+    {% else %}
     <span>Envio: {{ modo_envio }} · nada é enviado ao S3CP</span>
+    {% endif %}
   </footer>
 </body>
 </html>
