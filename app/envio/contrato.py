@@ -15,7 +15,7 @@ from dataclasses import dataclass
 
 from lxml import etree
 
-from app.core.modelos import ACEITE, ACEITE_COM_AVISOS, REJEITADO
+from app.core.modelos import ACEITE, ACEITE_COM_AVISOS, REJEITADO, RELATORIO_POR_LER
 
 NS_SOAP = "http://schemas.xmlsoap.org/soap/envelope/"
 NS_S3CP = "http://unileotempuri.org/"
@@ -29,21 +29,21 @@ SOAPACTION = {
     OPERACAO_CONSULTAR: f"{NS_S3CP}{OPERACAO_CONSULTAR}",
 }
 
-# Estado final que pede à pessoa que leia o relatório guardado (F5-T7). Os outros três são os do ficheiro
-# (`app/core/modelos.py`); este passa para lá com as constantes do envio (lote 3).
-RELATORIO_POR_LER = "RELATORIO_POR_LER"
-
 # Colunas do DataSet de `Obter_RelatorioDoFicheiroSubmetido` (WSDL l. 93–102).
 COLUNAS_DATASET = ("Resultado", "EstadoDoFicheiro", "NomeDoFicheiro", "Relatorio", "Mensagem")
 
 
 class ErroDoServico(Exception):
-    """O serviço respondeu e recusou: texto começado por "Erro" ou SOAP Fault (F5-T8, `ERRO_SUBMISSAO`)."""
+    """O serviço respondeu e recusou: texto começado por "Erro" ou SOAP Fault (F5-T8, `ERRO_SUBMISSAO`).
 
-    def __init__(self, mensagem: str, codigo: str | None = None):
+    `corpo`: bytes da resposta recebida, só nas consultas, nunca o pedido (E-191, I-125).
+    """
+
+    def __init__(self, mensagem: str, codigo: str | None = None, *, corpo: bytes | None = None):
         super().__init__(mensagem)
         self.mensagem = mensagem
         self.codigo = codigo
+        self.corpo = corpo
 
 
 class RespostaIlegivel(Exception):

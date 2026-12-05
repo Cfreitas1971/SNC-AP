@@ -161,6 +161,28 @@ def test_simulador_cenario_desconhecido_ou_atraso_negativo_recusado(tmp_path, va
         _cfg(tmp_path, **{variavel: valor})
 
 
+def test_feriados_por_omissao_nenhum_e_lista_lida_ordenada_sem_repetidos(tmp_path):
+    """F5-T14: SNCAP_FERIADOS, datas AAAA-MM-DD separadas por vírgulas (valores de teste, não feriados reais)."""
+    from datetime import date
+
+    assert _cfg(tmp_path).feriados == ()
+    config = _cfg(tmp_path, SNCAP_FERIADOS=" 2026-06-22, 2026-01-02,2026-06-22 ")
+    assert config.feriados == (date(2026, 1, 2), date(2026, 6, 22))
+
+
+@pytest.mark.parametrize(
+    "valor",
+    [
+        "2026-13-01", "22/06/2026", "2026-6-22", "2026-06-22,", "2026-06-22;2026-06-23",
+        # E-187: formatos ISO que o `date.fromisoformat` aceita e que não são AAAA-MM-DD
+        "20260622", "2026-W26-1", "2026W261", "2026W26",
+    ],
+)
+def test_feriados_invalidos_recusados(tmp_path, valor):
+    with pytest.raises(ConfiguracaoInvalida, match="SNCAP_FERIADOS"):
+        _cfg(tmp_path, SNCAP_FERIADOS=valor)
+
+
 def test_pagina_em_pre_producao_mostra_o_modo_e_nao_simulado(tmp_path):
     config = replace(config_temporaria(tmp_path), modo_envio="pre_producao", s3cp_endereco=ENDERECO_PPR)
     r = TestClient(criar_app(config)).get("/")

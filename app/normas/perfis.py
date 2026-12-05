@@ -50,6 +50,9 @@ class Perfil:
     periodos_obrigatorios: Mapping[str, frozenset[str]]
     periodos_facultativos: Mapping[str, frozenset[str]]
     dia_prazo: int
+    # Prazo ao fim de semana: prorroga-se para o dia útil seguinte (NT2017, resposta à P-35) ou só se assinala
+    # (NT2026, MEGA_PROMPT §8.7, P-36). Cálculo em `app/normas/prazos.py` (F5-T14).
+    prorroga_fim_de_semana: bool
     catalogo: str | None = None  # nome do catálogo de regras em `pasta`; None enquanto não existe (NT2026 até E4)
     formularios: str | None = None  # nome do ficheiro dos formulários de correção em `pasta`; None enquanto não existe
 
@@ -169,6 +172,7 @@ def _criar_perfis() -> dict[str, Perfil]:
             periodos_obrigatorios=obrig17,
             periodos_facultativos=facul17,
             dia_prazo=20,
+            prorroga_fim_de_semana=True,
             catalogo="regras.yaml",
             formularios="formularios.yaml",
         ),
@@ -184,6 +188,7 @@ def _criar_perfis() -> dict[str, Perfil]:
             periodos_obrigatorios=obrig26,
             periodos_facultativos=facul26,
             dia_prazo=15,
+            prorroga_fim_de_semana=False,
         ),
     }
 

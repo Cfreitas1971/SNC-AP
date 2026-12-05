@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block titulo %}Envio {{ envio.id }} · {{ envio.designacao }}{% endblock %}
+{% block conteudo %}
+<section class="cartao">
+  <h1>Envio {{ envio.id }}</h1>
+  <p class="sub mono">{{ envio.designacao }}</p>
+  {% if envio.modo == "pre_producao" %}
+  <p class="aviso modo-pre-producao">Modo deste envio: pré-produção do S3CP (testes, não é entrega oficial).</p>
+  {% else %}
+  <p class="aviso">Modo deste envio: {{ envio.modo }}. Nada foi enviado ao S3CP.</p>
+  {% endif %}
+  {% if auditoria_falhou %}
+  <p class="aviso">O envio ficou gravado, mas a sua linha de auditoria não se gravou: veja o registo (log) do servidor.</p>
+  {% endif %}
+  <p>Estado do envio: <strong>{{ envio.estado }}</strong>{% if envio.estado_s3cp %} · EstadoDoFicheiro (S3CP): {{ envio.estado_s3cp }}{% endif %}</p>
+  {% if envio.estado == falha_comunicacao %}
+  <p class="aviso">Resultado desconhecido: {{ aviso_falha }}.</p>
+  {% elif envio.estado == erro_submissao %}
+  <p class="aviso">O S3CP recusou a submissão: não há identificador nem relatório.</p>
+  {% elif envio.estado == relatorio_por_ler %}
+  <p class="aviso">O S3CP devolveu um relatório que a aplicação não classifica{% if relatorio and relatorio.motivo %} ({{ relatorio.motivo }}){% endif %}: leia o relatório guardado, abaixo.</p>
+  {% endif %}
+  {% if envio.mensagem %}<p>Mensagem: {{ envio.mensagem }}</p>{% endif %}
+  {% if pode_verificar %}
+  <p class="sub">Consultas ao S3CP: {{ envio.n_consultas }}{% if envio.ultima_consulta_em %} · a última em {{ envio.ultima_consulta_em | data_local }}{% endif %} · a próxima {% if envio.proxima_consulta_em %}em {{ envio.proxima_consulta_em | data_local }}{% else %}na próxima passagem da consulta em segundo plano{% endif %}. Consultar não volta a enviar o ficheiro.</p>
+  <form method="post" action="/envios/{{ envio.id }}/verificar">
+    <button type="submit" class="ligeiro">Verificar agora</button>
+  </form>
+  {% else %}
+  <p class="sub">Consultas ao S3CP: {{ envio.n_consultas }}{% if envio.ultima_consulta_em %} · a última em {{ envio.ultima_consulta_em | data_local }}{% endif %}.{% if outro_modo %} {{ motivo_sem_consulta }}{% endif %}</p>
+  {% endif %}
+  <p><a href="/ficheiros/{{ ficheiro.id }}">Ver o ficheiro</a> · <a href="/envio">Ver a fila de envio</a></p>
+</section>
+
+<section class="cartao">
+  <h2>Parâmetros enviados</h2>
+  <div class="tabela-envolve">
+    <table class="tabela">
+      <tbody>
+        <tr><th>Data</th><td>{{ envio.criado_em | data_local }}</td></tr>
+        <tr><th>Autor</th><td>{{ envio.autor }}</td></tr>
+        <tr><th>Versão</th><td>{{ versao.numero }} ({{ versao.origem }})</td></tr>
+        <tr><th>SHA-256</th><td class="mono">{{ envio.sha256 }}</td></tr>
+        <tr><th>Tamanho</th><td>{{ envio.tamanho }} bytes</td></tr>
+        <tr><th>Parâmetros</th><td class="mono">Ano {{ envio.ano }} · TipoFicheiro {{ envio.tipo_ficheiro }} · Periodo {{ envio.periodo }} · DesignacaoFicheiro {{ envio.designacao }}</td></tr>
+        <tr><th>Identificador</th><td class="mono">{{ envio.identificador or "" }}</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+{% if relatorio %}
+<section class="cartao">
+  <h2>Relatório do S3CP</h2>
+  <p class="sub">{% if relatorio.data_de_validacao %}DataDeValidacao: {{ relatorio.data_de_validacao }} · {% endif %}{{ registos | length }} registos. As regras identificam-se pelo NumeroDaRegra; a ligação abre a regra no catálogo da aplicação quando o código lá existe.</p>
+  {% if registos %}
+  <div class="tabela-envolve">
+    <table class="tabela">
+      <thead><tr><th>Tipo</th><th>NumeroDaRegra</th><th>Mensagem</th><th>ReferenteAosIDs</th></tr></thead>
+      <tbody>
+        {% for l in registos %}
+        <tr>
+          <td>{{ l.registo.tipo }}</td>
+          <td class="mono">{% if l.ligacao %}<a href="{{ l.ligacao }}">{{ l.registo.numero_da_regra }}</a>{% else %}{{ l.registo.numero_da_regra }}{% endif %}</td>
+          <td>{{ l.registo.mensagem }}</td>
+          <td class="mono">{{ l.registo.referente_aos_ids | join(", ") }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+  <details>
+    <summary>Relatório XML guardado</summary>
+    <pre class="mono">{{ envio.relatorio_xml }}</pre>
+  </details>
+</section>
+{% endif %}
+{% endblock %}

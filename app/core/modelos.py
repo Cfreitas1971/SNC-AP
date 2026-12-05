@@ -37,8 +37,27 @@ VALIDADO_PARA_TDC = "VALIDADO_PARA_TDC"
 # Estados que a validação dá (F2-T4); a revalidação a pedido só se faz neles (F2-T8; E-100). As fases que criam os
 # outros estados decidem se a alargam, com teste.
 ESTADOS_DE_VALIDACAO = frozenset({RECEBIDO, COM_ERROS, COM_AVISOS, VALIDO})
-# A revalidação a pedido também se faz em `CORRIGIDO`: versão de correção gravada e ainda não revalidada (F4a-T7).
-ESTADOS_REVALIDAVEIS = ESTADOS_DE_VALIDACAO | {CORRIGIDO}
+# A revalidação a pedido também se faz em `CORRIGIDO`: versão de correção gravada e ainda não revalidada (F4a-T7);
+# e em `PRONTO` e `VALIDADO_PARA_TDC`: revalidar dá o estado da validação e tira o da preparação (F5-T12). Os estados
+# do envio do ficheiro (só em produção, lote 8 da Fase 5) não se revalidam.
+ESTADOS_REVALIDAVEIS = ESTADOS_DE_VALIDACAO | {CORRIGIDO, PRONTO, VALIDADO_PARA_TDC}
+
+# Estados de cada envio (tabela `envio`, F5-T5): os nomes que coincidem com os do ficheiro são as mesmas constantes.
+A_SUBMETER = "A_SUBMETER"
+ERRO_SUBMISSAO = "ERRO_SUBMISSAO"
+FALHA_COMUNICACAO = "FALHA_COMUNICACAO"
+RELATORIO_POR_LER = "RELATORIO_POR_LER"
+ESTADOS_ENVIO = (
+    A_SUBMETER,
+    ENVIADO,
+    EM_VALIDACAO_S3CP,
+    ACEITE,
+    ACEITE_COM_AVISOS,
+    REJEITADO,
+    ERRO_SUBMISSAO,
+    FALHA_COMUNICACAO,
+    RELATORIO_POR_LER,
+)
 
 
 def agora() -> datetime:
@@ -175,6 +194,52 @@ class Auditoria(Base):
     ficheiro_id: Mapped[int | None] = mapped_column(ForeignKey("ficheiro.id"), nullable=True)
     versao_id: Mapped[int | None] = mapped_column(ForeignKey("versao.id"), nullable=True)
     detalhe: Mapped[str] = mapped_column(Text)
+
+
+class Preparacao(Base):
+    """Cada passagem de uma versão a `PRONTO` (cópia para `validados`) ou a `VALIDADO_PARA_TDC` (T5.7; F5-T6). A versão
+    pronta de um ficheiro `PRONTO` é a da última linha do ficheiro."""
+
+    __tablename__ = "preparacao"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    ficheiro_id: Mapped[int] = mapped_column(ForeignKey("ficheiro.id"))
+    versao_id: Mapped[int] = mapped_column(ForeignKey("versao.id"))
+    sha256: Mapped[str] = mapped_column(String(64))
+    # relativo à pasta `validados`; nulo nos períodos 013 e 014, que não se copiam (VALIDADO_PARA_TDC)
+    destino: Mapped[str | None] = mapped_column(String(400), nullable=True)
+    sha256_substituido: Mapped[str | None] = mapped_column(String(64), nullable=True)  # o do ficheiro que lá estava
+    autor: Mapped[str] = mapped_column(String(100))
+    data_hora: Mapped[datetime] = mapped_column(DataHoraUTC(), default=agora)
+
+
+class Envio(Base):
+    """Cada submissão ao S3CP, num modo (F5-T5; `docs/planos/F5_plano.md` 5.3). Os parâmetros enviados ficam
+    guardados; nunca a senha nem o envelope do pedido."""
+
+    __tablename__ = "envio"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    ficheiro_id: Mapped[int] = mapped_column(ForeignKey("ficheiro.id"))
+    versao_id: Mapped[int] = mapped_column(ForeignKey("versao.id"))
+    modo: Mapped[str] = mapped_column(String(20))  # simulado | pre_producao
+    autor: Mapped[str] = mapped_column(String(100))
+    criado_em: Mapped[datetime] = mapped_column(DataHoraUTC(), default=agora)
+    ano: Mapped[int] = mapped_column(Integer)
+    tipo_ficheiro: Mapped[str] = mapped_column(String(5))
+    periodo: Mapped[str] = mapped_column(String(3))
+    designacao: Mapped[str] = mapped_column(String(64))
+    sha256: Mapped[str] = mapped_column(String(64))
+    tamanho: Mapped[int] = mapped_column(Integer)
+    estado: Mapped[str] = mapped_column(String(20))  # um de ESTADOS_ENVIO
+    identificador: Mapped[str | None] = mapped_column(Text, nullable=True)
+    mensagem: Mapped[str | None] = mapped_column(Text, nullable=True)
+    estado_s3cp: Mapped[str | None] = mapped_column(Text, nullable=True)  # último `EstadoDoFicheiro`, tal qual
+    n_consultas: Mapped[int] = mapped_column(Integer, default=0)
+    ultima_consulta_em: Mapped[datetime | None] = mapped_column(DataHoraUTC(), nullable=True)
+    proxima_consulta_em: Mapped[datetime | None] = mapped_column(DataHoraUTC(), nullable=True)
+    relatorio_xml: Mapped[str | None] = mapped_column(Text, nullable=True)
+    resposta_bruta: Mapped[str | None] = mapped_column(Text, nullable=True)
 
 
 def criar_motor(caminho: Path) -> Engine:

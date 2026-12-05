@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+{% block titulo %}Confirmar o envio de {{ c.nome }}{% endblock %}
+{% block conteudo %}
+<section class="cartao">
+  <h1>Confirmar o envio</h1>
+  {% if c.modo == "pre_producao" %}
+  <p class="aviso modo-pre-producao"><strong>Modo de envio: pré-produção do S3CP.</strong> Testes: não é entrega oficial.</p>
+  {% else %}
+  <p class="aviso"><strong>Modo de envio: {{ c.modo }}.</strong> Nada é enviado ao S3CP.</p>
+  {% endif %}
+  <div class="tabela-envolve">
+    <table class="tabela">
+      <tbody>
+        <tr><th>Ficheiro</th><td class="mono">{{ c.nome }}</td></tr>
+        <tr><th>Tipo</th><td>{{ c.tipo }}</td></tr>
+        <tr><th>Ano</th><td>{{ c.ano }}</td></tr>
+        <tr><th>Período</th><td>{{ c.rotulo_periodo }}</td></tr>
+        <tr><th>Versão</th><td>{{ c.versao_numero }} ({{ c.versao_origem }})</td></tr>
+        <tr><th>SHA-256</th><td class="mono">{{ c.sha256 }}</td></tr>
+        <tr><th>Tamanho</th><td>{{ c.tamanho }} bytes</td></tr>
+        <tr><th>Parâmetros do envio</th><td class="mono">Ano {{ c.parametros.ano }} · TipoFicheiro {{ c.parametros.tipo }} · Periodo {{ c.parametros.periodo }} · DesignacaoFicheiro {{ c.parametros.designacao }}</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="cartao">
+  <h2>Validação</h2>
+  <p>Estado do ficheiro: <span class="selo-estado {{ classe_selo(c.estado, 'neutro') }}"><i></i>{{ c.estado }}</span></p>
+  <p>Erros: {{ c.n_erros }} · avisos: {{ c.n_avisos }} · regras não verificadas pela aplicação: {{ c.n_nao_verificadas }}. <a href="/ficheiros/{{ c.ficheiro_id }}">Ver o relatório</a></p>
+</section>
+
+<section class="cartao">
+  <h2>Alterações desta versão</h2>
+  {% if c.versao_origem == "SAP" %}
+  <p>Nenhuma: envia-se o original do SAP byte a byte.</p>
+  {% elif c.alteracoes %}
+  <div class="tabela-envolve">
+    <table class="tabela">
+      <thead><tr><th>Campo</th><th class="num">Antes</th><th class="num">Depois</th><th>Tipo</th><th>Autor</th><th>Justificação</th></tr></thead>
+      <tbody>
+        {% for a in c.alteracoes %}
+        <tr>
+          <td class="mono">{{ a.campo }}</td>
+          <td class="num mono">{{ a.valor_anterior }}</td>
+          <td class="num mono">{{ a.valor_novo }}</td>
+          <td>{{ a.tipo }}</td>
+          <td>{{ a.autor }}</td>
+          <td>{{ a.justificacao }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p>Versão de origem {{ c.versao_origem }}, sem alterações registadas.</p>
+  {% endif %}
+</section>
+
+<section class="cartao">
+  <h2>Prazo</h2>
+  {% if c.prazo.data %}
+  <p>{{ c.prazo.data.strftime("%d/%m/%Y") }}{% if c.prazo.data != c.prazo.data_original %} (dia original: {{ c.prazo.data_original.strftime("%d/%m/%Y") }}){% endif %}</p>
+  {% if c.prazo.motivo %}<p class="sub">{{ c.prazo.motivo }}</p>{% endif %}
+  {% for a in c.prazo.assinalado %}<p class="sub">{{ a }}</p>{% endfor %}
+  {% if c.prazo.marca_feriados %}<p class="sub">{{ c.prazo.marca_feriados }}</p>{% endif %}
+  {% if c.fora_de_prazo %}<p class="aviso">{{ c.aviso_fora_de_prazo }}</p>{% endif %}
+  {% else %}
+  <p class="sub">{{ c.prazo.sem_prazo }}</p>
+  {% endif %}
+</section>
+
+<section class="cartao">
+  <h2>Dependências</h2>
+  {% if c.dependencias %}
+  <div class="aviso">
+    <strong>Dependências sem envio aceite (aviso; não impede o envio):</strong>
+    <ul>{% for d in c.dependencias %}<li>{{ d }}</li>{% endfor %}</ul>
+  </div>
+  {% else %}
+  <p>Todas as dependências deste ficheiro têm um envio aceite no modo {{ c.modo }}, ou não tem dependências.</p>
+  {% endif %}
+  <p class="sub">{{ c.nota }}</p>
+</section>
+
+<section class="cartao">
+  <h2>Tentativas anteriores deste ficheiro</h2>
+  {% if c.tentativas %}
+  <div class="tabela-envolve">
+    <table class="tabela">
+      <thead><tr><th class="num">Envio</th><th>Data</th><th>Modo</th><th class="num">Versão</th><th>Estado</th><th>Identificador ou mensagem</th></tr></thead>
+      <tbody>
+        {% for t in c.tentativas %}
+        <tr>
+          <td class="num"><a href="/envios/{{ t.id }}">{{ t.id }}</a></td>
+          <td>{{ t.criado_em | data_local }}</td>
+          <td>{{ t.modo }}</td>
+          <td class="num">{{ t.versao_numero }}</td>
+          <td>{{ t.estado }}</td>
+          <td>
+            {% if t.identificador %}<span class="mono">{{ t.identificador }}</span>{% endif %}
+            {% if t.mensagem %}{{ t.mensagem }}{% endif %}
+            {% if t.estado == "FALHA_COMUNICACAO" %}<br><span class="erro">Resultado desconhecido: {{ c.aviso_falha }}.</span>{% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p>Nenhuma.</p>
+  {% endif %}
+</section>
+
+<section class="cartao">
+  <h2>Enviar</h2>
+  <form method="post" action="/ficheiros/{{ c.ficheiro_id }}/enviar">
+    <input type="hidden" name="versao_id" value="{{ c.versao_id }}">
+    <input type="hidden" name="sha256" value="{{ c.sha256 }}">
+    <input type="hidden" name="ultima_tentativa" value="{{ c.ultima_tentativa }}">
+    <p><label><input type="checkbox" name="confirmo" value="sim" required> Confirmo o envio de {{ c.nome }}, versão {{ c.versao_numero }}, no modo {{ c.modo }}.</label></p>
+    <button type="submit">Enviar{% if c.modo == "pre_producao" %} à pré-produção do S3CP{% else %} ({{ c.modo }}){% endif %}</button>
+  </form>
+  <p class="sub">Um ficheiro por confirmação. Não há reenvio automático: se o envio falhar, volta a esta página.</p>
+  <p><a href="/envio">Cancelar e voltar à fila</a></p>
+</section>
+{% endblock %}

@@ -4,6 +4,7 @@ from __future__ import annotations
 import dataclasses
 import hashlib
 import importlib.util
+import os
 import re
 import sys
 import threading
@@ -324,7 +325,141 @@ def test_j_falha_se_o_original_mudou(tmp_path):
     assert not (destino / "nt2017").exists()  # não deixa ficheiros a meio
 
 
-# (k) e (l) ---------------------------------------------------------------------------------
+# (n) troca das pastas geradas que o Windows recusa (E-190) ---------------------------------
+
+class _OsQueRecusa:
+    """O `os` do script com um `replace` que levanta `PermissionError` (a recusa do Windows quando outro programa,
+    como o antivírus, tem a pasta aberta) nas primeiras `vezes` chamadas que `recusar(origem, destino)` escolhe; as
+    outras, e o resto do `os`, são as verdadeiras."""
+
+    def __init__(self, recusar, vezes=None):
+        self.recusar = recusar
+        self.vezes = vezes  # None: recusa sempre
+        self.recusadas: list[tuple[Path, Path]] = []
+
+    def __getattr__(self, nome):
+        return getattr(os, nome)
+
+    def replace(self, origem, destino):
+        origem, destino = Path(origem), Path(destino)
+        if self.recusar(origem, destino) and (self.vezes is None or len(self.recusadas) < self.vezes):
+            self.recusadas.append((origem, destino))
+            raise PermissionError(13, "Acesso negado (teste)")
+        os.replace(origem, destino)
+
+
+def _gerar_com_marca(normas: Path, perfil: str, sub: str) -> Path:
+    """Gera em `normas` e põe na pasta `<perfil>/<sub>` um ficheiro que só a pasta antiga tem."""
+    SCRIPT.gerar(DADOS, normas)
+    marca = normas / PERFIS[perfil].pasta.name / sub / "marca_antiga.txt"
+    marca.write_bytes(b"antiga")
+    return marca
+
+
+def _caminhos(tmp_path: Path, perfil: str, sub: str) -> tuple[Path, Path, Path, Path]:
+    """(normas, nova, alvo, reserva) da troca de `<perfil>/<sub>`."""
+    pasta = PERFIS[perfil].pasta.name
+    normas = tmp_path / "normas"
+    return (
+        normas,
+        tmp_path / "normas.gerar_tmp" / pasta / sub,
+        normas / pasta / sub,
+        tmp_path / "normas.gerar_antigo" / pasta / sub,
+    )
+
+
+def _sem_restos(tmp_path: Path) -> bool:
+    return sorted(p.name for p in tmp_path.iterdir()) == ["normas"]
+
+
+@pytest.mark.parametrize("perfil, sub", [("NT2017", "xsd_trabalho"), ("NT2026", "tabelas")])
+def test_n_troca_recusada_repoe_a_pasta_antiga(tmp_path, monkeypatch, perfil, sub):
+    monkeypatch.setattr(SCRIPT, "PAUSA_S", 0)
+    normas, nova, alvo, reserva = _caminhos(tmp_path, perfil, sub)
+    marca = _gerar_com_marca(normas, perfil, sub)
+    antes = _hashes_pasta(normas)
+    falso = _OsQueRecusa(lambda o, d: (o, d) == (nova, alvo))
+    monkeypatch.setattr(SCRIPT, "os", falso)
+    with pytest.raises(SCRIPT.ErroGeracao) as erro:
+        SCRIPT.gerar(DADOS, normas)
+    assert falso.recusadas == [(nova, alvo)] * SCRIPT.TENTATIVAS
+    mensagem = str(erro.value)
+    assert str(alvo) in mensagem and "a pasta antiga foi reposta" in mensagem
+    assert _hashes_pasta(normas) == antes  # a marca continua lá; os perfis trocados antes têm os mesmos bytes
+    assert _sem_restos(tmp_path)
+
+    monkeypatch.setattr(SCRIPT, "os", os)
+    SCRIPT.gerar(DADOS, normas)
+    assert not marca.exists()
+    assert _gerados(normas) == _gerados(NORMAS)
+    assert _sem_restos(tmp_path)
+
+
+def test_n_troca_e_reposicao_recusadas_deixam_a_reserva_e_dizem_onde(tmp_path, monkeypatch):
+    monkeypatch.setattr(SCRIPT, "PAUSA_S", 0)
+    normas, nova, alvo, reserva = _caminhos(tmp_path, "NT2017", "tabelas")
+    _gerar_com_marca(normas, "NT2017", "tabelas")
+    antigos = _hashes_pasta(alvo)
+    falso = _OsQueRecusa(lambda o, d: d == alvo)  # recusa a troca e a reposição
+    monkeypatch.setattr(SCRIPT, "os", falso)
+    with pytest.raises(SCRIPT.ErroGeracao) as erro:
+        SCRIPT.gerar(DADOS, normas)
+    assert len(falso.recusadas) == 2 * SCRIPT.TENTATIVAS
+    assert str(reserva) in str(erro.value)
+    assert not alvo.exists()
+    assert _hashes_pasta(reserva) == antigos  # a cópia antiga não se perdeu, e a marca está nela
+
+    monkeypatch.setattr(SCRIPT, "os", os)
+    SCRIPT.gerar(DADOS, normas)
+    assert _gerados(normas) == _gerados(NORMAS)
+    assert _sem_restos(tmp_path)  # a reserva da execução anterior foi apagada no início
+
+
+def test_n_troca_recusada_sem_pasta_antiga_nao_deixa_restos(tmp_path, monkeypatch):
+    monkeypatch.setattr(SCRIPT, "PAUSA_S", 0)
+    normas, nova, alvo, reserva = _caminhos(tmp_path, "NT2017", "xsd_trabalho")
+    falso = _OsQueRecusa(lambda o, d: (o, d) == (nova, alvo))
+    monkeypatch.setattr(SCRIPT, "os", falso)
+    with pytest.raises(SCRIPT.ErroGeracao) as erro:
+        SCRIPT.gerar(DADOS, normas)
+    mensagem = str(erro.value)
+    assert str(alvo) in mensagem and "Não foi possível criar" in mensagem
+    assert len(falso.recusadas) == SCRIPT.TENTATIVAS
+    assert not alvo.exists()
+    assert _sem_restos(tmp_path)
+
+
+@pytest.mark.parametrize("caso", ["troca", "reserva", "correcoes"])
+def test_n_recusa_passageira_tenta_de_novo_e_gera(tmp_path, monkeypatch, caso):
+    monkeypatch.setattr(SCRIPT, "PAUSA_S", 0)
+    normas, nova, alvo, reserva = _caminhos(tmp_path, "NT2017", "xsd_trabalho")
+    marca = _gerar_com_marca(normas, "NT2017", "xsd_trabalho")
+    recusar = {
+        "troca": lambda o, d: (o, d) == (nova, alvo),
+        "reserva": lambda o, d: (o, d) == (alvo, reserva),
+        "correcoes": lambda o, d: d == normas / "CORRECOES.md",
+    }[caso]
+    falso = _OsQueRecusa(recusar, vezes=3)
+    monkeypatch.setattr(SCRIPT, "os", falso)
+    SCRIPT.gerar(DADOS, normas)
+    assert len(falso.recusadas) == 3
+    assert not marca.exists()
+    assert _gerados(normas) == _gerados(NORMAS)
+    assert _sem_restos(tmp_path)
+
+
+def test_n_reserva_de_execucao_anterior_apaga_se_no_inicio(tmp_path, monkeypatch):
+    monkeypatch.setattr(SCRIPT, "PAUSA_S", 0)
+    normas, nova, alvo, reserva = _caminhos(tmp_path, "NT2017", "tabelas")
+    SCRIPT.gerar(DADOS, normas)
+    reserva.mkdir(parents=True)
+    (reserva / "resto.txt").write_bytes(b"resto")
+    SCRIPT.gerar(DADOS, normas)
+    assert _gerados(normas) == _gerados(NORMAS)
+    assert _sem_restos(tmp_path)
+
+
+# (k) e (l)---------------------------------------------------------------------------------
 
 _PADRAO_REPORTE = re.compile(r"\d{9}\d{4}\d{3}[A-Z](" + "|".join(TIPOS) + r")\.(xml|XML)")
 def _esquema(codigo: str, tipo: str) -> etree.XMLSchema:

@@ -2,6 +2,8 @@
 
 Base e pastas temporárias (`config_temporaria`); o DTAS sintético entra por `ler_entrada`."""
 import hashlib
+import os
+import pathlib
 from datetime import timedelta, timezone
 from decimal import Decimal
 
@@ -19,6 +21,7 @@ from app.core.modelos import (
 )
 from app.correcao import gravacao
 from app.correcao.gravacao import Recusa, Vista
+from app.rececao import leitura
 from app.rececao.leitura import ErroRevalidacao, ler_entrada, revalidar
 from conftest import SINTETICOS, config_temporaria, impressoes, nova_base
 
@@ -195,6 +198,164 @@ def test_partida_desatualizada_por_outro_processo_nao_deixa_nada_no_arquivo(amb,
     assert chamadas and "mudou entretanto" in r.motivo
     depois = amb.instantaneo()
     assert depois == {**antes, "versoes": antes["versoes"] + [(2, "SAP", "f" * 64)]}  # incluindo o arquivo
+
+
+# 19b (E-178, P-56) arquivado que não confere ----------------------------------------------------------------
+
+ESTRAGADO = b"<estragado/>"
+
+
+class _OsQueEstraga:
+    """O `os` de app.rececao.leitura com um `replace` que faz a troca verdadeira e depois escreve outros bytes no
+    destino (um arquivado que já não tem os bytes gravados); o `remove` é o verdadeiro, registado em `apagados`. O
+    resto é o `os` verdadeiro."""
+
+    def __init__(self, conteudo: bytes):
+        self.conteudo = conteudo
+        self.destinos: list[pathlib.Path] = []
+        self.apagados: list[pathlib.Path] = []
+
+    def __getattr__(self, nome):
+        return getattr(os, nome)
+
+    def replace(self, origem, destino):
+        os.replace(origem, destino)
+        self.destinos.append(pathlib.Path(destino))
+        pathlib.Path(destino).write_bytes(self.conteudo)
+
+    def remove(self, caminho):
+        self.apagados.append(pathlib.Path(caminho))
+        os.remove(caminho)
+
+
+def test_correcao_cujo_arquivado_nao_confere_e_recusada_apagada_e_registada(amb, monkeypatch):
+    antes = amb.instantaneo()
+    falso = _OsQueEstraga(ESTRAGADO)
+    monkeypatch.setattr(leitura, "os", falso)
+    r = _recusada(amb.gravar({A_111: "10.00"}), 409)
+    assert len(falso.destinos) == 1 and falso.apagados == falso.destinos
+    assert not falso.destinos[0].exists()
+    assert "O ficheiro arquivado não confere com o SHA-256 lido" in r.motivo and str(falso.destinos[0]) in r.motivo
+    assert "A cópia errada foi apagada do arquivo" in r.motivo
+    assert r.motivo.endswith("Nenhuma versão foi gravada.")
+    assert amb.instantaneo() == {**antes, "auditoria": antes["auditoria"] + ["arquivo_nao_confere"]}
+    with amb.fabrica() as sessao:
+        linha = sessao.scalars(select(Auditoria).where(Auditoria.acao == "arquivo_nao_confere")).one()
+        assert linha.ficheiro_id == amb.id and linha.autor == "ana"
+        assert NOME in linha.detalhe and "apagada do arquivo" in linha.detalhe
+
+    # A tentativa seguinte, sem a falha, grava.
+    monkeypatch.setattr(leitura, "os", os)
+    assert amb.gravar({A_111: "10.00"}).gravado
+    with amb.fabrica() as sessao:
+        v2 = sessao.scalars(select(Versao).where(Versao.numero == 2)).one()
+        caminho = amb.config.pasta_arquivo / v2.caminho_arquivo
+        assert hashlib.sha256(caminho.read_bytes()).hexdigest() == v2.sha256
+
+
+# 19c (E-180, E-189) falhas do arquivo que não são «não confere» -----------------------------------------------
+
+OUTRO = b"<outro/>"
+
+
+class _OsQueFalha:
+    """O `os` de app.rececao.leitura com um `replace` que regista o destino e falha sem fazer nada; o resto é o
+    verdadeiro."""
+
+    def __init__(self):
+        self.destinos: list[pathlib.Path] = []
+
+    def __getattr__(self, nome):
+        return getattr(os, nome)
+
+    def replace(self, origem, destino):
+        self.destinos.append(pathlib.Path(destino))
+        raise PermissionError(13, "ficheiro aberto noutro programa (teste)")
+
+
+class _OsQueTranca:
+    """O `os` de app.rececao.leitura com um `replace` que faz a troca verdadeira e depois tranca o destino (como outro
+    programa com o ficheiro aberto): a releitura em `arquivar` levanta `OSError`. O `remove` é o verdadeiro, registado
+    em `apagados`. `soltar()` tira o bloqueio; chama-se sempre num `finally`. Só Windows, como o projeto."""
+
+    def __init__(self):
+        self.destinos: list[pathlib.Path] = []
+        self.apagados: list[pathlib.Path] = []
+        self._fd = None
+        self._tamanho = 0
+
+    def __getattr__(self, nome):
+        return getattr(os, nome)
+
+    def replace(self, origem, destino):
+        import msvcrt
+
+        os.replace(origem, destino)
+        self.destinos.append(pathlib.Path(destino))
+        self._fd = os.open(destino, os.O_RDWR | os.O_BINARY)
+        self._tamanho = max(1, os.fstat(self._fd).st_size)
+        msvcrt.locking(self._fd, msvcrt.LK_NBLCK, self._tamanho)
+
+    def remove(self, caminho):
+        self.apagados.append(pathlib.Path(caminho))
+        os.remove(caminho)
+
+    def soltar(self):
+        import msvcrt
+
+        if self._fd is not None:
+            os.lseek(self._fd, 0, os.SEEK_SET)
+            msvcrt.locking(self._fd, msvcrt.LK_UNLCK, self._tamanho)
+            os.close(self._fd)
+            self._fd = None
+
+
+def test_falha_ao_gravar_no_arquivo_e_recusada_e_nada_muda(amb, monkeypatch):
+    antes = amb.instantaneo()
+    falso = _OsQueFalha()
+    monkeypatch.setattr(leitura, "os", falso)
+    r = _recusada(amb.gravar({A_111: "10.00"}), 409)
+    assert len(falso.destinos) == 1
+    assert r.motivo == "Não foi possível gravar no arquivo. Nada foi gravado."
+    assert amb.instantaneo() == antes  # o `instantaneo` só conta ficheiros: as pastas vazias do `mkdir` não contam
+
+
+def test_destino_do_arquivo_com_outro_conteudo_e_recusado_e_nao_se_sobrescreve(amb, monkeypatch):
+    falso = _OsQueFalha()
+    monkeypatch.setattr(leitura, "os", falso)
+    _recusada(amb.gravar({A_111: "10.00"}), 409)
+    assert len(falso.destinos) == 1
+    destino = falso.destinos[0]  # o caminho tem o SHA-256 dos bytes gerados
+
+    monkeypatch.setattr(leitura, "os", os)
+    destino.write_bytes(OUTRO)  # a pasta já existe: o `mkdir` de `arquivar` corre antes do `replace`
+    antes = amb.instantaneo()
+    r = _recusada(amb.gravar({A_111: "10.00"}), 409)
+    assert r.motivo == (
+        f"O destino do arquivo já existe com conteúdo diferente e não é sobrescrito: {destino} Nada foi gravado."
+    )
+    assert destino.read_bytes() == OUTRO
+    assert amb.instantaneo() == antes
+
+
+def test_arquivado_que_nao_se_rele_e_recusado_sem_remocao_e_fica_no_arquivo(amb, monkeypatch):
+    """E178-T1 (assumida, à espera de aprovação): a releitura que levanta `OSError` sai pelo `except OSError` de
+    `gravar`, sem remoção; o destino fica no arquivo. Se a pessoa decidir o contrário, este teste muda."""
+    antes = amb.instantaneo()
+    falso = _OsQueTranca()
+    monkeypatch.setattr(leitura, "os", falso)
+    try:
+        r = _recusada(amb.gravar({A_111: "10.00"}), 409)
+    finally:
+        falso.soltar()
+    assert len(falso.destinos) == 1
+    destino = falso.destinos[0]
+    assert falso.apagados == []
+    assert r.motivo == "Não foi possível gravar no arquivo. Nada foi gravado."
+    assert destino.exists()
+    assert hashlib.sha256(destino.read_bytes()).hexdigest() == destino.parent.name  # a pasta tem o SHA-256 (F1-D3)
+    relativo = destino.relative_to(amb.config.pasta_arquivo).as_posix()
+    assert amb.instantaneo() == {**antes, "arquivo": sorted(antes["arquivo"] + [(relativo, destino.parent.name)])}
 
 
 # 20 ---------------------------------------------------------------------------------------------------------
@@ -530,8 +691,8 @@ def test_revalidar_aceita_corrigido_e_os_estados_da_validacao(amb, estado):
 
 @pytest.mark.parametrize(
     "estado",
-    ["CONVERTIDO", "PRONTO", "ENVIADO", "EM_VALIDACAO_S3CP", "ACEITE", "ACEITE_COM_AVISOS", "REJEITADO",
-     "VALIDADO_PARA_TDC"],
+    # PRONTO e VALIDADO_PARA_TDC revalidam-se desde a F5-T12 (tests/test_envio_validados.py, testes 24 e 25)
+    ["CONVERTIDO", "ENVIADO", "EM_VALIDACAO_S3CP", "ACEITE", "ACEITE_COM_AVISOS", "REJEITADO"],
 )
 def test_revalidar_continua_a_recusar_os_outros_estados(amb, estado):
     amb.pôr_estado(estado)
@@ -542,10 +703,12 @@ def test_revalidar_continua_a_recusar_os_outros_estados(amb, estado):
     assert amb.instantaneo() == antes
 
 
-def test_a_mensagem_da_guarda_lista_os_cinco_estados_pela_ordem_do_ciclo_de_vida():
+def test_a_mensagem_da_guarda_lista_os_estados_pela_ordem_do_ciclo_de_vida():
     from app.rececao.leitura import ESTADOS_ORDENADOS
 
-    assert ESTADOS_ORDENADOS == ("RECEBIDO", "COM_ERROS", "COM_AVISOS", "VALIDO", "CORRIGIDO")
+    assert ESTADOS_ORDENADOS == (
+        "RECEBIDO", "COM_ERROS", "COM_AVISOS", "VALIDO", "CORRIGIDO", "PRONTO", "VALIDADO_PARA_TDC"
+    )
 
 
 # 50b (lote 2): o DDORC ----------------------------------------------------------------------------------------

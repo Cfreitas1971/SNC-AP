@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% macro mostrar_prazo(prazo, fora) %}
+{% if prazo.data %}
+{{ prazo.data.strftime("%d/%m/%Y") }}
+{% if prazo.motivo %}<br><span class="sub">{{ prazo.motivo }}</span>{% endif %}
+{% for a in prazo.assinalado %}<br><span class="sub">{{ a }}</span>{% endfor %}
+{% if prazo.marca_feriados %}<br><span class="sub">{{ prazo.marca_feriados }}</span>{% endif %}
+{% if fora %}<br><span class="erro">fora do prazo</span>{% endif %}
+{% else %}
+<span class="sub">{{ prazo.sem_prazo }}</span>
+{% endif %}
+{% endmacro %}
+{% block titulo %}Envio ao S3CP{% endblock %}
+{% block conteudo %}
+<section class="cartao">
+  <h1>Envio ao S3CP</h1>
+  {% if vista.modo == "pre_producao" %}
+  <p class="aviso modo-pre-producao">Modo de envio: pré-produção do S3CP (testes, não é entrega oficial).</p>
+  {% else %}
+  <p class="aviso">Modo de envio: {{ vista.modo }}. Nada é enviado ao S3CP.</p>
+  {% endif %}
+  <p class="sub">A fila tem os ficheiros PRONTO cuja cópia em validados confere com a versão preparada, por ano e período e por uma ordem em que cada tipo vem depois daqueles de que depende (Tabela 2 dos requisitos); os trimestrais ficam junto do último mês do trimestre. Cada envio é um ficheiro, com confirmação. Os períodos 013 e 014 não se enviam por webservice.</p>
+  <p class="sub">{{ vista.nota }}</p>
+</section>
+
+<section class="cartao">
+  <h2>Fila</h2>
+  {% if vista.grupos %}
+  {% for g in vista.grupos %}
+  <h3>{{ g.titulo }}</h3>
+  <div class="tabela-envolve">
+    <table class="tabela">
+      <thead>
+        <tr><th>Tipo</th><th>Período</th><th>Ficheiro</th><th class="num">Versão</th><th>Prazo</th><th>Dependências</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for e in g.entradas %}
+        <tr>
+          <td>{{ e.tipo }}</td>
+          <td>{{ e.rotulo_periodo }}</td>
+          <td class="mono"><a href="/ficheiros/{{ e.ficheiro_id }}">{{ e.nome }}</a></td>
+          <td class="num">{{ e.versao_numero }} ({{ e.versao_origem }})</td>
+          <td>{{ mostrar_prazo(e.prazo, e.fora_de_prazo) }}</td>
+          <td>{% for d in e.dependencias %}<span class="sub">{{ d }}</span><br>{% else %}—{% endfor %}</td>
+          <td>
+            {% if e.em_curso %}
+            <a href="/envios/{{ e.em_curso.id }}">envio {{ e.em_curso.id }}</a> em curso ({{ e.em_curso.estado }})
+            {% else %}
+            <a href="/ficheiros/{{ e.ficheiro_id }}/enviar">Enviar…</a>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endfor %}
+  {% else %}
+  <p class="sub">Não há ficheiros na fila. Um ficheiro entra na fila quando se prepara para envio no seu relatório.</p>
+  {% endif %}
+</section>
+
+{% if vista.fora %}
+<section class="cartao">
+  <h2>PRONTO, mas fora da fila</h2>
+  <div class="tabela-envolve">
+    <table class="tabela">
+      <thead><tr><th>Tipo</th><th>Período</th><th>Ficheiro</th><th>Motivo</th></tr></thead>
+      <tbody>
+        {% for f in vista.fora %}
+        <tr>
+          <td>{{ f.tipo }}</td>
+          <td>{{ f.rotulo_periodo }}/{{ f.ano }}</td>
+          <td class="mono"><a href="/ficheiros/{{ f.ficheiro_id }}">{{ f.nome }}</a></td>
+          <td>{{ f.motivo }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endif %}
+
+<section class="cartao">
+  <h2>Envios em curso</h2>
+  {% if vista.em_curso %}
+  <div class="tabela-envolve">
+    <table class="tabela">
+      <thead><tr><th class="num">Envio</th><th>Data</th><th>Modo</th><th>Ficheiro</th><th>Estado</th><th>Identificador</th></tr></thead>
+      <tbody>
+        {% for e in vista.em_curso %}
+        <tr>
+          <td class="num"><a href="/envios/{{ e.id }}">{{ e.id }}</a></td>
+          <td>{{ e.criado_em | data_local }}</td>
+          <td>{{ e.modo }}</td>
+          <td class="mono"><a href="/ficheiros/{{ e.ficheiro_id }}">{{ e.designacao }}</a></td>
+          <td>{{ e.estado }}</td>
+          <td class="mono">{{ e.identificador or "" }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="sub">Nenhum envio em curso.</p>
+  {% endif %}
+</section>
+
+<section class="cartao">
+  <h2>Últimos envios</h2>
+  {% if vista.ultimos %}
+  <div class="tabela-envolve">
+    <table class="tabela">
+      <thead><tr><th class="num">Envio</th><th>Data</th><th>Modo</th><th>Ficheiro</th><th>Estado</th><th>Identificador ou mensagem</th></tr></thead>
+      <tbody>
+        {% for e in vista.ultimos %}
+        <tr>
+          <td class="num"><a href="/envios/{{ e.id }}">{{ e.id }}</a></td>
+          <td>{{ e.criado_em | data_local }}</td>
+          <td>{{ e.modo }}</td>
+          <td class="mono"><a href="/ficheiros/{{ e.ficheiro_id }}">{{ e.designacao }}</a></td>
+          <td>{{ e.estado }}</td>
+          <td>
+            {% if e.identificador %}<span class="mono">{{ e.identificador }}</span>{% endif %}
+            {% if e.mensagem %}{{ e.mensagem }}{% endif %}
+            {% if e.estado == "FALHA_COMUNICACAO" %}<br><span class="erro">Resultado desconhecido: {{ aviso_falha }}.</span>{% endif %}
+            {% if e.estado == "ERRO_SUBMISSAO" %}<br><span class="erro">O S3CP recusou a submissão.</span>{% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="sub">Ainda não há envios nesta aplicação.</p>
+  {% endif %}
+</section>
+{% endblock %}

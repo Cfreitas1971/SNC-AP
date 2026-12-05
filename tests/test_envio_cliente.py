@@ -11,10 +11,13 @@ import re
 import ssl
 import sys
 import traceback
+import types
 import uuid
+from decimal import Decimal
 from pathlib import Path
 
 import certifi
+import httpcore
 import httpx
 import pytest
 
@@ -23,15 +26,18 @@ from app.envio import ANFITRIAO_PRE_PRODUCAO, credenciais
 from app.envio.cliente import (
     ERRO_SUBMISSAO,
     FALHA_COMUNICACAO,
+    LIMITE_CORPO_BYTES,
     MENSAGEM_CERTIFICADO,
     Cliente,
     EnvioProibido,
     FalhaComunicacao,
+    ResultadoSubmissao,
     contexto_tls,
     criar_cliente,
+    limitar_corpo,
     periodo_proibido,
 )
-from app.envio.contrato import ErroDoServico, ler_relatorio
+from app.envio.contrato import ErroDoServico, envelope_consultar, ler_relatorio
 from app.envio.credenciais import CredencialEmFalta, ler_credencial
 from app.envio.simulador import Simulador
 from conftest import (
@@ -83,6 +89,145 @@ def _textos_da_excecao(exc: BaseException) -> str:
     return "\n".join(partes)
 
 
+# E-173: percurso do que é alcançável a partir de uma exceção ou de um resultado (plano E-173, secção 3.1).
+_LIMITE_OBJETOS = 20_000
+_MARCAS_DA_SENHA = (SENHA_SENTINELA.encode("utf-8"), SENHA_SENTINELA.encode("utf-16-le"))
+_ACHADOS_HTTP = (httpx.HTTPError, httpx.Request, httpx.Response)
+_PASTAS_HTTP = tuple(Path(m.__file__).resolve().parent for m in (httpx, httpcore))
+_MODULOS_OPACOS = {"httpx", "httpcore", "ssl", "_ssl", "h11", "anyio", "sniffio", "certifi"}
+_ATOMOS = (type(None), bool, int, float, complex, Decimal)
+_SEM_DESCIDA = (
+    types.FunctionType,
+    types.LambdaType,
+    types.MethodType,
+    types.BuiltinFunctionType,
+    types.BuiltinMethodType,
+    types.MethodWrapperType,
+    types.WrapperDescriptorType,
+    types.MethodDescriptorType,
+    types.ClassMethodDescriptorType,
+    types.ModuleType,
+    types.CodeType,
+    types.FrameType,
+    type,
+)
+
+
+def _dentro_de(frame, pasta: Path) -> bool:
+    try:
+        Path(frame.f_code.co_filename).resolve().relative_to(pasta)
+    except ValueError:
+        return False
+    return True
+
+
+def _frame_da_app(frame) -> bool:
+    """Frame de código de `app/` (os dois lados resolvidos: unidade e UNC dariam sempre falso)."""
+    return _dentro_de(frame, (RAIZ / "app").resolve())
+
+
+def _frames(tb) -> list:
+    frames = []
+    while tb is not None:
+        frames.append(tb.tb_frame)
+        tb = tb.tb_next
+    return frames
+
+
+def _fugas(raiz, frame_da_app=_frame_da_app) -> list[str]:
+    """Achados (com o caminho) no que é alcançável a partir de `raiz`, sem chamar código dos objetos.
+
+    Achado: uma instância de `httpx.HTTPError`, `httpx.Request` ou `httpx.Response`; um `str` com a senha
+    sentinela; `bytes`, `bytearray` ou `memoryview` com a sentinela em UTF-8 ou UTF-16-LE; um frame do traceback
+    de dentro do `httpx` ou do `httpcore`; mais de 20 000 objetos visitados. Desce em: exceções (`args`, `vars`,
+    que inclui `__notes__`, `__cause__`, `__context__`, `__traceback__`); tracebacks (as variáveis locais dos
+    frames que `frame_da_app` reconhece); `dict` (chaves e valores); `list`, `tuple`, `set`, `frozenset`; outros
+    objetos (`vars` e `__slots__`). Não desce em atómicos, funções, métodos, módulos, classes, código, frames fora
+    de tracebacks nem em objetos dos módulos `httpx`, `httpcore`, `ssl`, `_ssl`, `h11`, `anyio`, `sniffio` e
+    `certifi` (o `Cliente` guarda legitimamente um `httpx.Client`).
+
+    Limites (plano E-173, secção 3.3) — não apanha:
+    1. o que fica fora do grafo da exceção: variáveis globais de módulo, atributos de classe, registos, caches;
+    2. o que fica dentro de funções (fechos, valores por omissão, `functools.partial`) ou de objetos sem
+       `__dict__` nem `__slots__` em Python, como os elementos do `lxml`;
+    3. a senha transformada (base64, cortada, invertida, cifrada, com entidades XML): só o texto literal em UTF-8
+       e UTF-16-LE;
+    4. os objetos do `httpx` e afins que não são os três tipos de achado (não se percorrem);
+    5. os frames do traceback que não são da app nem do `httpx`/`httpcore` (não se percorrem);
+    6. os caminhos que os testes não exercitam.
+    A garantia é sobre o que um registo, um relatório de erros ou um depurador conseguem serializar a partir da
+    exceção, não sobre a memória do processo.
+    """
+    achados = []
+    vistos = set()
+    pilha = [(raiz, type(raiz).__name__)]
+    while pilha:
+        obj, caminho = pilha.pop()
+        if id(obj) in vistos:
+            continue
+        vistos.add(id(obj))
+        if len(vistos) > _LIMITE_OBJETOS:
+            achados.append(f"mais de {_LIMITE_OBJETOS} objetos visitados")
+            break
+        if isinstance(obj, _ACHADOS_HTTP):
+            achados.append(f"{caminho}: {type(obj).__module__}.{type(obj).__name__}")
+            continue
+        if isinstance(obj, str):
+            if SENHA_SENTINELA in obj:
+                achados.append(f"{caminho}: str com a senha")
+            continue
+        if isinstance(obj, (bytes, bytearray, memoryview)):
+            dados = bytes(obj)
+            if any(marca in dados for marca in _MARCAS_DA_SENHA):
+                achados.append(f"{caminho}: {type(obj).__name__} com a senha")
+            continue
+        if isinstance(obj, _ATOMOS) or isinstance(obj, _SEM_DESCIDA):
+            continue
+        if isinstance(obj, types.TracebackType):
+            for frame in _frames(obj):
+                nome = f"{caminho}.frame[{frame.f_code.co_name}]"
+                if frame_da_app(frame):
+                    for local, valor in frame.f_locals.items():
+                        pilha.append((valor, f"{nome}.f_locals[{local!r}]"))
+                elif any(_dentro_de(frame, pasta) for pasta in _PASTAS_HTTP):
+                    achados.append(f"{nome}: frame do httpx/httpcore ({frame.f_code.co_filename})")
+            continue
+        if type(obj).__module__.split(".")[0] in _MODULOS_OPACOS:
+            continue
+        if isinstance(obj, BaseException):
+            for i, arg in enumerate(obj.args):
+                pilha.append((arg, f"{caminho}.args[{i}]"))
+            pilha.append((vars(obj), f"{caminho}.__dict__"))
+            pilha.append((obj.__cause__, f"{caminho}.__cause__"))
+            pilha.append((obj.__context__, f"{caminho}.__context__"))
+            pilha.append((obj.__traceback__, f"{caminho}.__traceback__"))
+            continue
+        if isinstance(obj, dict):
+            for chave, valor in obj.items():
+                rotulo = repr(chave) if isinstance(chave, str) else f"<chave {type(chave).__name__}>"
+                pilha.append((chave, f"{caminho}.chave{rotulo}"))
+                pilha.append((valor, f"{caminho}[{rotulo}]"))
+            continue
+        if isinstance(obj, (list, tuple, set, frozenset)):
+            for i, elemento in enumerate(obj):
+                pilha.append((elemento, f"{caminho}[{i}]"))
+            continue
+        dicionario = getattr(obj, "__dict__", None)
+        if isinstance(dicionario, dict):
+            pilha.append((dicionario, f"{caminho}.__dict__"))
+        for classe in type(obj).__mro__:
+            slots = classe.__dict__.get("__slots__", ())
+            for slot in (slots,) if isinstance(slots, str) else slots:
+                if slot in ("__dict__", "__weakref__"):
+                    continue
+                try:
+                    valor = getattr(obj, slot)
+                except AttributeError:
+                    continue
+                pilha.append((valor, f"{caminho}.{slot}"))
+    return achados
+
+
 def test_senha_sentinela_nao_aparece_em_logs_nem_excecoes(caplog, capsys):
     for nome in (None, "httpx", "httpcore", "app"):
         caplog.set_level(logging.DEBUG, logger=nome)
@@ -106,13 +251,17 @@ def test_senha_sentinela_nao_aparece_em_logs_nem_excecoes(caplog, capsys):
     # Falhas: nem as mensagens nem as exceções levam a senha.
     for cenario in ("falha_rede", "falha_depois_de_receber", "erro_submissao"):
         falhado = cliente_simulado(Simulador(cenario, senha_esperada=SENHA_SENTINELA), leitor)
-        textos.append(repr(falhado.submeter(*PARAMETROS)))
+        resultado_falhado = falhado.submeter(*PARAMETROS)
+        assert _fugas(resultado_falhado) == []  # E-173
+        textos.append(repr(resultado_falhado))
     with pytest.raises(FalhaComunicacao) as e:
         cliente_simulado(Simulador("falha_rede"), leitor).consultar("SIMULADO-aceite-1-0123abcd")
     textos.append(_textos_da_excecao(e.value))
+    assert _fugas(e.value) == []  # E-173
     with pytest.raises(ErroDoServico) as e:
         cliente_simulado(Simulador("aceite", senha_esperada="outra"), leitor).consultar("x")
     textos.append(_textos_da_excecao(e.value))
+    assert _fugas(e.value) == []  # E-173
 
     saida = capsys.readouterr()
     textos += [caplog.text, saida.out, saida.err]
@@ -302,6 +451,255 @@ def test_falha_de_comunicacao_nao_encadeia_a_excecao_do_httpx(excecao):
         _cliente_com(tratar).consultar("x")
     assert e.value.__cause__ is None
     assert e.value.__context__ is None
+
+
+def _origem_connect(pedido):
+    raise httpx.ConnectError("x", request=pedido)
+
+
+def _origem_timeout(pedido):
+    raise httpx.ReadTimeout("x", request=pedido)
+
+
+def _origem_certificado(pedido):
+    try:
+        raise ssl.SSLCertVerificationError(1, "certificate verify failed")
+    except ssl.SSLCertVerificationError as exc:
+        raise httpx.ConnectError("falha TLS", request=pedido) from exc
+
+
+def _origem_http_503(pedido):
+    return httpx.Response(503, content=b"<html>Service Unavailable</html>")
+
+
+def _origem_corpo_vazio(pedido):
+    return httpx.Response(200, content=b"")
+
+
+@pytest.mark.parametrize(
+    "origem",
+    [_origem_connect, _origem_timeout, _origem_certificado, _origem_http_503, _origem_corpo_vazio],
+    ids=["ConnectError", "ReadTimeout", "certificado", "http_503", "corpo_vazio"],
+)
+def test_falha_de_comunicacao_nao_guarda_o_pedido_nem_a_senha(origem):
+    """E-173: nada alcançável a partir da `FalhaComunicacao` nem do `ResultadoSubmissao` é um pedido, uma resposta
+    ou uma exceção do `httpx`, nem contém a senha (limites na docstring de `_fugas`)."""
+
+    def tratar(pedido):
+        assert SENHA_SENTINELA.encode("utf-8") in pedido.content  # o pedido (e a exceção que o guarda) leva a senha
+        return origem(pedido)
+
+    with pytest.raises(FalhaComunicacao) as e:
+        _cliente_com(tratar).consultar("x")
+    assert _fugas(e.value) == []
+    assert any(_frame_da_app(frame) for frame in _frames(e.value.__traceback__))  # a regra dos frames não é vazia
+
+    resultado = _cliente_com(tratar).submeter(*PARAMETROS)
+    assert resultado.estado == FALHA_COMUNICACAO
+    assert _fugas(resultado) == []
+
+
+# E-191: a consulta que falha com resposta leva o corpo da resposta (só `bytes`), nunca o pedido.
+_NS_SOAP = "http://schemas.xmlsoap.org/soap/envelope/"
+CORPO_DATASET_OUTRA_FORMA = (
+    f'<?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="{_NS_SOAP}"><soap:Body>'
+    '<Obter_RelatorioDoFicheiroSubmetidoResponse xmlns="http://unileotempuri.org/">'
+    "<Obter_RelatorioDoFicheiroSubmetidoResult><Outro/></Obter_RelatorioDoFicheiroSubmetidoResult>"
+    "</Obter_RelatorioDoFicheiroSubmetidoResponse></soap:Body></soap:Envelope>"
+).encode("utf-8")
+CORPO_FAULT = (
+    f'<?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="{_NS_SOAP}"><soap:Body><soap:Fault>'
+    "<faultcode>soap:Server</faultcode><faultstring>Erro interno (teste)</faultstring>"
+    "</soap:Fault></soap:Body></soap:Envelope>"
+).encode("utf-8")
+# caso → (estado HTTP, corpo, exceção esperada)
+RESPOSTAS_COM_CORPO = {
+    "http_503": (503, b"<html>Service Unavailable</html>", FalhaComunicacao),
+    "corpo_vazio": (200, b"", FalhaComunicacao),
+    "dataset_outra_forma": (200, CORPO_DATASET_OUTRA_FORMA, FalhaComunicacao),
+    "fault_500": (500, CORPO_FAULT, ErroDoServico),
+}
+
+
+def _resposta_fixa(estado: int, corpo: bytes):
+    def tratar(pedido):
+        assert SENHA_SENTINELA.encode("utf-8") in pedido.content  # o pedido leva a senha; a exceção não
+        return httpx.Response(estado, content=corpo)
+
+    return tratar
+
+
+@pytest.mark.parametrize("caso", list(RESPOSTAS_COM_CORPO))
+def test_a_falha_de_comunicacao_e_o_erro_do_servico_levam_o_corpo_da_resposta(caso):
+    estado, corpo, excecao = RESPOSTAS_COM_CORPO[caso]
+    with pytest.raises(excecao) as e:
+        _cliente_com(_resposta_fixa(estado, corpo)).consultar("x")
+    assert isinstance(e.value.corpo, bytes)
+    assert e.value.corpo == corpo
+    assert _fugas(e.value) == []
+    assert e.value.__cause__ is None and e.value.__context__ is None
+    if excecao is ErroDoServico:
+        assert e.value.mensagem == "Erro interno (teste)"
+        assert e.value.codigo == "soap:Server"
+
+
+@pytest.mark.parametrize(
+    "origem", [_origem_connect, _origem_timeout, _origem_certificado], ids=["ConnectError", "ReadTimeout", "certificado"]
+)
+def test_sem_resposta_nao_ha_corpo(origem):
+    with pytest.raises(FalhaComunicacao) as e:
+        _cliente_com(origem).consultar("x")
+    assert e.value.corpo is None
+
+
+def test_limitar_corpo_nos_limites():
+    abaixo = b"a" * (LIMITE_CORPO_BYTES - 1)
+    no_limite = b"b" * LIMITE_CORPO_BYTES
+    acima = b"c" * (LIMITE_CORPO_BYTES + 1)
+    assert limitar_corpo(abaixo) == abaixo
+    assert limitar_corpo(no_limite) == no_limite
+    assert limitar_corpo(acima) == acima[:LIMITE_CORPO_BYTES] + b"\n[truncado: %d bytes no total]" % (
+        LIMITE_CORPO_BYTES + 1
+    )
+
+
+def test_o_corpo_grande_vai_limitado_na_falha_e_inteiro_no_exito():
+    grande = b"x" * (LIMITE_CORPO_BYTES + 1000)
+    marcador = b"\n[truncado: %d bytes no total]" % len(grande)
+    with pytest.raises(FalhaComunicacao) as e:
+        _cliente_com(_resposta_fixa(503, grande)).consultar("x")
+    assert len(e.value.corpo) == LIMITE_CORPO_BYTES + len(marcador)
+    assert e.value.corpo.endswith(marcador)
+
+    simulador = Simulador("aceite", 0, RelogioFalso())
+    identificador = _cliente_com(simulador.tratar).submeter(*PARAMETROS).identificador
+    corpos = []
+
+    def tratar(pedido, acrescento=b""):
+        resposta = simulador.tratar(pedido)
+        corpos.append(resposta.content + acrescento)
+        return httpx.Response(200, content=corpos[-1])
+
+    linha, dados = _cliente_com(tratar).consultar_com_resposta(identificador)
+    assert linha.resultado == "1" and dados == corpos[-1] and b"[truncado:" not in dados
+    # Também acima do limite: no êxito o corpo vem inteiro (um comentário depois do envelope).
+    comentario = b"<!--" + b"y" * (LIMITE_CORPO_BYTES + 1000) + b"-->"
+    linha, dados = _cliente_com(lambda pedido: tratar(pedido, comentario)).consultar_com_resposta(identificador)
+    assert linha.resultado == "1" and dados == corpos[-1] and len(dados) > LIMITE_CORPO_BYTES
+    assert b"[truncado:" not in dados
+
+
+def test_os_argumentos_da_falha_continuam_a_ser_args():
+    assert FalhaComunicacao("m", "x", corpo=b"y").args == ("m", "x")
+    assert FalhaComunicacao("m", "x", corpo=b"y").corpo == b"y"
+    assert ErroDoServico("m", "c", corpo=b"y").args == ("m",)
+    assert ErroDoServico("m", "c", corpo=b"y").corpo == b"y"
+
+
+def _falha_com_local(origem):
+    raise FalhaComunicacao("m")  # `origem` fica como variável local do frame
+
+
+def _apanhada(funcao, *args):
+    try:
+        funcao(*args)
+    except Exception as exc:
+        return exc
+    raise AssertionError("não levantou")
+
+
+def _levanta_com_causa(origem):
+    raise FalhaComunicacao("m") from origem
+
+
+def _levanta_com_contexto(origem):
+    try:
+        raise origem
+    except httpx.ConnectError:
+        raise FalhaComunicacao("m")
+
+
+def _com_frames_do_httpx(pedido):
+    def tratar(_):
+        raise httpx.ConnectError("x", request=pedido)
+
+    try:
+        httpx.Client(transport=httpx.MockTransport(tratar)).post(ENDERECO_PPR, content=pedido.content)
+    except httpx.ConnectError as exc:
+        return FalhaComunicacao("m").with_traceback(exc.__traceback__)
+    raise AssertionError("não levantou")
+
+
+def _com_atributo(nome, valor):
+    erro = FalhaComunicacao("m")
+    setattr(erro, nome, valor)
+    return erro
+
+
+def _com_nota(texto):
+    erro = FalhaComunicacao("m")
+    erro.add_note(texto)
+    return erro
+
+
+_CASOS_APANHADOS = {
+    "atributo": lambda pedido, origem: (_com_atributo("origem", origem), None),
+    "atributo_outro_nome": lambda pedido, origem: (_com_atributo("_dados_internos", origem), None),
+    "lista": lambda pedido, origem: (_com_atributo("causas", [origem]), None),
+    "dicionario_valor": lambda pedido, origem: (_com_atributo("detalhe", {"excecao": origem}), None),
+    "dicionario_chave": lambda pedido, origem: (_com_atributo("detalhe", {origem: "x"}), None),
+    "objeto_qualquer": lambda pedido, origem: (
+        _com_atributo("detalhe", types.SimpleNamespace(cadeia=(origem,))), None
+    ),
+    "so_o_pedido": lambda pedido, origem: (_com_atributo("pedido", pedido), None),
+    "so_a_resposta": lambda pedido, origem: (_com_atributo("resposta", httpx.Response(500, request=pedido)), None),
+    "excecao_em_args": lambda pedido, origem: (FalhaComunicacao("m", origem), None),
+    "senha_em_args": lambda pedido, origem: (FalhaComunicacao("m", SENHA_SENTINELA), None),
+    "envelope_em_args": lambda pedido, origem: (FalhaComunicacao("m", pedido.content), None),
+    "senha_utf16": lambda pedido, origem: (_com_atributo("b", SENHA_SENTINELA.encode("utf-16-le")), None),
+    "nota": lambda pedido, origem: (_com_nota(pedido.content.decode("utf-8")), None),
+    "cause": lambda pedido, origem: (_apanhada(_levanta_com_causa, origem), None),
+    "context": lambda pedido, origem: (_apanhada(_levanta_com_contexto, origem), None),
+    "frame_da_app": lambda pedido, origem: (
+        _apanhada(_falha_com_local, origem),
+        lambda frame: frame.f_code.co_name == "_falha_com_local",
+    ),
+    "frames_do_httpx": lambda pedido, origem: (_com_frames_do_httpx(pedido), None),
+    "corpo_com_o_envelope": lambda pedido, origem: (FalhaComunicacao("m", corpo=pedido.content), None),
+    "erro_do_servico_com_o_envelope": lambda pedido, origem: (ErroDoServico("m", "c", corpo=pedido.content), None),
+}
+
+
+def _pedido_e_origem():
+    pedido = httpx.Request("POST", ENDERECO_PPR, content=envelope_consultar(UTILIZADOR_TESTE, SENHA_SENTINELA, "x"))
+    return pedido, httpx.ConnectError("x", request=pedido)
+
+
+@pytest.mark.parametrize("caso", list(_CASOS_APANHADOS))
+def test_o_percurso_apanha_o_que_guarda_o_pedido_ou_a_senha(caso):
+    pedido, origem = _pedido_e_origem()
+    raiz, frame_da_app = _CASOS_APANHADOS[caso](pedido, origem)
+    if frame_da_app is None:
+        assert _fugas(raiz) != []
+    else:
+        assert _fugas(raiz, frame_da_app=frame_da_app) != []
+
+
+_CASOS_NAO_APANHADOS = {
+    "falha_so_com_mensagem": lambda origem: FalhaComunicacao("falha na ligação (ConnectError: x)"),
+    "erro_do_servico": lambda origem: ErroDoServico("m", "c"),
+    "resultado_submissao": lambda origem: ResultadoSubmissao(FALHA_COMUNICACAO, mensagem="m"),
+    "cliente": lambda origem: _cliente_com(lambda pedido: httpx.Response(200)),
+    "frame_dos_testes": lambda origem: _apanhada(_falha_com_local, origem),
+    "falha_com_corpo": lambda origem: FalhaComunicacao("m", corpo=b"<html/>"),
+    "erro_do_servico_com_corpo": lambda origem: ErroDoServico("m", "c", corpo=b"<f/>"),
+}
+
+
+@pytest.mark.parametrize("caso", list(_CASOS_NAO_APANHADOS))
+def test_o_percurso_nao_apanha_o_que_nao_guarda_o_pedido(caso):
+    _, origem = _pedido_e_origem()
+    assert _fugas(_CASOS_NAO_APANHADOS[caso](origem)) == []
 
 
 @pytest.mark.parametrize(

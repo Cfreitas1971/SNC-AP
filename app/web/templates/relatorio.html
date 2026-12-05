@@ -51,9 +51,55 @@
   <form method="post" action="/ficheiros/{{ ficheiro.id }}/revalidar">
     <button type="submit" class="ligeiro">Revalidar com o catálogo atual</button>
   </form>
+  {% if ficheiro.estado == "PRONTO" %}
+  <p class="sub">Este ficheiro está PRONTO: revalidar tira-o de PRONTO e retira da pasta validados a cópia preparada para envio.</p>
+  {% endif %}
+  {% endif %}
+  {% if pode_preparar %}
+  <form method="post" action="/ficheiros/{{ ficheiro.id }}/preparar">
+    <input type="hidden" name="versao_id" value="{{ escolhida.id }}">
+    <button type="submit">Preparar para envio</button>
+  </form>
+  {% if periodo_tdc %}
+  <p class="sub">Período {{ ficheiro.periodo }}: não se envia por webservice (segue para o Tribunal de Contas pelo eContas). Preparar não copia nada para validados: o ficheiro fica VALIDADO_PARA_TDC.</p>
+  {% else %}
+  <p class="sub">Preparar copia os bytes desta versão, lidos do arquivo, para a pasta validados e põe o ficheiro em PRONTO.</p>
+  {% endif %}
+  {% endif %}
+  {% if pode_enviar %}
+  <form method="get" action="/ficheiros/{{ ficheiro.id }}/enviar">
+    <button type="submit">Enviar…</button>
+  </form>
+  <p class="sub">Abre a página de confirmação, que mostra o que se envia e em que modo; nada é enviado sem a confirmação.</p>
   {% endif %}
   <p><a href="/">Voltar à lista de ficheiros</a></p>
 </section>
+
+{% if envios %}
+<section class="cartao" id="envios">
+  <h2>Envios</h2>
+  <p class="sub">Os envios deste ficheiro feitos nesta aplicação, neste PC, em todos os modos. No modo simulado e na pré-produção o estado do ficheiro não muda com o envio.</p>
+  <div class="tabela-envolve">
+    <table class="tabela">
+      <thead>
+        <tr><th class="num">Envio</th><th>Data</th><th>Modo</th><th class="num">Versão</th><th>Estado</th><th>Identificador ou mensagem</th></tr>
+      </thead>
+      <tbody>
+        {% for e in envios %}
+        <tr>
+          <td class="num"><a href="/envios/{{ e.id }}">{{ e.id }}</a></td>
+          <td>{{ e.criado_em | data_local }}</td>
+          <td>{{ e.modo }}</td>
+          <td class="num">{{ versoes_por_id.get(e.versao_id, "") }}</td>
+          <td>{{ e.estado }}</td>
+          <td>{% if e.identificador %}<span class="mono">{{ e.identificador }}</span>{% endif %}{% if e.mensagem %} {{ e.mensagem }}{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endif %}
 
 <section class="cartao">
   <h2>Versões</h2>

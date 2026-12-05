@@ -6,8 +6,10 @@ Não cria pastas: cria-as quem as usa.
 from __future__ import annotations
 
 import os
+import re
 import ssl
 from dataclasses import dataclass
+from datetime import date
 from pathlib import Path
 from typing import Mapping
 from urllib.parse import urlsplit
@@ -37,6 +39,8 @@ class Config:
     s3cp_ca: Path | None = None
     simulador_cenario: str = "aceite"
     simulador_atraso_s: int = 20
+    # Feriados para o prazo (F5-T14; D-57, P-37): fornecidos pela equipa, nenhum no código.
+    feriados: tuple[date, ...] = ()
 
 
 def ler_ficheiro_env(caminho: Path) -> dict[str, str]:
@@ -167,6 +171,24 @@ def _cenario_simulador(texto: str) -> str:
     return texto
 
 
+def _feriados(texto: str | None) -> tuple[date, ...]:
+    """`SNCAP_FERIADOS`: datas `AAAA-MM-DD` separadas por vírgulas (F5-T14). Sem valor, nenhum feriado."""
+    if not texto:
+        return ()
+    datas = set()
+    for parte in texto.split(","):
+        parte = parte.strip()
+        try:
+            if not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", parte):
+                raise ValueError
+            datas.add(date.fromisoformat(parte))
+        except ValueError:
+            raise ConfiguracaoInvalida(
+                f"SNCAP_FERIADOS tem de ter datas AAAA-MM-DD separadas por vírgulas (valor inválido: {parte!r})."
+            ) from None
+    return tuple(sorted(datas))
+
+
 def carregar_config(
     ambiente: Mapping[str, str] | None = None, raiz: Path | None = None
 ) -> Config:
@@ -283,4 +305,5 @@ def carregar_config(
         simulador_atraso_s=_inteiro(
             "SNCAP_SIMULADOR_ATRASO_S", obter("SNCAP_SIMULADOR_ATRASO_S", "20"), 0
         ),
+        feriados=_feriados(obter("SNCAP_FERIADOS")),
     )

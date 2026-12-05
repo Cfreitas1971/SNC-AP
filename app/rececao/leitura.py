@@ -1,7 +1,8 @@
 """Receção: leitura da pasta de entrada, arquivo com SHA-256 e versões (T1.6; DT-07, F1-D3, F1-D4).
 
 A leitura nunca escreve, move nem apaga nada na pasta de entrada. O original arquiva-se tal como
-chegou, num caminho endereçado pelo conteúdo, e nunca se sobrescreve.
+chegou, num caminho endereçado pelo conteúdo, e nunca se sobrescreve. A leitura e a revalidação retiram de
+`validados` a cópia de um ficheiro que deixa de estar `PRONTO`, se for a da preparação (P-54; F5-T15).
 """
 from __future__ import annotations
 
@@ -22,9 +23,12 @@ from app.core.modelos import (
     COM_ERROS,
     CORRIGIDO,
     ESTADOS_REVALIDAVEIS,
+    PRONTO,
     RECEBIDO,
+    VALIDADO_PARA_TDC,
     VALIDO,
     Ficheiro,
+    Preparacao,
     ResultadoRegra,
     ResultadoValidacao,
     Versao,
@@ -33,8 +37,12 @@ from app.rececao.nomes import MOTIVO_PASTA, IdentificacaoNome, Ignorado, identif
 from app.validacao.niveis import RelatorioValidacao, validar
 
 # Os estados de `ESTADOS_REVALIDAVEIS` pela ordem do ciclo de vida, para a mensagem da guarda da revalidação
-# (E-100; F4a-T7).
-ESTADOS_ORDENADOS = tuple(e for e in (RECEBIDO, COM_ERROS, COM_AVISOS, VALIDO, CORRIGIDO) if e in ESTADOS_REVALIDAVEIS)
+# (E-100; F4a-T7; F5-T12).
+ESTADOS_ORDENADOS = tuple(
+    e
+    for e in (RECEBIDO, COM_ERROS, COM_AVISOS, VALIDO, CORRIGIDO, PRONTO, VALIDADO_PARA_TDC)
+    if e in ESTADOS_REVALIDAVEIS
+)
 
 # A leitura a pedido e a periódica passam pelo mesmo bloqueio (F1-D6).
 _BLOQUEIO = threading.Lock()
@@ -71,6 +79,15 @@ class ErroArquivo(OSError):
     """Erro do arquivo com mensagem da aplicação, em português."""
 
 
+class ErroArquivoNaoConfere(ErroArquivo):
+    """A cópia gravada no arquivo não confere com o SHA-256 lido (P-56; E-178). `detalhe` é o texto da linha de
+    auditoria `arquivo_nao_confere`, que quem chama `arquivar` regista."""
+
+    def __init__(self, mensagem: str, detalhe: str):
+        super().__init__(mensagem)
+        self.detalhe = detalhe
+
+
 def _detalhe_tecnico(exc: BaseException) -> str:
     """O tipo da exceção e a primeira linha do texto (o SQL e as ligações da SQLAlchemy ficam de fora)."""
     primeira = next((linha.strip() for linha in str(exc).splitlines() if linha.strip()), "")
@@ -92,6 +109,9 @@ def arquivar(dados: bytes, sha256: str, ident: IdentificacaoNome, pasta_arquivo:
     Se o destino já existe com o mesmo SHA-256, não grava; se existe com outro, não sobrescreve
     e levanta `OSError`. Grava num temporário na mesma pasta, faz `os.replace` e confere o hash.
     Se o caminho passar de `LIMITE_CAMINHO` carateres, levanta `ErroArquivo` sem criar nada.
+    Se a cópia gravada não conferir, apaga-a (só ela, e só a que esta chamada gravou) e levanta
+    `ErroArquivoNaoConfere`; se não a conseguir apagar, levanta-o também, com a mensagem que manda apagá-la
+    à mão (P-56).
     """
     relativo = Path(str(ident.ano)) / ident.periodo / sha256 / ident.nome
     destino = pasta_arquivo / relativo
@@ -118,8 +138,27 @@ def arquivar(dados: bytes, sha256: str, ident: IdentificacaoNome, pasta_arquivo:
     finally:
         if temporario.exists():
             temporario.unlink()
-    if _sha256(destino.read_bytes()) != sha256:
-        raise ErroArquivo(f"O ficheiro arquivado não confere com o SHA-256 lido: {destino}")
+    lido = _sha256(destino.read_bytes())
+    if lido != sha256:
+        # P-56 (E-178): apaga-se este destino e só ele. Esta chamada acabou de o gravar: antes não existia (os ramos
+        # de cima devolvem ou levantam sem escrever) e o `os.replace` desta chamada correu sem erro.
+        inicio = f"O ficheiro arquivado não confere com o SHA-256 lido: {destino}."
+        registo = (
+            f"{ident.nome}: a cópia gravada no arquivo ({relativo.as_posix()}) não confere com o SHA-256 {sha256} "
+            f"(lido {lido})"
+        )
+        try:
+            os.remove(destino)
+        except OSError as exc:
+            raise ErroArquivoNaoConfere(
+                f"{inicio} Não foi possível apagar a cópia errada: enquanto estiver no arquivo, este conteúdo não se "
+                "pode arquivar. Apague-a à mão; a tentativa seguinte volta a gravar o ficheiro.",
+                f"{registo}; não foi possível apagá-la ({_detalhe_tecnico(exc)}): ficou no arquivo",
+            ) from None
+        raise ErroArquivoNaoConfere(
+            f"{inicio} A cópia errada foi apagada do arquivo; a tentativa seguinte volta a gravar o ficheiro.",
+            f"{registo}; apagada do arquivo",
+        )
     return relativo
 
 
@@ -140,6 +179,7 @@ def ler_entrada(config: Config, fabrica_sessoes, autor: str | None = None) -> Re
 def _ler_entrada(config: Config, fabrica_sessoes, autor: str) -> ResultadoLeitura:
     resultado = ResultadoLeitura(data_hora=datetime.now(timezone.utc))
     tecnicos: dict[str, str] = {}  # nome -> detalhe técnico, só para a auditoria (E-050)
+    nao_conferem: list[str] = []  # auditoria `arquivo_nao_confere` (P-56)
     config.pasta_entrada.mkdir(parents=True, exist_ok=True)
 
     reportes: list[tuple[os.DirEntry, IdentificacaoNome]] = []
@@ -183,6 +223,8 @@ def _ler_entrada(config: Config, fabrica_sessoes, autor: str) -> ResultadoLeitur
                 sessao.commit()
         except ErroArquivo as exc:  # o texto já é da aplicação, em português
             resultado.erros.append((entrada.name, str(exc)))
+            if isinstance(exc, ErroArquivoNaoConfere):
+                nao_conferem.append(exc.detalhe)
             continue
         except Exception as exc:  # um ficheiro com problemas não pára a leitura dos outros
             resultado.erros.append((entrada.name, MENSAGEM_REGISTO))
@@ -205,6 +247,8 @@ def _ler_entrada(config: Config, fabrica_sessoes, autor: str) -> ResultadoLeitur
             )
             or "nenhum"
         )
+        for detalhe in nao_conferem:
+            registar(sessao, "arquivo_nao_confere", detalhe, autor=autor)
         registar(
             sessao,
             "leitura_entrada",
@@ -275,14 +319,25 @@ def _registar_ficheiro(sessao, config: Config, ident: IdentificacaoNome, dados: 
         versao=versao,
     )
 
+    estado_antes = ficheiro.estado
     _gravar_relatorio(sessao, ficheiro, versao, validar(dados, ident))
+    _retirar_copia_de_validados(
+        sessao,
+        config,
+        ficheiro,
+        estado_antes,
+        f"versão {numero} recebida da entrada",
+        "Nenhuma versão foi criada; tenta-se de novo na próxima leitura.",
+        autor,
+    )
     return "novo" if novo else "versao_nova"
 
 
 def _gravar_relatorio(sessao, ficheiro: Ficheiro, versao: Versao, relatorio: RelatorioValidacao) -> None:
     """Grava as ocorrências, o resultado de cada regra do catálogo e de cada verificação `APP-` e o estado do ficheiro
     (F2-T3; E-092). Escreve o estado sem olhar ao anterior: a revalidação só chega aqui nos estados de
-    `ESTADOS_REVALIDAVEIS` (E-100; F4a-T7); a receção de uma versão nova é desenho da Fase 5."""
+    `ESTADOS_REVALIDAVEIS` (E-100; F4a-T7; F5-T12). Uma versão nova recebida dá o estado da validação dela, o que
+    tira o `PRONTO` (T5.7); quem chama retira depois a cópia de `validados` (`_retirar_copia_de_validados`, P-54)."""
     for o in relatorio.ocorrencias:
         sessao.add(
             ResultadoValidacao(
@@ -309,6 +364,54 @@ def _gravar_relatorio(sessao, ficheiro: Ficheiro, versao: Versao, relatorio: Rel
         )
     ficheiro.estado = relatorio.estado
     ficheiro.perfil = relatorio.perfil
+
+
+def _retirar_copia_de_validados(
+    sessao, config: Config, ficheiro: Ficheiro, estado_antes: str, motivo: str, consequencia: str, autor: str
+) -> None:
+    """Um ficheiro que deixa de estar `PRONTO` sai de `validados` (P-54, decisão 1; F5-T15).
+
+    Chama-se como último passo antes do `commit`. Só se apaga o nome da última `preparacao` em `validados` e só se
+    tiver o SHA-256 dela; com outro conteúdo fica como está. Cada caso fica na auditoria (`retirada_validados`). Se
+    ler ou apagar falhar, levanta `ErroArquivo` e quem chama não grava nada. A entrada e o arquivo não se tocam.
+    """
+    if estado_antes != PRONTO:
+        return
+    preparacao = sessao.scalars(
+        select(Preparacao).where(Preparacao.ficheiro_id == ficheiro.id).order_by(Preparacao.id.desc())
+    ).first()
+    if preparacao is None or preparacao.destino is None:
+        return
+    destino = config.pasta_validados / preparacao.destino
+    versao = sessao.get(Versao, preparacao.versao_id)
+    try:
+        if not destino.exists():
+            resultado = "já não estava em validados: nada retirado"
+        else:
+            lido = _sha256(destino.read_bytes())
+            if lido != preparacao.sha256:
+                resultado = (
+                    f"não retirada: o ficheiro tem o SHA-256 {lido}, que não é o da preparação (outro PC ou outro "
+                    "programa: D-55); fica como está"
+                )
+            else:
+                os.remove(destino)
+                resultado = "retirada"
+    except OSError:
+        raise ErroArquivo(
+            f"Não foi possível retirar de validados a cópia preparada para envio ({destino}): verifique se o ficheiro "
+            "está aberto noutro programa ou noutro PC e se há permissão para o ler e apagar na pasta validados. "
+            f"{consequencia}"
+        ) from None
+    registar(
+        sessao,
+        "retirada_validados",
+        f"validados/{preparacao.destino}: cópia da versão {versao.numero}, SHA-256 {preparacao.sha256}: {resultado}; "
+        f"motivo: {motivo}; estado anterior {PRONTO}, agora {ficheiro.estado}",
+        autor=autor,
+        ficheiro=ficheiro,
+        versao=versao,
+    )
 
 
 # --- revalidação a pedido (F2-T8) -------------------------------------------------------------------------------
@@ -353,7 +456,8 @@ def _revalidar(config: Config, fabrica_sessoes, ficheiro_id: int, autor: str) ->
         if ficheiro.estado not in ESTADOS_REVALIDAVEIS:
             raise ErroRevalidacao(
                 f"O ficheiro está no estado {ficheiro.estado}: a revalidação a pedido só se faz nos estados que a "
-                f"validação dá e em CORRIGIDO ({', '.join(ESTADOS_ORDENADOS)}). Nada foi alterado."
+                f"validação dá, em CORRIGIDO e nos da preparação para envio ({', '.join(ESTADOS_ORDENADOS)}). "
+                "Nada foi alterado."
             )
         versao = ficheiro.versoes[-1]
         ident = identificar(versao.nome)
@@ -399,6 +503,12 @@ def _revalidar(config: Config, fabrica_sessoes, ficheiro_id: int, autor: str) ->
             ficheiro=ficheiro,
             versao=versao,
         )
+        try:
+            _retirar_copia_de_validados(
+                sessao, config, ficheiro, estado_antes, "revalidação", "Não se revalida e nada foi alterado.", autor
+            )
+        except ErroArquivo as erro:
+            raise ErroRevalidacao(str(erro)) from None
         sessao.commit()
         return relatorio
 

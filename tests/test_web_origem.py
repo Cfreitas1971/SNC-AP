@@ -15,7 +15,7 @@ from starlette.datastructures import Headers
 from starlette.routing import Route
 
 import construtores as construtor
-from app.core.modelos import Ficheiro, ResultadoRegra, Versao
+from app.core.modelos import Envio, Ficheiro, Preparacao, ResultadoRegra, Versao
 from app.web.main import criar_app
 from app.web.origem import motivo_de_recusa
 from conftest import config_temporaria
@@ -42,8 +42,20 @@ class AmbienteOrigem(Ambiente):
         with self.app.state.fabrica() as sessao:
             base["ficheiros"] = sessao.scalar(select(func.count()).select_from(Ficheiro))
             base["resultados"] = sessao.scalar(select(func.count()).select_from(ResultadoRegra))
+            base["preparacoes"] = sessao.scalar(select(func.count()).select_from(Preparacao))
+            base["envios"] = sessao.scalar(select(func.count()).select_from(Envio))
+            # lote 5: uma consulta («Verificar agora») mudaria estes campos
+            base["consultas"] = [
+                (e.estado, e.n_consultas, e.mensagem, e.ultima_consulta_em, e.resposta_bruta)
+                for e in sessao.scalars(select(Envio).order_by(Envio.id))
+            ]
         base["arquivo"] = sorted(
             str(p.relative_to(self.config.pasta_arquivo)) for p in self.config.pasta_arquivo.rglob("*") if p.is_file()
+        )
+        base["validados"] = sorted(
+            str(p.relative_to(self.config.pasta_validados))
+            for p in self.config.pasta_validados.rglob("*")
+            if p.is_file()
         )
         return base
 
@@ -51,6 +63,20 @@ class AmbienteOrigem(Ambiente):
 @pytest.fixture
 def amb(tmp_path):
     return AmbienteOrigem(tmp_path)
+
+
+def _envio_pendente(amb) -> int:
+    """Lote 5: um envio `ENVIADO` do modo `simulado`, que «Verificar agora» consultaria, para o `{envio_id}`."""
+    with amb.app.state.fabrica() as sessao:
+        ficheiro = sessao.get(Ficheiro, amb.id)
+        envio = Envio(
+            ficheiro_id=ficheiro.id, versao_id=ficheiro.versoes[-1].id, modo="simulado", autor="teste", ano=2026,
+            tipo_ficheiro="DTAS", periodo="001", designacao=NOME, sha256="0" * 64, tamanho=1, estado="ENVIADO",
+            identificador="SIMULADO-aceite-1-0123abcd", n_consultas=0,
+        )
+        sessao.add(envio)
+        sessao.commit()
+        return envio.id
 
 
 # 35 ---------------------------------------------------------------------------------------------------------
@@ -212,8 +238,8 @@ def test_ler_entrada_de_um_navegador_legitimo_funciona(tmp_path, cabecalhos):
 def test_todas_as_rotas_post_recusam_pedidos_de_fora_e_nada_muda(amb):
     """Como o percurso das rotas GET (E-045, E-130): percorre as rotas da aplicação. Uma rota `POST` nova (por
     exemplo o envio, da Fase 5) entra aqui sozinha; um parâmetro de caminho sem valor de teste falha."""
+    valores = {"ficheiro_id": str(amb.id), "envio_id": str(_envio_pendente(amb))}
     antes = amb.instantaneo()
-    valores = {"ficheiro_id": str(amb.id)}
     percorridas = 0
     for rota in amb.app.routes:
         if not isinstance(rota, Route) or "POST" not in (rota.methods or ()):
@@ -227,5 +253,7 @@ def test_todas_as_rotas_post_recusam_pedidos_de_fora_e_nada_muda(amb):
         assert r.status_code == 403, caminho
         assert "Pedido recusado" in r.text and "Envio: simulado" in r.text, caminho
         percorridas += 1
-    assert percorridas >= 4  # `/ler-entrada`, `/ficheiros/{id}/revalidar`, `…/formulario` e `…/formulario/calcular`
+    # `/ler-entrada`, `/ficheiros/{id}/revalidar`, `…/formulario`, `…/formulario/calcular`, `…/preparar`, `…/enviar`
+    # e `/envios/{envio_id}/verificar`
+    assert percorridas >= 7
     assert amb.instantaneo() == antes

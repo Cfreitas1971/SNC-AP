@@ -15,6 +15,7 @@ import hashlib
 import os
 import shutil
 import sys
+import time
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -26,6 +27,10 @@ from app.normas.perfis import PERFIS, TIPOS, Perfil  # noqa: E402
 
 BOM = b"\xef\xbb\xbf"
 NOME_SCRIPT = "scripts/gerar_xsd_trabalho.py"
+
+# E-190: novas tentativas quando o Windows recusa mudar o nome (antivírus, indexação).
+TENTATIVAS = 10
+PAUSA_S = 0.2
 
 # Impressões digitais (16 primeiros hex do SHA-256) dos XSD originais (L5 2.1): são as das
 # normas publicadas, não dados da EDIA. (NT2017, NT2026) por tipo e para os dois TiposDados.
@@ -307,14 +312,56 @@ def _nomes_xsd(perfil: Perfil) -> list[tuple[str, str]]:
     return nomes
 
 
+def _mover(origem: Path, destino: Path) -> None:
+    """`os.replace` com novas tentativas, durante pouco tempo, quando o Windows o recusa por outro processo ter o
+    ficheiro ou a pasta aberta (antivírus, indexação): E-190. Outro erro sai à primeira."""
+    for tentativa in range(1, TENTATIVAS + 1):
+        try:
+            os.replace(origem, destino)
+            return
+        except PermissionError:
+            if tentativa == TENTATIVAS:
+                raise
+            time.sleep(PAUSA_S)
+
+
+def _trocar_pasta(nova: Path, alvo: Path, reserva: Path) -> None:
+    """Põe `nova` no lugar de `alvo` sem nunca deixar `alvo` em falta (E-190): o antigo passa primeiro a `reserva` e
+    volta ao lugar se a troca falhar. Só depois da troca feita se apaga a reserva."""
+    if alvo.exists():
+        reserva.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            _mover(alvo, reserva)
+        except OSError as exc:
+            raise ErroGeracao(f"Não foi possível substituir {alvo} ({exc}): ficou como estava. Volte a correr o script.") from exc
+    try:
+        _mover(nova, alvo)
+    except OSError as exc:
+        if not reserva.exists():
+            raise ErroGeracao(f"Não foi possível criar {alvo} ({exc}). Volte a correr o script.") from exc
+        try:
+            _mover(reserva, alvo)
+        except OSError:
+            raise ErroGeracao(
+                f"Não foi possível substituir {alvo} ({exc}) nem repor a pasta antiga, que ficou em {reserva}. "
+                "Volte a correr o script, que gera tudo de novo a partir de dados\\."
+            ) from exc
+        raise ErroGeracao(
+            f"Não foi possível substituir {alvo} ({exc}): a pasta antiga foi reposta. Volte a correr o script."
+        ) from exc
+    shutil.rmtree(reserva, ignore_errors=True)
+
+
 def gerar(pasta_dados: Path, destino: Path) -> Relatorio:
     """Gera as cópias de trabalho e as tabelas em `destino` (faz de `app/normas`)."""
     pasta_dados = Path(pasta_dados)
     destino = Path(destino)
     destino.mkdir(parents=True, exist_ok=True)
     temporaria = destino.parent / (destino.name + ".gerar_tmp")
-    if temporaria.exists():
-        shutil.rmtree(temporaria)
+    antiga = destino.parent / (destino.name + ".gerar_antigo")  # reservas da troca (E-190)
+    for pasta in (temporaria, antiga):
+        if pasta.exists():
+            shutil.rmtree(pasta)
     temporaria.mkdir(parents=True)
 
     relatorio = Relatorio()
@@ -366,18 +413,19 @@ def gerar(pasta_dados: Path, destino: Path) -> Relatorio:
         relatorio.correcoes_md = _escrever_correcoes_md(relatorio)
         (temporaria / "CORRECOES.md").write_bytes(relatorio.correcoes_md.encode("utf-8"))
 
-        # Só no fim se substitui o que estava (xsd_trabalho/ e tabelas/ de cada perfil e CORRECOES.md).
+        # Só no fim se substitui o que estava (xsd_trabalho/ e tabelas/ de cada perfil e CORRECOES.md); cada pasta
+        # antiga passa a uma reserva e volta se a troca falhar (E-190).
         for perfil in PERFIS.values():
             pasta_perfil = destino / perfil.pasta.name
             pasta_perfil.mkdir(parents=True, exist_ok=True)
             for sub in ("xsd_trabalho", "tabelas"):
                 alvo = pasta_perfil / sub
-                if alvo.exists():
-                    shutil.rmtree(alvo)
-                os.replace(temporaria / perfil.pasta.name / sub, alvo)
-        os.replace(temporaria / "CORRECOES.md", destino / "CORRECOES.md")
+                _trocar_pasta(temporaria / perfil.pasta.name / sub, alvo, antiga / perfil.pasta.name / sub)
+        _mover(temporaria / "CORRECOES.md", destino / "CORRECOES.md")
     finally:
         shutil.rmtree(temporaria, ignore_errors=True)
+        if antiga.exists() and not any(p.is_file() for p in antiga.rglob("*")):
+            shutil.rmtree(antiga, ignore_errors=True)
     return relatorio
 
 

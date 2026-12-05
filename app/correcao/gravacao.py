@@ -45,7 +45,7 @@ from app.correcao.grelha import (
 from app.correcao.xml import FormaNaoReproduzivel, gerar, texto_do_valor
 from app.normas.catalogo import carregar_catalogo, motivo_nao_verificada
 from app.normas.perfis import PERFIS, Perfil
-from app.rececao.leitura import BLOQUEIO, ErroArquivo, arquivar, revalidar_sem_bloqueio
+from app.rececao.leitura import BLOQUEIO, ErroArquivo, ErroArquivoNaoConfere, arquivar, revalidar_sem_bloqueio
 from app.rececao.nomes import IdentificacaoNome, identificar
 from app.validacao.niveis import RelatorioValidacao, validar
 from app.validacao.ocorrencias import Ocorrencia
@@ -172,7 +172,9 @@ def _carregar(config: Config, fabrica_sessoes, ficheiro_id: int) -> _Contexto | 
         if ficheiro.estado not in ESTADOS_DE_VALIDACAO:
             return Recusa(
                 f"O ficheiro está no estado {ficheiro.estado}: o formulário só abre e grava nos estados da validação "
-                "(RECEBIDO, COM_ERROS, COM_AVISOS e VALIDO). Em CORRIGIDO, revalide primeiro a versão gravada."
+                "(RECEBIDO, COM_ERROS, COM_AVISOS e VALIDO). Em CORRIGIDO, revalide primeiro a versão gravada. Em "
+                "PRONTO ou VALIDADO_PARA_TDC, revalide primeiro o ficheiro: volta ao estado da validação e deixa de "
+                "estar preparado para envio."
             )
         versoes = list(ficheiro.versoes)
         ultima = versoes[-1]
@@ -393,6 +395,10 @@ def _gravar(
             return Resultado(recusa=Recusa(_MENSAGEM_DESATUALIZADO))
         try:
             caminho = arquivar(dados, sha, ctx.ident, config.pasta_arquivo)
+        except ErroArquivoNaoConfere as erro:  # antes de `ErroArquivo`, que a inclui (P-56; E-178)
+            registar(sessao, "arquivo_nao_confere", erro.detalhe, autor=autor, ficheiro=ficheiro)
+            sessao.commit()
+            return Resultado(recusa=Recusa(f"{erro} Nenhuma versão foi gravada."))
         except ErroArquivo as erro:
             return Resultado(recusa=Recusa(f"{erro} Nada foi gravado."))
         except OSError:

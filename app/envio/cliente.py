@@ -5,6 +5,8 @@ sockets, com um endereço fictício `.invalid`); no `pre_producao`, o endereço 
 da pré-produção) com a verificação TLS da F5-T3, sempre ligada. O modo de produção não existe nesta versão (P-53).
 
 A credencial lê-se a cada operação e só entra no envelope: nunca num atributo, log, mensagem ou exceção.
+Na consulta que falha com resposta, a exceção leva o corpo da resposta (só `bytes`, limitado), nunca o pedido
+(E-191, I-125).
 Não há reenvio automático (F5-T8): cada chamada faz um só pedido.
 """
 from __future__ import annotations
@@ -18,7 +20,8 @@ from urllib.parse import urlsplit
 
 import httpx
 
-from app.core.modelos import ENVIADO
+# Estados do envio que o cliente devolve (F5-T8): as constantes de `app/core/modelos.py` (I-96, I-105).
+from app.core.modelos import ENVIADO, ERRO_SUBMISSAO, FALHA_COMUNICACAO
 from app.envio import ANFITRIAO_PRE_PRODUCAO
 from app.envio.contrato import (
     OPERACAO_CONSULTAR,
@@ -35,11 +38,6 @@ from app.envio.contrato import (
 from app.envio.credenciais import NOME_CREDENCIAL, ler_credencial
 from app.envio.simulador import Simulador
 
-# Estados do envio que o cliente devolve (F5-T8). Passam para `app/core/modelos.py` com as outras constantes do
-# envio no lote 3.
-ERRO_SUBMISSAO = "ERRO_SUBMISSAO"
-FALHA_COMUNICACAO = "FALHA_COMUNICACAO"
-
 # Endereço fictício do simulador: `.invalid` nunca resolve (RFC 2606) e o MockTransport nem o tenta.
 ENDERECO_SIMULADOR = "https://simulador.invalid/catalogoEE3A77.asmx"
 
@@ -52,13 +50,31 @@ TEMPO_CONSULTA_S = 60
 
 MENSAGEM_CERTIFICADO = "o certificado do servidor não foi validado: confirme o SNCAP_S3CP_CA"
 
+# Limite do corpo da resposta que uma falha de consulta leva (E-191, I-125): cabe qualquer Fault ou página de erro.
+LIMITE_CORPO_BYTES = 262_144
+
+
+def limitar_corpo(dados: bytes) -> bytes:
+    """`dados` até `LIMITE_CORPO_BYTES`; acima, cortado em bytes e seguido do marcador com o tamanho total."""
+    if len(dados) <= LIMITE_CORPO_BYTES:
+        return dados
+    return dados[:LIMITE_CORPO_BYTES] + b"\n[truncado: %d bytes no total]" % len(dados)
+
 
 class EnvioProibido(Exception):
     """Períodos 013 e 014: validam-se e nunca se enviam por webservice (restrição 11)."""
 
 
 class FalhaComunicacao(Exception):
-    """Resultado desconhecido numa consulta: ligação, TLS, tempo esgotado, HTTP ou resposta ilegível."""
+    """Resultado desconhecido numa consulta: ligação, TLS, tempo esgotado, HTTP ou resposta ilegível.
+
+    `corpo`: bytes da resposta recebida (limitados por `limitar_corpo`), ou `None` se não houve resposta; nunca o
+    pedido (E-191, I-125). Só por palavra-chave: os argumentos posicionais ficam em `args`.
+    """
+
+    def __init__(self, *args, corpo: bytes | None = None):
+        super().__init__(*args)
+        self.corpo = corpo
 
 
 @dataclass(frozen=True)
@@ -179,20 +195,33 @@ class Cliente:
         return ResultadoSubmissao(ENVIADO, identificador=identificador)
 
     def consultar(self, identificador: str) -> LinhaDataSet:
-        """`Obter_RelatorioDoFicheiroSubmetido`. SOAP Fault → `ErroDoServico`; o resto → `FalhaComunicacao`."""
+        """`Obter_RelatorioDoFicheiroSubmetido`. SOAP Fault → `ErroDoServico`; o resto → `FalhaComunicacao`.
+
+        Se houve resposta, a exceção leva o corpo da resposta (`corpo`), nunca o pedido (E-191)."""
+        return self.consultar_com_resposta(identificador)[0]
+
+    def consultar_com_resposta(self, identificador: str) -> tuple[LinhaDataSet, bytes]:
+        """Como `consultar`, mais o corpo da resposta (para a coluna `resposta_bruta`; nunca o pedido).
+
+        Na falha com resposta, a exceção leva o corpo da resposta, limitado (`limitar_corpo`), nunca o pedido;
+        levanta-se fora do `except`, sem encadear exceções (E-191, I-125)."""
         estado, dados = self._pedir(
             OPERACAO_CONSULTAR, lambda u, s: envelope_consultar(u, s, identificador), TEMPO_CONSULTA_S
         )
-        falha = None
+        falha = servico = None
         try:
             linha = ler_consulta(dados)
+        except ErroDoServico as exc:
+            servico = (exc.mensagem, exc.codigo)
         except RespostaIlegivel as exc:
             falha = f"resposta ilegível (HTTP {estado}): {exc}"
+        if servico is not None:
+            raise ErroDoServico(*servico, corpo=limitar_corpo(dados))
         if falha is None and estado != 200:
             falha = f"resposta HTTP {estado} inesperada"
         if falha is not None:
-            raise FalhaComunicacao(falha)
-        return linha
+            raise FalhaComunicacao(falha, corpo=limitar_corpo(dados))
+        return linha, dados
 
 
 def criar_cliente(config, leitor_credenciais=ler_credencial, simulador: Simulador | None = None) -> Cliente:

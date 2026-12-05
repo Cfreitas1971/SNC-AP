@@ -7,19 +7,23 @@ import threading
 import time
 from dataclasses import replace
 
+import httpx
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import select
 from starlette.routing import Route
 
-from app.core.modelos import Ficheiro
+from app.core.modelos import Envio, Ficheiro
+from app.envio.cliente import ENDERECO_SIMULADOR, Cliente
+from app.envio.simulador import Simulador
 from app.web.main import criar_app
 import construtores as construtor
-from conftest import RAIZ, SINTETICOS, config_temporaria, copiar_sintetico
+from conftest import RAIZ, SINTETICOS, RelogioFalso, config_temporaria, copiar_sintetico
 
 BA = "5034501892026001MBA.xml"
 DTAS = "5034501892026001MDTAS.xml"
 DTAS_VALIDO = construtor.nome_do_ficheiro("DTAS", "002")  # E-130: um DTAS que o formulário de correção abre
+DTAS_PRONTO = construtor.nome_do_ficheiro("DTAS", "003")  # F5, lote 4: um DTAS PRONTO, que a confirmação de envio abre
 
 
 def _entrada_de_teste(config):
@@ -108,15 +112,42 @@ def test_todas_as_rotas_get_tem_simulado_e_nada_externo(app_e_cliente):
     ficheiros recebe, numa lista explícita, o id de um que serve; as outras recebem o id do BA."""
     app, cliente = app_e_cliente
     (app.state.config.pasta_entrada / DTAS_VALIDO).write_bytes(construtor.dtas("002"))
+    (app.state.config.pasta_entrada / DTAS_PRONTO).write_bytes(construtor.dtas("003"))
     cliente.post("/ler-entrada")
     ids = _ids(app)
     with app.state.fabrica() as sessao:
         dtas_valido = sessao.scalars(select(Ficheiro).where(Ficheiro.tipo == "DTAS", Ficheiro.periodo == "002")).one()
         assert dtas_valido.estado == "VALIDO"  # senão o 200 do formulário deixava de ser o que se testa
         id_dtas_valido = dtas_valido.id
-    valores = {"ficheiro_id": str(ids["BA"])}
+        dtas_pronto = sessao.scalars(select(Ficheiro).where(Ficheiro.tipo == "DTAS", Ficheiro.periodo == "003")).one()
+        id_dtas_pronto, versao_pronta = dtas_pronto.id, dtas_pronto.versoes[-1].id
+    r = cliente.post(
+        f"/ficheiros/{id_dtas_pronto}/preparar", content=f"versao_id={versao_pronta}",
+        headers={"Content-Type": "application/x-www-form-urlencoded"},
+    )
+    assert r.status_code == 303  # senão o 200 da confirmação de envio deixava de ser o que se testa
+    # lote 5: um envio rejeitado (simulador local, MockTransport) dá o `{envio_id}` do detalhe, com o relatório
+    simulador = Simulador("rejeitado", 0, RelogioFalso())
+    app.state.criar_cliente_envio = lambda: Cliente(
+        httpx.Client(transport=httpx.MockTransport(simulador.tratar)), ENDERECO_SIMULADOR, lambda: ("u", "s"), "simulado"
+    )
+    confirmacao = cliente.get(f"/ficheiros/{id_dtas_pronto}/enviar").text
+    campos = dict(re.findall(r'name="(versao_id|sha256|ultima_tentativa)" value="([^"]*)"', confirmacao))
+    r = cliente.post(
+        f"/ficheiros/{id_dtas_pronto}/enviar", content="&".join(f"{k}={v}" for k, v in campos.items()) + "&confirmo=sim",
+        headers={"Content-Type": "application/x-www-form-urlencoded"},
+    )
+    assert r.status_code == 303 and r.headers["location"].startswith("/envios/")
+    envio_id = r.headers["location"].removeprefix("/envios/")
+    assert cliente.post(f"/envios/{envio_id}/verificar").status_code == 303
+    with app.state.fabrica() as sessao:
+        assert sessao.get(Envio, int(envio_id)).estado == "REJEITADO"  # senão o relatório não se percorria
+    valores = {"ficheiro_id": str(ids["BA"]), "envio_id": envio_id}
     # rotas que só servem certos ficheiros recebem o id de um que serve (E-130); as outras, o do BA
-    valores_por_rota = {"/ficheiros/{ficheiro_id}/formulario": {"ficheiro_id": str(id_dtas_valido)}}
+    valores_por_rota = {
+        "/ficheiros/{ficheiro_id}/formulario": {"ficheiro_id": str(id_dtas_valido)},
+        "/ficheiros/{ficheiro_id}/enviar": {"ficheiro_id": str(id_dtas_pronto)},  # F5-T11: só um PRONTO
+    }
     caminhos_get = set()
     percorridas = 0
     for rota in app.routes:
@@ -135,7 +166,9 @@ def test_todas_as_rotas_get_tem_simulado_e_nada_externo(app_e_cliente):
         assert "Envio: simulado" in r.text, caminho
         assert not re.search(r"https?://", r.text), caminho
         percorridas += 1
-    assert percorridas >= 4  # `/`, `/ficheiros/{ficheiro_id}`, `/catalogo` e `/ficheiros/{ficheiro_id}/formulario`
+    # `/`, `/ficheiros/{ficheiro_id}`, `/catalogo`, `/ficheiros/{ficheiro_id}/formulario`, `/envio`,
+    # `/ficheiros/{ficheiro_id}/enviar` e `/envios/{envio_id}`
+    assert percorridas >= 7
     assert set(valores_por_rota) <= caminhos_get  # uma entrada para uma rota que deixou de existir falha
 
     proibidas = {"/docs", "/redoc", "/openapi.json", "/docs/oauth2-redirect"}
@@ -561,9 +594,8 @@ def html_escapado(texto: str) -> str:
     return str(escape(texto))
 
 
-ESTADOS_DEPOIS_DA_VALIDACAO = [  # MEGA_PROMPT §7.4
-    "CONVERTIDO", "PRONTO", "ENVIADO", "EM_VALIDACAO_S3CP", "ACEITE", "ACEITE_COM_AVISOS",
-    "REJEITADO", "VALIDADO_PARA_TDC",
+ESTADOS_DEPOIS_DA_VALIDACAO = [  # MEGA_PROMPT §7.4, menos PRONTO e VALIDADO_PARA_TDC, que se revalidam (F5-T12)
+    "CONVERTIDO", "ENVIADO", "EM_VALIDACAO_S3CP", "ACEITE", "ACEITE_COM_AVISOS", "REJEITADO",
 ]
 
 

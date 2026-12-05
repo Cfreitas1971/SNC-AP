@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block titulo %}Substituir o ficheiro em validados{% endblock %}
+{% block conteudo %}
+<section class="cartao">
+  <h1>Substituir o ficheiro em validados?</h1>
+  <p class="aviso">Na pasta validados já existe um ficheiro com o nome <span class="mono">{{ c.nome }}</span> e outro conteúdo (uma versão anterior deste ficheiro ou uma cópia feita noutro PC). Nada foi alterado.</p>
+  <div class="tabela-envolve">
+    <table class="tabela">
+      <tbody>
+        <tr><th>Ficheiro em validados</th><td class="mono">{{ c.destino }}</td></tr>
+        <tr><th>SHA-256 do ficheiro que lá está</th><td class="mono">{{ c.sha256_existente }}</td></tr>
+        <tr><th>SHA-256 da versão {{ c.versao_numero }}, a preparar</th><td class="mono">{{ c.sha256_versao }}</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Ao confirmar, o ficheiro que lá está é substituído pelos bytes da versão {{ c.versao_numero }}, lidos do arquivo; os dois SHA-256 ficam na auditoria.</p>
+  <form method="post" action="/ficheiros/{{ c.ficheiro_id }}/preparar">
+    <input type="hidden" name="versao_id" value="{{ c.versao_id }}">
+    <input type="hidden" name="substituir" value="sim">
+    <input type="hidden" name="sha256_existente" value="{{ c.sha256_existente }}">
+    <button type="submit">Substituir e preparar para envio</button>
+  </form>
+  <p><a href="/ficheiros/{{ c.ficheiro_id }}">Cancelar e voltar ao ficheiro</a></p>
+</section>
+{% endblock %}

@@ -27,9 +27,11 @@ from app.core.modelos import (
     COM_AVISOS,
     COM_ERROS,
     ESTADOS_REVALIDAVEIS,
+    PRONTO,
     RECEBIDO,
     VALIDO,
     Alteracao,
+    Envio,
     Ficheiro,
     ResultadoRegra,
     ResultadoValidacao,
@@ -40,6 +42,9 @@ from app.core.modelos import (
 from app.normas.catalogo import IMPLEMENTACOES, NIVEIS, Catalogo, Regra, carregar_catalogo, motivo_nao_verificada
 from app.normas.perfis import PERFIS, TIPOS
 from app.rececao.leitura import ErroRevalidacao, ler_entrada, revalidar
+from app.envio.servico import fechar_submissoes_interrompidas
+from app.envio.validados import PERIODOS_TDC, pode_preparar
+from app.web import envio as rotas_envio
 from app.web.correcao import pode_corrigir, registar_rotas
 from app.web.origem import MENSAGEM_PEDIDO_DE_OUTRO_SITIO, motivo_de_recusa
 from app.validacao.niveis import TEXTO_ESTRUTURA_VALIDA
@@ -232,13 +237,17 @@ def criar_app(config: Config | None = None) -> FastAPI:
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
-        tarefa = None
+        try:  # F5-T9: um envio que ficou A_SUBMETER passa a FALHA_COMUNICACAO; nada se submete
+            await asyncio.to_thread(fechar_submissoes_interrompidas, app.state.fabrica)
+        except Exception:
+            log.exception("Falha ao fechar os envios que ficaram a meio da submissão")
+        tarefas = [asyncio.create_task(rotas_envio.ciclo_consulta(app))]  # F5-T10
         if config.intervalo_leitura_s > 0:
-            tarefa = asyncio.create_task(_ciclo_leitura(app))
+            tarefas.append(asyncio.create_task(_ciclo_leitura(app)))
         try:
             yield
         finally:
-            if tarefa is not None:
+            for tarefa in tarefas:
                 tarefa.cancel()
                 try:
                     await tarefa
@@ -414,6 +423,16 @@ def criar_app(config: Config | None = None) -> FastAPI:
                 "e_a_ultima": escolhida.id == ficheiro.versoes[-1].id,
                 "pode_revalidar": ficheiro.estado in ESTADOS_REVALIDAVEIS,
                 "pode_corrigir": escolhida.id == ficheiro.versoes[-1].id and pode_corrigir(sessao, ficheiro),
+                "pode_preparar": escolhida.id == ficheiro.versoes[-1].id and pode_preparar(ficheiro),
+                "periodo_tdc": ficheiro.periodo in PERIODOS_TDC,
+                # I-114 (lote 5): «Enviar…» abre a confirmação (GET, não envia nada) de um PRONTO, na última versão
+                "pode_enviar": escolhida.id == ficheiro.versoes[-1].id
+                and ficheiro.estado == PRONTO
+                and ficheiro.periodo not in PERIODOS_TDC,
+                "envios": list(
+                    sessao.scalars(select(Envio).where(Envio.ficheiro_id == ficheiro.id).order_by(Envio.id.desc())).all()
+                ),
+                "versoes_por_id": {v.id: v.numero for v in ficheiro.versoes},
                 "alteracoes": alteracoes,
                 "versao_de_partida": versao_de_partida,
                 "ocorrencias": [o for o in ocorrencias if o not in da_aplicacao],
@@ -471,4 +490,5 @@ def criar_app(config: Config | None = None) -> FastAPI:
         return RedirectResponse(f"/ficheiros/{ficheiro_id}", status_code=303)
 
     registar_rotas(app, config, fabrica, templates, pagina, pagina_de_erro, _CLASSE_SELO.get, ID_MAXIMO)
+    rotas_envio.registar_rotas(app, config, fabrica, pagina, pagina_de_erro, ID_MAXIMO)
     return app

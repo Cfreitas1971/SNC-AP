@@ -3,12 +3,13 @@ from __future__ import annotations
 
 import dataclasses
 import hashlib
+import os
 import pathlib
 
 import pytest
 from sqlalchemy import func, select
 
-from app.core.modelos import Auditoria, Ficheiro, Versao
+from app.core.modelos import Auditoria, Ficheiro, ResultadoValidacao, Versao
 from app.normas.perfis import TIPOS
 from app.rececao import nomes
 from app.rececao import leitura
@@ -393,6 +394,297 @@ def test_leitura_com_arquivo_longo_diz_a_causa(tmp_path):
     with fabrica() as sessao:
         assert sessao.scalar(select(func.count()).select_from(Versao)) == 0
         assert origem.name in _detalhe_da_leitura(sessao)
+
+
+# 6.1 arquivado que não confere depois de gravado, e falha ao gravar no arquivo (E-178) ---
+
+ESTRAGADO = b"<estragado/>"
+
+
+class _OsQueEstraga:
+    """O `os` de app.rececao.leitura com um `replace` que faz a troca verdadeira e depois escreve outros bytes no
+    destino: simula um arquivado que, depois de gravado, já não tem os bytes lidos da entrada (falha do disco, da rede
+    ou de outro programa). O resto é o `os` verdadeiro (o módulo usa-o também em `_listar`, `_comprimento` e
+    `_retirar_copia_de_validados`). O `remove` é o verdadeiro, mas fica registado em `apagados` (passo 3)."""
+
+    def __init__(self, conteudo: bytes):
+        self.conteudo = conteudo
+        self.destinos: list[pathlib.Path] = []
+        self.apagados: list[pathlib.Path] = []
+
+    def __getattr__(self, nome):
+        return getattr(os, nome)
+
+    def replace(self, origem, destino):
+        os.replace(origem, destino)
+        self.destinos.append(pathlib.Path(destino))
+        pathlib.Path(destino).write_bytes(self.conteudo)
+
+    def remove(self, caminho):
+        self.apagados.append(pathlib.Path(caminho))
+        os.remove(caminho)
+
+
+class _OsQueFalha:
+    """O `os` de app.rececao.leitura com um `replace` que falha sem fazer nada; o resto é o verdadeiro."""
+
+    def __init__(self):
+        self.chamadas = 0
+
+    def __getattr__(self, nome):
+        return getattr(os, nome)
+
+    def replace(self, origem, destino):
+        self.chamadas += 1
+        raise PermissionError(13, "ficheiro aberto noutro programa (teste)")
+
+
+def _ficheiros_do_arquivo(pasta: pathlib.Path) -> dict[str, str]:
+    """Caminho relativo (com `/`) -> SHA-256 de cada ficheiro do arquivo, em todas as subpastas."""
+    if not pasta.exists():
+        return {}
+    return {
+        p.relative_to(pasta).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+        for p in pasta.rglob("*")
+        if p.is_file()
+    }
+
+
+def _base(fabrica) -> dict:
+    """O que a receção grava na base, para comparar antes e depois."""
+    with fabrica() as sessao:
+        return {
+            "ficheiros": [(f.tipo, f.estado) for f in sessao.scalars(select(Ficheiro).order_by(Ficheiro.id))],
+            "versoes": [(v.numero, v.sha256, v.caminho_arquivo) for v in sessao.scalars(select(Versao).order_by(Versao.id))],
+            "resultados": sessao.scalar(select(func.count()).select_from(ResultadoValidacao)),
+            "rececao": sessao.scalar(select(func.count()).select_from(Auditoria).where(Auditoria.acao == "rececao")),
+        }
+
+
+def test_arquivar_que_nao_confere_depois_de_gravar_levanta_erro_arquivo(tmp_path, monkeypatch):
+    ident = identificar(f"{NIF}2026001MBA.xml")
+    dados = b"<BA/>"
+    sha = hashlib.sha256(dados).hexdigest()
+    destino = tmp_path / "2026" / "001" / sha / ident.nome
+    falso = _OsQueEstraga(ESTRAGADO)
+    monkeypatch.setattr(leitura, "os", falso)
+    with pytest.raises(leitura.ErroArquivoNaoConfere) as erro:
+        arquivar(dados, sha, ident, tmp_path)
+    assert isinstance(erro.value, leitura.ErroArquivo)
+    assert falso.destinos == [destino]
+    assert falso.apagados == [destino]
+    assert not destino.exists()
+    mensagem = str(erro.value)
+    assert "O ficheiro arquivado não confere com o SHA-256" in mensagem and str(destino) in mensagem
+    assert "A cópia errada foi apagada do arquivo" in mensagem
+    assert _ficheiros_do_arquivo(tmp_path) == {}
+    detalhe = erro.value.detalhe
+    assert ident.nome in detalhe and f"2026/001/{sha}/{ident.nome}" in detalhe and sha in detalhe
+    assert hashlib.sha256(ESTRAGADO).hexdigest() in detalhe and "apagada do arquivo" in detalhe
+
+
+@pytest.mark.parametrize("caso", ["primeira", "versao_nova"])
+def test_arquivo_que_nao_confere_na_leitura_nao_cria_versao(tmp_path, monkeypatch, caso):
+    cfg = config_temporaria(tmp_path)
+    fabrica = nova_base(cfg)
+    origem = copiar_sintetico("5034501892026001MBA.xml", cfg.pasta_entrada)
+    if caso == "versao_nova":
+        assert ler_entrada(cfg, fabrica, autor="teste").novos == [origem.name]
+        _mudar_data(origem)
+    sha = hashlib.sha256(origem.read_bytes()).hexdigest()
+    relativo = f"2026/001/{sha}/{origem.name}"
+    destino = cfg.pasta_arquivo / "2026" / "001" / sha / origem.name
+    assert not destino.exists()
+    entrada_antes = impressoes(cfg.pasta_entrada)
+    arquivo_antes = _ficheiros_do_arquivo(cfg.pasta_arquivo)
+    base_antes = _base(fabrica)
+
+    falso = _OsQueEstraga(ESTRAGADO)
+    monkeypatch.setattr(leitura, "os", falso)
+    r = ler_entrada(cfg, fabrica, autor="teste")
+
+    assert falso.destinos == [destino]
+    assert falso.apagados == [destino]
+    assert not destino.exists()
+    assert [n for n, _ in r.erros] == [origem.name]
+    mensagem = r.erros[0][1]
+    assert "O ficheiro arquivado não confere com o SHA-256" in mensagem and str(destino) in mensagem
+    assert "A cópia errada foi apagada do arquivo" in mensagem
+    assert mensagem != leitura.MENSAGEM_REGISTO
+    assert r.novos == r.versoes_novas == r.sem_alteracao == []
+    assert _base(fabrica) == base_antes
+    with fabrica() as sessao:
+        detalhe = _detalhe_da_leitura(sessao)
+        nao_confere = sessao.scalars(select(Auditoria).where(Auditoria.acao == "arquivo_nao_confere")).all()
+        assert len(nao_confere) == 1
+        linha = nao_confere[0]
+        assert linha.autor == "teste" and linha.ficheiro_id is None
+        assert origem.name in linha.detalhe and relativo in linha.detalhe and sha in linha.detalhe
+        assert hashlib.sha256(ESTRAGADO).hexdigest() in linha.detalhe and "apagada do arquivo" in linha.detalhe
+    assert origem.name in detalhe and "erros (1)" in detalhe and "não confere com o SHA-256" in detalhe
+    assert impressoes(cfg.pasta_entrada) == entrada_antes
+    assert _ficheiros_do_arquivo(cfg.pasta_arquivo) == arquivo_antes
+
+    # A leitura seguinte, já sem a falha, recebe o ficheiro (P-56).
+    monkeypatch.setattr(leitura, "os", os)
+    r2 = ler_entrada(cfg, fabrica, autor="teste")
+    assert r2.erros == []
+    if caso == "primeira":
+        assert r2.novos == [origem.name]
+    else:
+        assert r2.versoes_novas == [origem.name]
+    assert hashlib.sha256(destino.read_bytes()).hexdigest() == sha
+    with fabrica() as sessao:
+        ultima = sessao.scalars(select(Versao).order_by(Versao.id.desc())).first()
+        assert (ultima.sha256, ultima.caminho_arquivo) == (sha, relativo)
+        assert sessao.scalar(
+            select(func.count()).select_from(Auditoria).where(Auditoria.acao == "arquivo_nao_confere")
+        ) == 1
+
+
+class _OsQueEstragaENaoApaga(_OsQueEstraga):
+    """Como `_OsQueEstraga`, mas o `remove` regista o caminho e falha sem apagar."""
+
+    def remove(self, caminho):
+        self.apagados.append(pathlib.Path(caminho))
+        raise PermissionError(13, "ficheiro aberto noutro programa (teste)")
+
+
+def test_arquivado_que_nao_confere_e_nao_se_apaga_fica_e_a_mensagem_manda_apagar_a_mao(tmp_path, monkeypatch):
+    cfg = config_temporaria(tmp_path)
+    fabrica = nova_base(cfg)
+    origem = copiar_sintetico("5034501892026001MBA.xml", cfg.pasta_entrada)
+    sha = hashlib.sha256(origem.read_bytes()).hexdigest()
+    destino = cfg.pasta_arquivo / "2026" / "001" / sha / origem.name
+    entrada_antes = impressoes(cfg.pasta_entrada)
+    base_antes = _base(fabrica)
+
+    falso = _OsQueEstragaENaoApaga(ESTRAGADO)
+    monkeypatch.setattr(leitura, "os", falso)
+    r = ler_entrada(cfg, fabrica, autor="teste")
+
+    assert falso.apagados == [destino]
+    assert [n for n, _ in r.erros] == [origem.name]
+    mensagem = r.erros[0][1]
+    assert "O ficheiro arquivado não confere com o SHA-256 lido" in mensagem and str(destino) in mensagem
+    assert "Não foi possível apagar a cópia errada" in mensagem and "Apague-a à mão" in mensagem
+    assert "PermissionError" not in mensagem and "Errno" not in mensagem and "(teste)" not in mensagem
+    assert r.novos == []
+    assert _base(fabrica) == base_antes
+    assert destino.read_bytes() == ESTRAGADO
+    assert impressoes(cfg.pasta_entrada) == entrada_antes
+    with fabrica() as sessao:
+        nao_confere = sessao.scalars(select(Auditoria).where(Auditoria.acao == "arquivo_nao_confere")).all()
+        assert len(nao_confere) == 1
+        detalhe = nao_confere[0].detalhe
+    assert origem.name in detalhe and "não foi possível apagá-la" in detalhe
+    assert "PermissionError" in detalhe and "ficou no arquivo" in detalhe
+
+    # Sem a falha, a leitura seguinte não apaga o que não gravou: a cópia errada fica até alguém a apagar.
+    monkeypatch.setattr(leitura, "os", os)
+    r2 = ler_entrada(cfg, fabrica, autor="teste")
+    assert r2.erros == [
+        (origem.name, f"O destino do arquivo já existe com conteúdo diferente e não é sobrescrito: {destino}")
+    ]
+    assert _base(fabrica) == base_antes
+    assert destino.read_bytes() == ESTRAGADO
+
+
+def test_falha_ao_gravar_no_arquivo_nao_cria_versao_nem_deixa_temporario(tmp_path, monkeypatch):
+    cfg = config_temporaria(tmp_path)
+    fabrica = nova_base(cfg)
+    origem = copiar_sintetico("5034501892026001MBA.xml", cfg.pasta_entrada)
+    entrada_antes = impressoes(cfg.pasta_entrada)
+    falso = _OsQueFalha()
+    monkeypatch.setattr(leitura, "os", falso)
+    r = ler_entrada(cfg, fabrica, autor="teste")
+    assert falso.chamadas == 1
+    assert r.erros == [(origem.name, leitura.MENSAGEM_REGISTO)] and r.novos == []
+    assert _base(fabrica) == {"ficheiros": [], "versoes": [], "resultados": 0, "rececao": 0}
+    with fabrica() as sessao:
+        detalhe = _detalhe_da_leitura(sessao)
+    assert origem.name in detalhe and "PermissionError" in detalhe
+    assert _ficheiros_do_arquivo(cfg.pasta_arquivo) == {}  # nem temporário nem destino
+    assert impressoes(cfg.pasta_entrada) == entrada_antes
+
+
+class _OsQueTranca:
+    """O `os` de app.rececao.leitura com um `replace` que faz a troca verdadeira e depois tranca o destino (como outro
+    programa com o ficheiro aberto): a releitura em `arquivar` levanta `OSError`. O `remove` é o verdadeiro, registado
+    em `apagados`. `soltar()` tira o bloqueio; chama-se sempre num `finally`. Só Windows, como o projeto."""
+
+    def __init__(self):
+        self.destinos: list[pathlib.Path] = []
+        self.apagados: list[pathlib.Path] = []
+        self._fd = None
+        self._tamanho = 0
+
+    def __getattr__(self, nome):
+        return getattr(os, nome)
+
+    def replace(self, origem, destino):
+        import msvcrt
+
+        os.replace(origem, destino)
+        self.destinos.append(pathlib.Path(destino))
+        self._fd = os.open(destino, os.O_RDWR | os.O_BINARY)
+        self._tamanho = max(1, os.fstat(self._fd).st_size)
+        msvcrt.locking(self._fd, msvcrt.LK_NBLCK, self._tamanho)
+
+    def remove(self, caminho):
+        self.apagados.append(pathlib.Path(caminho))
+        os.remove(caminho)
+
+    def soltar(self):
+        import msvcrt
+
+        if self._fd is not None:
+            os.lseek(self._fd, 0, os.SEEK_SET)
+            msvcrt.locking(self._fd, msvcrt.LK_UNLCK, self._tamanho)
+            os.close(self._fd)
+            self._fd = None
+
+
+def test_arquivado_que_nao_se_rele_sai_sem_remocao_e_o_destino_fica(tmp_path, monkeypatch):
+    """E178-T1 (assumida, à espera de aprovação): a releitura que levanta `OSError` sai de `arquivar` sem remoção; o
+    destino fica no arquivo. Se a pessoa decidir o contrário, este teste muda."""
+    cfg = config_temporaria(tmp_path)
+    fabrica = nova_base(cfg)
+    origem = copiar_sintetico("5034501892026001MBA.xml", cfg.pasta_entrada)
+    sha = hashlib.sha256(origem.read_bytes()).hexdigest()
+    relativo = f"2026/001/{sha}/{origem.name}"
+    destino = cfg.pasta_arquivo / "2026" / "001" / sha / origem.name
+    entrada_antes = impressoes(cfg.pasta_entrada)
+    base_antes = _base(fabrica)
+
+    falso = _OsQueTranca()
+    monkeypatch.setattr(leitura, "os", falso)
+    try:
+        r = ler_entrada(cfg, fabrica, autor="teste")
+    finally:
+        falso.soltar()
+
+    assert falso.destinos == [destino] and falso.apagados == []
+    assert r.erros == [(origem.name, leitura.MENSAGEM_REGISTO)]
+    assert r.novos == r.versoes_novas == r.sem_alteracao == []
+    assert _base(fabrica) == base_antes
+    with fabrica() as sessao:
+        assert sessao.scalar(
+            select(func.count()).select_from(Auditoria).where(Auditoria.acao == "arquivo_nao_confere")
+        ) == 0
+        detalhe = _detalhe_da_leitura(sessao)
+    assert origem.name in detalhe and "PermissionError" in detalhe
+    assert _ficheiros_do_arquivo(cfg.pasta_arquivo) == {relativo: sha}  # o destino fica, com os bytes certos
+    assert impressoes(cfg.pasta_entrada) == entrada_antes
+
+    # Sem a falha, a leitura seguinte aproveita o destino que ficou (ramo "mesmo SHA-256 → não grava").
+    monkeypatch.setattr(leitura, "os", os)
+    r2 = ler_entrada(cfg, fabrica, autor="teste")
+    assert r2.erros == [] and r2.novos == [origem.name]
+    with fabrica() as sessao:
+        versao = sessao.scalars(select(Versao)).one()
+        assert (versao.sha256, versao.caminho_arquivo) == (sha, relativo)
+    assert _ficheiros_do_arquivo(cfg.pasta_arquivo) == {relativo: sha}
 
 
 # 7. auditoria ------------------------------------------------------------------------------
