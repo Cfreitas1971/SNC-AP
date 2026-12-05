@@ -6,13 +6,12 @@ from pathlib import Path
 
 import certifi
 import pytest
-from fastapi.testclient import TestClient
 
 from app.core import config as cfg
 from app.core.config import ConfiguracaoInvalida, carregar_config, ler_ficheiro_env
 from app.envio import ANFITRIAO_PRE_PRODUCAO, CENARIOS_SIMULADOR
 from app.web.main import criar_app
-from conftest import config_temporaria
+from conftest import cliente_web, config_temporaria
 
 LOCAL = {"LOCALAPPDATA": r"C:\Users\teste\AppData\Local"}
 
@@ -185,7 +184,7 @@ def test_feriados_invalidos_recusados(tmp_path, valor):
 
 def test_pagina_em_pre_producao_mostra_o_modo_e_nao_simulado(tmp_path):
     config = replace(config_temporaria(tmp_path), modo_envio="pre_producao", s3cp_endereco=ENDERECO_PPR)
-    r = TestClient(criar_app(config)).get("/")
+    r = cliente_web(criar_app(config)).get("/")
     assert r.status_code == 200
     assert "Envio: pré-produção do S3CP · testes, não é entrega oficial" in r.text
     assert 'class="modo-pre-producao"' in r.text

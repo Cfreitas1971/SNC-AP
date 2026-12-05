@@ -14,7 +14,6 @@ from datetime import datetime, timedelta, timezone
 
 import httpx
 import pytest
-from fastapi.testclient import TestClient
 from sqlalchemy import select
 
 from app.core.modelos import (
@@ -45,7 +44,7 @@ from app.envio.servico import (
 )
 from app.envio.simulador import Simulador
 from app.web.main import criar_app
-from conftest import SENHA_SENTINELA, LeitorFalso, RelogioFalso
+from conftest import SENHA_SENTINELA, LeitorFalso, RelogioFalso, cliente_web
 from test_envio_cliente import CORPO_FAULT, RESPOSTAS_COM_CORPO
 from test_envio_servico import Amb, _falhar_a_gravacao_da_resposta
 
@@ -225,7 +224,7 @@ def test_reinicio_a_meio_a_consulta_retoma_ao_arrancar_sem_nova_submissao(amb):
     novo = Simulador("aceite", 20, relogio)  # o simulador da aplicação B, com o mesmo relógio
     app = criar_app(amb.config)
     _injetar(app, novo)
-    with TestClient(app):  # gestor de contexto: o `lifespan` corre
+    with cliente_web(app):  # gestor de contexto: o `lifespan` corre
         assert _esperar(lambda: _envio(amb, resultado.envio_id).estado == ACEITE)
     envio = _envio(amb, resultado.envio_id)
     assert envio.n_consultas == 2 and envio.relatorio_xml
@@ -248,7 +247,7 @@ def test_a_consulta_em_segundo_plano_sobrevive_a_um_erro(amb, monkeypatch):
     monkeypatch.setattr("app.web.envio.CICLO_CONSULTA_S", 0.05)
     app = criar_app(amb.config)
     _injetar(app, amb.simulador)
-    with TestClient(app):
+    with cliente_web(app):
         assert _esperar(lambda: _envio(amb, resultado.envio_id).estado == ACEITE)
     assert len(chamadas) >= 2 and len(amb.simulador.submissoes) == 1
 
@@ -259,7 +258,7 @@ def test_a_consulta_em_segundo_plano_sobrevive_a_um_erro(amb, monkeypatch):
 def _arrancar_e_parar(config, simulador: Simulador) -> None:
     app = criar_app(config)
     _injetar(app, simulador)
-    with TestClient(app):
+    with cliente_web(app):
         pass
 
 

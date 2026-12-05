@@ -11,7 +11,6 @@ from dataclasses import replace
 
 import httpx
 import pytest
-from fastapi.testclient import TestClient
 from sqlalchemy import event, func, select
 from sqlalchemy.exc import OperationalError
 
@@ -21,7 +20,7 @@ from app.envio import ANFITRIAO_PRE_PRODUCAO
 from app.envio.cliente import ENDERECO_SIMULADOR, Cliente
 from app.envio.simulador import Simulador
 from app.web.main import criar_app
-from conftest import SENHA_SENTINELA, LeitorFalso, RelogioFalso, config_temporaria, impressoes
+from conftest import SENHA_SENTINELA, LeitorFalso, RelogioFalso, cliente_web, config_temporaria, impressoes
 from test_web_formulario import A_111, JUSTIFICACAO, Ambiente
 
 NOME = construtor.nome_do_ficheiro("DTAS")
@@ -55,7 +54,7 @@ class AmbWeb:
         for nome, dados in (ficheiros or {NOME: construtor.dtas()}).items():
             (self.config.pasta_entrada / nome).write_bytes(dados)
         self.app = criar_app(self.config)
-        self.cliente = TestClient(self.app, follow_redirects=False)
+        self.cliente = cliente_web(self.app, follow_redirects=False)
         assert self.cliente.post("/ler-entrada").status_code == 303
 
     @property
@@ -516,7 +515,7 @@ def test_senha_sentinela_nunca_fica_na_base_nos_ficheiros_nem_nas_paginas(tmp_pa
     config.pasta_entrada.mkdir(parents=True)
     (config.pasta_entrada / NOME).write_bytes(construtor.dtas())
     app = criar_app(config)
-    cliente = TestClient(app, follow_redirects=False)
+    cliente = cliente_web(app, follow_redirects=False)
     paginas = [cliente.post("/ler-entrada")]
     with app.state.fabrica() as sessao:
         f = sessao.scalars(select(Ficheiro)).one()

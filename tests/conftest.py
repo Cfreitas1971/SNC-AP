@@ -154,6 +154,17 @@ def config_temporaria(base: Path, entrada: Path | None = None) -> Config:
     )
 
 
+URL_DE_TESTE = "http://127.0.0.1"
+
+
+def cliente_web(app, **opcoes):
+    """`TestClient` com `Host: 127.0.0.1`, um dos nomes que a aplicação aceita (lote 7 da Fase 5); o `testserver`
+    de omissão do `TestClient` é recusado com 400."""
+    from fastapi.testclient import TestClient
+
+    return TestClient(app, base_url=URL_DE_TESTE, **opcoes)
+
+
 def nova_base(config: Config):
     """Cria a base da configuração e devolve a fábrica de sessões."""
     return fabrica_sessoes(criar_motor(config.base_dados))

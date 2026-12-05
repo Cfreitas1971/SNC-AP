@@ -19,6 +19,41 @@
   {% else %}
   <p class="aviso">Modo de envio: {{ vista.modo }}. Nada é enviado ao S3CP.</p>
   {% endif %}
+  {% if certificado is not none %}
+  <h2>Certificado do servidor (SNCAP_S3CP_CA)</h2>
+  {% if not certificado.configurado %}
+  <p class="sub">SNCAP_S3CP_CA não está configurado: o cliente confia no armazém de certificados do Windows.</p>
+  {% elif certificado.erro_leitura %}
+  <p class="erro">Não foi possível ler o ficheiro de SNCAP_S3CP_CA: confira o caminho e o conteúdo.</p>
+  {% else %}
+  <div class="tabela-envolve">
+    <table class="tabela">
+      <thead><tr><th>Impressão SHA-256</th><th>Válido de</th><th>Até</th><th>Estado</th></tr></thead>
+      <tbody>
+        {% for c in certificado.linhas %}
+        <tr>
+          <td class="mono">{{ c.sha256 }}</td>
+          <td>{{ c.valido_de | data_local }}</td>
+          <td>{{ c.valido_ate | data_local }}</td>
+          <td>
+            {% if c.estado == "valido" %}válido
+            {% elif c.estado == "a_expirar" %}<strong>expira em {{ c.dias }} dias</strong>
+            {% elif c.estado == "expirado" %}<span class="erro">expirado</span>
+            {% else %}<span class="erro">ainda não é válido</span>{% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% if certificado.resumo == "sem_valido" %}
+  <p class="erro">Nenhum certificado de SNCAP_S3CP_CA está válido: o envio vai falhar.</p>
+  {% elif certificado.resumo == "a_expirar" %}
+  <p class="aviso">Os certificados válidos de SNCAP_S3CP_CA expiram em menos de 30 dias: obtenha o certificado renovado.</p>
+  {% endif %}
+  <p class="sub">Confirme esta impressão SHA-256 com a eSPap antes de confiar no ficheiro.</p>
+  {% endif %}
+  {% endif %}
   <p class="sub">A fila tem os ficheiros PRONTO cuja cópia em validados confere com a versão preparada, por ano e período e por uma ordem em que cada tipo vem depois daqueles de que depende (Tabela 2 dos requisitos); os trimestrais ficam junto do último mês do trimestre. Cada envio é um ficheiro, com confirmação. Os períodos 013 e 014 não se enviam por webservice.</p>
   <p class="sub">{{ vista.nota }}</p>
 </section>

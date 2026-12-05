@@ -13,10 +13,9 @@ import sys
 
 import httpx
 import pytest
-from fastapi.testclient import TestClient
 
 from app.web.main import criar_app
-from conftest import _anfitriao_local, config_temporaria
+from conftest import _anfitriao_local, cliente_web, config_temporaria
 
 MENSAGEM = "salvaguarda de rede"
 FORA = "127.0.0.2"  # loopback, mas fora da lista da salvaguarda
@@ -298,7 +297,7 @@ def test_simulador_por_mocktransport_nao_e_afetado():
 
 
 def test_testclient_com_lifespan_nao_e_afetado(tmp_path):
-    with TestClient(criar_app(config_temporaria(tmp_path))) as c:
+    with cliente_web(criar_app(config_temporaria(tmp_path))) as c:
         assert c.get("/").status_code == 200
 
 

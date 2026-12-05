@@ -8,6 +8,7 @@ from __future__ import annotations
 import ast
 import dataclasses
 import hashlib
+import logging
 import ssl
 import threading
 from datetime import date
@@ -34,13 +35,21 @@ from app.core.modelos import (
     ResultadoRegra,
 )
 from app.envio import servico
-from app.envio.cliente import ENDERECO_SIMULADOR, MENSAGEM_CERTIFICADO, Cliente
+from app.envio.cliente import ENDERECO_SIMULADOR, LIMITE_CORPO_BYTES, MENSAGEM_CERTIFICADO, Cliente
 from app.envio.credenciais import CredencialEmFalta
 from app.envio.servico import ErroEnvio, Parametros, confirmacao, parametros_do_documento, submeter_envio
 from app.envio.simulador import Simulador
 from app.envio.validados import preparar
 from app.rececao.leitura import ler_entrada
-from conftest import RAIZ, LeitorFalso, RelogioFalso, config_temporaria, copiar_sintetico, nova_base
+from conftest import (
+    RAIZ,
+    SENHA_SENTINELA,
+    LeitorFalso,
+    RelogioFalso,
+    config_temporaria,
+    copiar_sintetico,
+    nova_base,
+)
 
 NOME = construtor.nome_do_ficheiro("DTAS")
 
@@ -311,6 +320,58 @@ def test_a_resposta_que_nunca_se_grava_fica_no_resultado_no_log_e_na_auditoria(t
         assert r.identificador in linha.detalhe
 
 
+MARCA_SUBMISSAO = "CORPO-DE-TESTE-SUBMISSAO"
+
+
+def _transporte_fixo(estado: int, corpo: bytes, pedidos: list | None = None) -> httpx.MockTransport:
+    """Responde sempre `estado` com `corpo`; afirma que o pedido leva a senha e regista cada pedido em `pedidos`."""
+
+    def tratar(pedido):
+        assert SENHA_SENTINELA.encode("utf-8") in pedido.content
+        if pedidos is not None:
+            pedidos.append(pedido)
+        return httpx.Response(estado, content=corpo)
+
+    return httpx.MockTransport(tratar)
+
+
+def _amb_pronto(tmp_path, nome="a", cenario="aceite") -> Amb:
+    pasta = tmp_path / nome
+    pasta.mkdir()
+    a = Amb(pasta, cenario=cenario)
+    a.preparar()
+    return a
+
+
+def test_a_resposta_da_submissao_e_o_corpo_nas_tentativas_de_gravar(tmp_path, monkeypatch, caplog):
+    """I-128: o corpo grava-se com o estado, dentro das tentativas; se nenhuma gravar, nem um nem outro, e o corpo
+    não vai para o log."""
+    monkeypatch.setattr(servico, "PAUSAS_GRAVACAO_RESPOSTA_S", (0, 0))
+    corpo = f"<html>{MARCA_SUBMISSAO}</html>".encode("utf-8")
+
+    a = _amb_pronto(tmp_path, "uma_falha")
+    pedidos = []
+    contagem = _falhar_a_gravacao_da_resposta(a.fabrica, vezes=1)
+    try:
+        r = a.enviar(cliente=a.cliente(_transporte_fixo(503, corpo, pedidos)))
+    finally:
+        contagem["desligar"]()
+    assert contagem["falhas"] == 1 and r.resposta_gravada is True
+    [envio] = a.envios()
+    assert envio.estado == FALHA_COMUNICACAO and MARCA_SUBMISSAO in envio.resposta_bruta
+    assert len(pedidos) == 1  # nenhum reenvio
+
+    b = _amb_pronto(tmp_path, "nunca")
+    contagem = _falhar_a_gravacao_da_resposta(b.fabrica)
+    try:
+        r = b.enviar(cliente=b.cliente(_transporte_fixo(503, corpo)))
+    finally:
+        contagem["desligar"]()
+    assert r.resposta_gravada is False
+    assert [(e.estado, e.resposta_bruta) for e in b.envios()] == [(A_SUBMETER, None)]
+    assert MARCA_SUBMISSAO not in caplog.text
+
+
 # 34 ---------------------------------------------------------------------------------------------------------
 
 
@@ -321,6 +382,127 @@ def test_erro_na_submissao_fica_erro_submissao_com_o_texto(tmp_path):
     assert resultado.estado == ERRO_SUBMISSAO and resultado.mensagem.startswith("Erro:")
     [envio] = a.envios()
     assert envio.estado == ERRO_SUBMISSAO and envio.mensagem == resultado.mensagem and envio.identificador is None
+    assert "Erro: ficheiro recusado" in envio.resposta_bruta
+
+
+# I-128 (D2 do E-191): a submissão que falha com resposta grava o corpo na `resposta_bruta`.
+_NS_SOAP = "http://schemas.xmlsoap.org/soap/envelope/"
+CORPO_SEM_RESULTADO = (
+    f'<?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="{_NS_SOAP}"><soap:Body>'
+    '<Obter_RelatorioDoFicheiroSubmetidoResponse xmlns="http://unileotempuri.org/">'
+    "<Obter_RelatorioDoFicheiroSubmetidoResult><Outro/></Obter_RelatorioDoFicheiroSubmetidoResult>"
+    "</Obter_RelatorioDoFicheiroSubmetidoResponse></soap:Body></soap:Envelope>"
+).encode("utf-8")
+CORPO_FAULT = (
+    f'<?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="{_NS_SOAP}"><soap:Body><soap:Fault>'
+    "<faultcode>soap:Server</faultcode><faultstring>Erro interno (teste)</faultstring>"
+    "</soap:Fault></soap:Body></soap:Envelope>"
+).encode("utf-8")
+# caso → (cenário do simulador, estado HTTP, corpo fixo ou None para a resposta do simulador, estado esperado)
+SUBMISSOES_COM_CORPO = {
+    "http_503": ("aceite", 503, b"<html>Service Unavailable</html>", FALHA_COMUNICACAO),
+    "corpo_vazio": ("aceite", 200, b"", FALHA_COMUNICACAO),
+    "sem_resultado": ("aceite", 200, CORPO_SEM_RESULTADO, FALHA_COMUNICACAO),
+    "fault_500": ("aceite", 500, CORPO_FAULT, ERRO_SUBMISSAO),
+    "erro_no_texto": ("erro_submissao", None, None, ERRO_SUBMISSAO),
+    "identificador_com_http_202": ("aceite", 202, None, FALHA_COMUNICACAO),
+}
+
+
+@pytest.mark.parametrize("caso", list(SUBMISSOES_COM_CORPO))
+def test_a_submissao_que_falha_com_resposta_grava_o_corpo_na_resposta_bruta(tmp_path, caso):
+    cenario, estado_http, corpo, esperado = SUBMISSOES_COM_CORPO[caso]
+    a = Amb(tmp_path, cenario=cenario)
+    a.preparar()
+    devolvidos = []
+
+    def tratar(pedido):
+        assert SENHA_SENTINELA.encode("utf-8") in pedido.content
+        if corpo is None:
+            do_simulador = a.simulador.tratar(pedido)
+            resposta = httpx.Response(estado_http or do_simulador.status_code, content=do_simulador.content)
+        else:
+            resposta = httpx.Response(estado_http, content=corpo)
+        devolvidos.append(resposta.content)
+        return resposta
+
+    resultado = a.enviar(cliente=a.cliente(httpx.MockTransport(tratar)))
+    [recebido] = devolvidos
+    texto = recebido.decode("utf-8")
+    [envio] = a.envios()
+    assert envio.estado == resultado.estado == esperado
+    assert envio.resposta_bruta is not None and envio.resposta_bruta == texto
+    assert envio.mensagem == resultado.mensagem and envio.mensagem
+    assert not texto or texto not in envio.mensagem
+    assert envio.identificador is None and envio.n_consultas == 0 and envio.relatorio_xml is None
+    if caso == "identificador_com_http_202":
+        assert "SIMULADO-aceite-" in envio.resposta_bruta
+
+
+@pytest.mark.parametrize("cenario", ["falha_rede", "falha_depois_de_receber", "aceite", "erro_inesperado"])
+def test_a_submissao_sem_resposta_ou_com_exito_deixa_a_resposta_bruta_vazia(tmp_path, cenario):
+    a = Amb(tmp_path, cenario="aceite" if cenario == "erro_inesperado" else cenario)
+    a.preparar()
+    cliente = None
+    if cenario == "erro_inesperado":
+
+        def tratar(pedido):
+            raise ZeroDivisionError("inesperado")
+
+        cliente = a.cliente(httpx.MockTransport(tratar))
+    resultado = a.enviar(cliente=cliente)
+    [envio] = a.envios()
+    assert envio.resposta_bruta is None
+    if cenario == "aceite":
+        assert envio.estado == ENVIADO and envio.identificador == resultado.identificador
+    else:
+        assert envio.estado == FALHA_COMUNICACAO
+
+
+def test_o_corpo_da_submissao_trata_nul_e_utf8_invalido_e_vai_limitado(tmp_path):
+    a = _amb_pronto(tmp_path, "com_nul")  # "nul" é nome reservado no Windows
+    a.enviar(cliente=a.cliente(_transporte_fixo(503, b"abc\x00\xff<x/>")))
+    [envio] = a.envios()
+    assert envio.resposta_bruta == "abc��<x/>" and "\x00" not in envio.resposta_bruta
+
+    b = _amb_pronto(tmp_path, "grande")
+    grande = b"x" * (LIMITE_CORPO_BYTES + 1000)
+    marcador = b"\n[truncado: %d bytes no total]" % len(grande)
+    b.enviar(cliente=b.cliente(_transporte_fixo(503, grande)))
+    [envio] = b.envios()
+    assert len(envio.resposta_bruta.encode("utf-8")) == LIMITE_CORPO_BYTES + len(marcador)
+    assert envio.resposta_bruta.endswith(f"[truncado: {len(grande)} bytes no total]")
+
+
+def _textos_da_base(a: Amb) -> dict[str, list[str]]:
+    """Os valores, em texto, de cada coluna dos envios e o `detalhe` de cada auditoria."""
+    textos: dict[str, list[str]] = {}
+    with a.fabrica() as sessao:
+        for envio in sessao.scalars(select(Envio)).all():
+            for coluna in Envio.__table__.columns:
+                textos.setdefault(f"envio.{coluna.name}", []).append(str(getattr(envio, coluna.key)))
+        for linha in sessao.scalars(select(Auditoria)).all():
+            textos.setdefault("auditoria.detalhe", []).append(str(linha.detalhe))
+    return textos
+
+
+@pytest.mark.parametrize(
+    ("estado", "corpo", "marca"),
+    [
+        (503, f"<html>{MARCA_SUBMISSAO}</html>".encode("utf-8"), MARCA_SUBMISSAO),
+        (500, CORPO_FAULT, "soap:Fault"),
+    ],
+    ids=["http_503", "fault_500"],
+)
+def test_o_corpo_da_submissao_nao_vai_para_o_log_nem_a_senha_para_a_base(tmp_path, caplog, estado, corpo, marca):
+    caplog.set_level(logging.DEBUG)
+    a = _amb_pronto(tmp_path)
+    a.enviar(cliente=a.cliente(_transporte_fixo(estado, corpo)))
+    assert SENHA_SENTINELA not in caplog.text and marca not in caplog.text
+    textos = _textos_da_base(a)
+    assert [marca in t for t in textos["envio.resposta_bruta"]] == [True]
+    assert [c for c, valores in textos.items() if c != "envio.resposta_bruta" and any(marca in v for v in valores)] == []
+    assert [c for c, valores in textos.items() if any(SENHA_SENTINELA in v for v in valores)] == []
 
 
 @pytest.mark.parametrize("cenario, registadas", [("falha_rede", 0), ("falha_depois_de_receber", 1)])
@@ -332,6 +514,7 @@ def test_falha_de_rede_fica_falha_comunicacao_sem_repetir(tmp_path, cenario, reg
     assert len(a.simulador.submissoes) == registadas and a.simulador.pedidos == 1
     [envio] = a.envios()
     assert envio.estado == FALHA_COMUNICACAO and envio.mensagem
+    assert envio.resposta_bruta is None  # nenhum dos dois cenários tem resposta (I-128)
     # um envio novo é uma confirmação nova, que mostra a tentativa anterior com o aviso de confirmar no portal
     vista = confirmacao(a.config, a.fabrica, a.id_de(), date(2026, 2, 1))
     assert [t.estado for t in vista.tentativas] == [FALHA_COMUNICACAO]

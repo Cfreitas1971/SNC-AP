@@ -10,7 +10,6 @@ import re
 from urllib.parse import urlencode
 
 import pytest
-from fastapi.testclient import TestClient
 from sqlalchemy import func, select
 
 import construtores as construtor
@@ -18,7 +17,7 @@ from app.core.modelos import Alteracao, Auditoria, Ficheiro, Versao
 from app.normas.perfis import PERFIS
 from app.normas.tabelas import tabela_rubricas
 from app.web.main import criar_app
-from conftest import RAIZ, config_temporaria, impressoes
+from conftest import RAIZ, cliente_web, config_temporaria, impressoes
 
 NOME = construtor.nome_do_ficheiro("DTAS")
 A_111 = "v:DTAS111:A"
@@ -50,7 +49,7 @@ class Ambiente:
         for nome, dados in (ficheiros or {NOME: construtor.dtas()}).items():
             (self.config.pasta_entrada / nome).write_bytes(dados)
         self.app = criar_app(self.config)
-        self.cliente = TestClient(self.app, follow_redirects=False)
+        self.cliente = cliente_web(self.app, follow_redirects=False)
         assert self.cliente.post("/ler-entrada").status_code == 303
 
     def id_de(self, tipo: str = "DTAS") -> int:

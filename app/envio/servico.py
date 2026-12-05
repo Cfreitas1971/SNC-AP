@@ -238,8 +238,9 @@ class ResultadoEnvio:
 
 
 def _gravar_resposta(fabrica_sessoes, envio_id: int, resultado: ResultadoSubmissao) -> bool:
-    """F5-T9, E-184: grava a resposta do serviço na linha do envio; se falhar, tenta de novo depois de cada pausa.
-    Devolve se gravou. Se nenhuma tentativa gravar, o estado, o identificador e a mensagem vão para o log."""
+    """F5-T9, E-184: grava a resposta do serviço (estado, identificador, mensagem e, nas falhas com resposta, o corpo,
+    na `resposta_bruta`; I-128) na linha do envio; se falhar, tenta de novo depois de cada pausa. Devolve se gravou.
+    Se nenhuma tentativa gravar, o estado, o identificador e a mensagem vão para o log (o corpo não)."""
     for tentativa, pausa in enumerate((0, *PAUSAS_GRAVACAO_RESPOSTA_S), start=1):
         if pausa:
             time.sleep(pausa)
@@ -249,6 +250,8 @@ def _gravar_resposta(fabrica_sessoes, envio_id: int, resultado: ResultadoSubmiss
                 envio.estado = resultado.estado
                 envio.identificador = resultado.identificador
                 envio.mensagem = resultado.mensagem
+                if resultado.corpo is not None:
+                    envio.resposta_bruta = _texto_da_resposta(resultado.corpo)
                 sessao.commit()
             return True
         except Exception as erro:  # só o tipo: a mensagem de um erro da base pode trazer o SQL

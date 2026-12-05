@@ -20,6 +20,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from sqlalchemy import func, select
 from starlette.exceptions import HTTPException as HTTPExceptionStarlette
+from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from app.core.auditoria import autor_atual
 from app.core.config import Config, carregar_config
@@ -215,6 +216,14 @@ def _vista_catalogo(catalogo: Catalogo, ficheiro: str, nivel: str, implementacao
     return {"linhas": [_linha_do_catalogo(r) for r in regras], "total": len(catalogo.regras)}
 
 
+ANFITRIOES_LOCAIS = ("127.0.0.1", "localhost")
+
+
+def anfitrioes_aceites(config: Config) -> list[str]:
+    """Os nomes aceites no `Host` (lote 7 da Fase 5; P-52): 127.0.0.1, localhost e o `SNCAP_ANFITRIAO`."""
+    return list(dict.fromkeys((*ANFITRIOES_LOCAIS, config.anfitriao)))
+
+
 def _data_local(valor: datetime | None) -> str:
     if valor is None:
         return ""
@@ -290,6 +299,11 @@ def criar_app(config: Config | None = None) -> FastAPI:
             log.warning("Pedido %s %s recusado (de outro sítio): %s", request.method, request.url.path, motivo)
             return pagina_de_erro(request, 403, "Pedido recusado", MENSAGEM_PEDIDO_DE_OUTRO_SITIO)
         return await seguinte(request)
+
+    # Lote 7 da Fase 5 (E-131 1.11; P-52): contra a religação de DNS, só se responde a pedidos cujo `Host` seja
+    # 127.0.0.1, localhost ou o anfitrião configurado; os outros recebem 400 antes de qualquer rota. Acrescentado
+    # depois do middleware de cima, fica por fora dele e corre primeiro.
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=anfitrioes_aceites(config))
 
     # E-049: as respostas de erro são páginas em português, com o cabeçalho de todas as páginas.
     @app.exception_handler(HTTPExceptionStarlette)

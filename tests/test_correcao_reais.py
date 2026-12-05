@@ -12,7 +12,6 @@ from decimal import Decimal
 from urllib.parse import urlencode
 
 import pytest
-from fastapi.testclient import TestClient
 from lxml import etree
 from sqlalchemy import select
 
@@ -26,7 +25,7 @@ from app.rececao.nomes import identificar
 from app.validacao.niveis import validar
 from app.validacao.xsd import validar_xsd
 from app.web.main import criar_app
-from conftest import config_temporaria
+from conftest import cliente_web, config_temporaria
 
 PERFIL = PERFIS["NT2017"]
 D = Decimal
@@ -93,7 +92,7 @@ def test_ponta_a_ponta_com_um_dtas_real_de_2026(pasta_plana, tmp_path):
     copia = config.pasta_entrada / real.name
     copia.write_bytes(real.read_bytes())
     app = criar_app(config)
-    cliente = TestClient(app, follow_redirects=False)
+    cliente = cliente_web(app, follow_redirects=False)
     assert cliente.post("/ler-entrada").status_code == 303
     with app.state.fabrica() as sessao:
         ficheiro = sessao.scalars(select(Ficheiro)).one()
@@ -346,7 +345,7 @@ def test_ponta_a_ponta_com_um_ddorc_real_de_2026_da_assinatura_a(pasta_plana, tm
     copia = config.pasta_entrada / real.name
     copia.write_bytes(original)
     app = criar_app(config)
-    cliente = TestClient(app, follow_redirects=False)
+    cliente = cliente_web(app, follow_redirects=False)
     assert cliente.post("/ler-entrada").status_code == 303
     with app.state.fabrica() as sessao:
         ficheiro = sessao.scalars(select(Ficheiro)).one()
@@ -451,7 +450,7 @@ def test_ponta_a_ponta_com_um_dfc_real_de_2026(pasta_plana, tmp_path):
     copia = config.pasta_entrada / real.name
     copia.write_bytes(original)
     app = criar_app(config)
-    cliente = TestClient(app, follow_redirects=False)
+    cliente = cliente_web(app, follow_redirects=False)
     assert cliente.post("/ler-entrada").status_code == 303
     with app.state.fabrica() as sessao:
         ficheiro = sessao.scalars(select(Ficheiro)).one()

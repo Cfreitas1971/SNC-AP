@@ -9,7 +9,6 @@ from dataclasses import replace
 
 import httpx
 import pytest
-from fastapi.testclient import TestClient
 from sqlalchemy import select
 from starlette.routing import Route
 
@@ -18,7 +17,7 @@ from app.envio.cliente import ENDERECO_SIMULADOR, Cliente
 from app.envio.simulador import Simulador
 from app.web.main import criar_app
 import construtores as construtor
-from conftest import RAIZ, SINTETICOS, RelogioFalso, config_temporaria, copiar_sintetico
+from conftest import RAIZ, SINTETICOS, RelogioFalso, cliente_web, config_temporaria, copiar_sintetico
 
 BA = "5034501892026001MBA.xml"
 DTAS = "5034501892026001MDTAS.xml"
@@ -44,7 +43,7 @@ def app_e_cliente(tmp_path):
     config = config_temporaria(tmp_path)
     _entrada_de_teste(config)
     app = criar_app(config)
-    with TestClient(app, follow_redirects=False) as cliente:
+    with cliente_web(app, follow_redirects=False) as cliente:
         yield app, cliente
 
 
@@ -100,7 +99,7 @@ def test_404_em_portugues(app_e_cliente):
 def test_id_fora_do_intervalo_da_404(tmp_path, identificador):
     """E-063: um id que a base não aceita é um ficheiro que não existe (404), nunca um 500."""
     config = config_temporaria(tmp_path)
-    with TestClient(criar_app(config), raise_server_exceptions=False) as cliente:
+    with cliente_web(criar_app(config), raise_server_exceptions=False) as cliente:
         r = cliente.get(f"/ficheiros/{identificador}")
     assert r.status_code == 404
     assert "Não existe o ficheiro" in r.text and "Envio: simulado" in r.text
@@ -185,7 +184,7 @@ def test_paginas_de_erro_em_portugues_com_simulado(tmp_path, monkeypatch):
 
     monkeypatch.setattr("app.web.main.ler_entrada", falha)
     config = config_temporaria(tmp_path)
-    cliente = TestClient(criar_app(config), raise_server_exceptions=False, follow_redirects=False)
+    cliente = cliente_web(criar_app(config), raise_server_exceptions=False, follow_redirects=False)
     casos = [
         ("get", "/nao-existe", 404),
         ("get", "/ler-entrada", 405),
@@ -254,7 +253,7 @@ def _corre_leitura_periodica(tmp_path, monkeypatch, intervalo: int, espera: floa
     assinalou = threading.Event()
     monkeypatch.setattr("app.web.main.ler_entrada", lambda *a, **k: assinalou.set())
     config = replace(config_temporaria(tmp_path), intervalo_leitura_s=intervalo)
-    with TestClient(criar_app(config)):
+    with cliente_web(criar_app(config)):
         return assinalou.wait(espera)
 
 
@@ -276,7 +275,7 @@ def test_leitura_periodica_sobrevive_a_uma_excecao(tmp_path, monkeypatch):
 
     monkeypatch.setattr("app.web.main.ler_entrada", falha_depois_assinala)
     config = replace(config_temporaria(tmp_path), intervalo_leitura_s=1)
-    with TestClient(criar_app(config)):
+    with cliente_web(criar_app(config)):
         fim = time.time() + 6
         while len(chamadas) < 2 and time.time() < fim:
             time.sleep(0.1)
@@ -291,7 +290,7 @@ def _cliente_com(tmp_path, ficheiros: dict[str, bytes]):
     for nome, dados in ficheiros.items():
         (config.pasta_entrada / nome).write_bytes(dados)
     app = criar_app(config)
-    cliente = TestClient(app, follow_redirects=False)
+    cliente = cliente_web(app, follow_redirects=False)
     cliente.post("/ler-entrada")
     return app, cliente
 

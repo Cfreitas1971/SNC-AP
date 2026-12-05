@@ -18,6 +18,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
 
 from app.core.modelos import ERRO_SUBMISSAO, FALHA_COMUNICACAO, RELATORIO_POR_LER, Envio, Ficheiro, Versao, agora
+from app.envio.certificado import DIAS_AVISO_EXPIRACAO, estado, ler_certificados, resumo
 from app.envio.cliente import criar_cliente
 from app.envio.contrato import ler_relatorio
 from app.envio.fila import montar_fila
@@ -109,6 +110,7 @@ def registar_rotas(
     """Regista as rotas do envio na aplicação, com a mesma `config` e a mesma fábrica. O cliente do webservice
     cria-se a cada envio por `app.state.criar_cliente_envio` (os testes substituem-no por um com o simulador)."""
     app.state.criar_cliente_envio = lambda: criar_cliente(config)
+    _registar_certificado(config)
 
     @app.post("/ficheiros/{ficheiro_id}/preparar", response_class=HTMLResponse)
     async def preparar_ficheiro(request: Request, ficheiro_id: int):
@@ -138,7 +140,10 @@ def registar_rotas(
     def fila(request: Request):
         """T5.4: a fila (F5-T13), os envios em curso e os últimos envios."""
         vista = montar_fila(config, fabrica, date.today())
-        return pagina(request, "envio_fila.html", {"vista": vista, "aviso_falha": AVISO_FALHA_COMUNICACAO})
+        return pagina(
+            request, "envio_fila.html",
+            {"vista": vista, "aviso_falha": AVISO_FALHA_COMUNICACAO, "certificado": _vista_certificado(config, agora())},
+        )
 
     @app.get("/ficheiros/{ficheiro_id}/enviar", response_class=HTMLResponse)
     def confirmar_envio(request: Request, ficheiro_id: int):
@@ -254,6 +259,56 @@ def registar_rotas(
             request, erro.codigo_http, "Não foi possível enviar o ficheiro", erro.mensagem,
             ligacao=(f"/ficheiros/{ficheiro_id}", "Ver o ficheiro"),
         )
+
+
+def _vista_certificado(config, momento) -> dict | None:
+    """O cartão do certificado na página `/envio` (F5-T17): só no `pre_producao`. O ficheiro lê-se a cada pedido
+    (uma substituição vale sem reiniciar); um ficheiro ilegível não impede a página de abrir. Nunca leva o caminho."""
+    if config.modo_envio != "pre_producao":
+        return None
+    vista = {"configurado": config.s3cp_ca is not None, "linhas": [], "resumo": None, "erro_leitura": False}
+    if config.s3cp_ca is None:
+        return vista
+    try:
+        infos = ler_certificados(config.s3cp_ca)
+    except (OSError, ValueError):
+        vista["erro_leitura"] = True
+        return vista
+    vista["linhas"] = [
+        {
+            "sha256": i.sha256,
+            "valido_de": i.valido_de,
+            "valido_ate": i.valido_ate,
+            "estado": estado(i, momento),
+            "dias": (i.valido_ate - momento).days,
+        }
+        for i in infos
+    ]
+    vista["resumo"] = resumo(infos, momento)
+    return vista
+
+
+def _registar_certificado(config) -> None:
+    """Ao arrancar, no `pre_producao` com `SNCAP_S3CP_CA`: a impressão e o fim de cada certificado no registo, e um
+    aviso se nenhum está válido ou se todos os válidos estão a expirar (F5-T17). Nunca impede o arranque."""
+    if config.modo_envio != "pre_producao" or config.s3cp_ca is None:
+        return
+    momento = agora()
+    try:
+        infos = ler_certificados(config.s3cp_ca)
+    except (OSError, ValueError):
+        log.warning("Não foi possível ler o ficheiro de SNCAP_S3CP_CA: confira o caminho e o conteúdo.")
+        return
+    for i in infos:
+        log.info(
+            "Certificado de SNCAP_S3CP_CA: SHA-256 %s, válido até %s (UTC)",
+            i.sha256, i.valido_ate.strftime("%Y-%m-%d %H:%M:%S"),
+        )
+    situacao = resumo(infos, momento)
+    if situacao == "sem_valido":
+        log.warning("nenhum certificado de SNCAP_S3CP_CA está válido")
+    elif situacao == "a_expirar":
+        log.warning("os certificados válidos de SNCAP_S3CP_CA expiram em menos de %d dias", DIAS_AVISO_EXPIRACAO)
 
 
 def _vista_detalhe(fabrica, modo: str, envio_id: int) -> dict | None:

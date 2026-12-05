@@ -9,7 +9,6 @@ from __future__ import annotations
 import re
 
 import pytest
-from fastapi.testclient import TestClient
 from sqlalchemy import func, select
 from starlette.datastructures import Headers
 from starlette.routing import Route
@@ -18,17 +17,17 @@ import construtores as construtor
 from app.core.modelos import Envio, Ficheiro, Preparacao, ResultadoRegra, Versao
 from app.web.main import criar_app
 from app.web.origem import motivo_de_recusa
-from conftest import config_temporaria
+from conftest import cliente_web, config_temporaria
 from test_web_formulario import A_111, JUSTIFICACAO, NOME, Ambiente
 
 DE_FORA = {"Origin": "https://malicioso.example", "Sec-Fetch-Site": "cross-site"}
-DE_DENTRO = {"Origin": "http://testserver", "Sec-Fetch-Site": "same-origin"}
+DE_DENTRO = {"Origin": "http://127.0.0.1", "Sec-Fetch-Site": "same-origin"}
 CORPO_MINIMO = "versao_base=1&acao=gravar&justificacao=x&v%3ADTAS111%3AA=123.00"
 FORMULARIO = {"Content-Type": "application/x-www-form-urlencoded"}
 
 
 def _cabecalhos(**campos: str) -> Headers:
-    """Os cabeçalhos de um pedido a `http://testserver` (o `Host` do `TestClient`), mais os dados."""
+    """Os cabeçalhos de um pedido a `http://testserver`, mais os dados (só a regra, sem a aplicação)."""
     base = {"host": "testserver"}
     base.update({k.replace("_", "-"): v for k, v in campos.items()})
     return Headers(base)
@@ -166,7 +165,7 @@ def test_o_pedido_de_fora_a_ler_entrada_e_recusado_antes_de_ler_seja_o_que_for(t
     config.pasta_entrada.mkdir(parents=True)
     (config.pasta_entrada / NOME).write_bytes(construtor.dtas())
     app = criar_app(config)
-    cliente = TestClient(app, follow_redirects=False)
+    cliente = cliente_web(app, follow_redirects=False)
     _afirmar_recusa(cliente.post("/ler-entrada", headers=DE_FORA))
     assert app.state.ultima_leitura is None
     with app.state.fabrica() as sessao:
@@ -224,11 +223,11 @@ def test_o_recalculo_do_javascript_com_cabecalhos_de_mesma_origem_responde(amb):
     assert "celulas" in r.json()
 
 
-@pytest.mark.parametrize("cabecalhos", [{"Origin": "http://testserver"}, {"Sec-Fetch-Site": "none"}])
+@pytest.mark.parametrize("cabecalhos", [{"Origin": "http://127.0.0.1"}, {"Sec-Fetch-Site": "none"}])
 def test_ler_entrada_de_um_navegador_legitimo_funciona(tmp_path, cabecalhos):
     config = config_temporaria(tmp_path)
     config.pasta_entrada.mkdir(parents=True)
-    cliente = TestClient(criar_app(config), follow_redirects=False)
+    cliente = cliente_web(criar_app(config), follow_redirects=False)
     assert cliente.post("/ler-entrada", headers=cabecalhos).status_code == 303
 
 

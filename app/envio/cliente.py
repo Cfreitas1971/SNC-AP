@@ -5,15 +5,15 @@ sockets, com um endereço fictício `.invalid`); no `pre_producao`, o endereço 
 da pré-produção) com a verificação TLS da F5-T3, sempre ligada. O modo de produção não existe nesta versão (P-53).
 
 A credencial lê-se a cada operação e só entra no envelope: nunca num atributo, log, mensagem ou exceção.
-Na consulta que falha com resposta, a exceção leva o corpo da resposta (só `bytes`, limitado), nunca o pedido
-(E-191, I-125).
+Na consulta e na submissão que falham com resposta, a exceção (consulta) ou o `ResultadoSubmissao` (submissão) leva
+o corpo da resposta (só `bytes`, limitado), nunca o pedido (E-191, I-125, I-128).
 Não há reenvio automático (F5-T8): cada chamada faz um só pedido.
 """
 from __future__ import annotations
 
 import re
 import ssl
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable
 from urllib.parse import urlsplit
@@ -49,6 +49,30 @@ TEMPO_SUBMISSAO_S = 300
 TEMPO_CONSULTA_S = 60
 
 MENSAGEM_CERTIFICADO = "o certificado do servidor não foi validado: confirme o SNCAP_S3CP_CA"
+# Mensagens por `verify_code` do OpenSSL (F5-T17, P-57): texto fixo, nunca o pormenor da exceção.
+MENSAGEM_CERTIFICADO_NAO_CONFERE = (
+    "o certificado do servidor não é o que está em SNCAP_S3CP_CA (ou esse ficheiro não está configurado). Se a eSPap "
+    "o renovou, obtenha o certificado novo, confirme a impressão SHA-256 com a eSPap e substitua o ficheiro."
+)
+MENSAGEM_CERTIFICADO_EXPIRADO = (
+    "o certificado do servidor expirou. Se a eSPap já o renovou, obtenha o novo e substitua o ficheiro de "
+    "SNCAP_S3CP_CA; se não, avise a eSPap."
+)
+MENSAGEM_CERTIFICADO_AINDA_NAO_VALIDO = (
+    "o certificado do servidor ainda não é válido: confira a data e a hora do PC."
+)
+MENSAGEM_CERTIFICADO_NOME = "o certificado do servidor não é para o anfitrião de SNCAP_S3CP_ENDERECO."
+_MENSAGENS_POR_CODIGO = {
+    20: MENSAGEM_CERTIFICADO_NAO_CONFERE,  # UNABLE_TO_GET_ISSUER_CERT_LOCALLY
+    21: MENSAGEM_CERTIFICADO_NAO_CONFERE,  # UNABLE_TO_VERIFY_LEAF_SIGNATURE
+    18: MENSAGEM_CERTIFICADO_NAO_CONFERE,  # DEPTH_ZERO_SELF_SIGNED_CERT
+    19: MENSAGEM_CERTIFICADO_NAO_CONFERE,  # SELF_SIGNED_CERT_IN_CHAIN
+    2: MENSAGEM_CERTIFICADO_NAO_CONFERE,  # UNABLE_TO_GET_ISSUER_CERT
+    10: MENSAGEM_CERTIFICADO_EXPIRADO,  # CERT_HAS_EXPIRED
+    9: MENSAGEM_CERTIFICADO_AINDA_NAO_VALIDO,  # CERT_NOT_YET_VALID
+    62: MENSAGEM_CERTIFICADO_NOME,  # HOSTNAME_MISMATCH
+    64: MENSAGEM_CERTIFICADO_NOME,  # IP_ADDRESS_MISMATCH
+}
 
 # Limite do corpo da resposta que uma falha de consulta leva (E-191, I-125): cabe qualquer Fault ou página de erro.
 LIMITE_CORPO_BYTES = 262_144
@@ -79,11 +103,16 @@ class FalhaComunicacao(Exception):
 
 @dataclass(frozen=True)
 class ResultadoSubmissao:
-    """`estado`: `ENVIADO` (com `identificador`), `ERRO_SUBMISSAO` ou `FALHA_COMUNICACAO` (com `mensagem`)."""
+    """`estado`: `ENVIADO` (com `identificador`), `ERRO_SUBMISSAO` ou `FALHA_COMUNICACAO` (com `mensagem`).
+
+    `corpo`: bytes da resposta recebida, limitados por `limitar_corpo`, só nas falhas da submissão com resposta; nunca
+    o pedido (E-191, I-128). Fora do `repr`.
+    """
 
     estado: str
     identificador: str | None = None
     mensagem: str | None = None
+    corpo: bytes | None = field(default=None, repr=False)
 
 
 def periodo_proibido(periodo) -> bool:
@@ -100,12 +129,15 @@ def _dados_ca(caminho: Path) -> str | bytes:
 def contexto_tls(ca: Path | None) -> ssl.SSLContext:
     """F5-T3: verificação do certificado e do nome sempre ligadas.
 
-    Sem `ca`, o armazém do sistema (`ssl.create_default_context()`); com `ca`, confia só nesse certificado.
+    Sem `ca`, o armazém do sistema (`ssl.create_default_context()`); com `ca`, confia só nos certificados desse
+    ficheiro, de autoridade ou do próprio servidor (fixação).
     """
     if ca is None:
         contexto = ssl.create_default_context()
     else:
         contexto = ssl.create_default_context(cadata=_dados_ca(ca))
+        # F5-T3, P-57: o certificado fixado pode ser o final do servidor.
+        contexto.verify_flags |= ssl.VERIFY_X509_PARTIAL_CHAIN
     contexto.verify_mode = ssl.CERT_REQUIRED
     contexto.check_hostname = True
     return contexto
@@ -119,10 +151,18 @@ def _causas(exc: BaseException):
         exc = exc.__cause__ or exc.__context__
 
 
+def mensagem_do_certificado(exc: BaseException) -> str:
+    """A mensagem de um erro de certificado, escolhida só pelo `verify_code` (F5-T17): texto fixo, sem a mensagem
+    do OpenSSL, o nome do anfitrião nem o caminho do ficheiro. Sem código (exceção construída à mão) ou com um código
+    não previsto, `MENSAGEM_CERTIFICADO`."""
+    return _MENSAGENS_POR_CODIGO.get(getattr(exc, "verify_code", None), MENSAGEM_CERTIFICADO)
+
+
 def _descrever_falha(exc: httpx.HTTPError) -> str:
     """Texto da falha, sem o pedido (que leva a senha no envelope)."""
-    if any(isinstance(c, ssl.SSLCertVerificationError) for c in _causas(exc)):
-        return MENSAGEM_CERTIFICADO
+    certificado = next((c for c in _causas(exc) if isinstance(c, ssl.SSLCertVerificationError)), None)
+    if certificado is not None:
+        return mensagem_do_certificado(certificado)
     if isinstance(exc, httpx.TimeoutException):
         motivo = "tempo de espera esgotado"
     elif isinstance(exc, httpx.ConnectError):
@@ -171,7 +211,10 @@ class Cliente:
         return estado, dados
 
     def submeter(self, ano: int, tipo: str, periodo: str, designacao: str, documento: bytes) -> ResultadoSubmissao:
-        """`Submeter_Ficheiro`. Recusa 013 e 014 antes de ler a credencial e de construir o envelope."""
+        """`Submeter_Ficheiro`. Recusa 013 e 014 antes de ler a credencial e de construir o envelope.
+
+        Na falha com resposta (erro do serviço, resposta ilegível, HTTP ≠ 200), o resultado leva o corpo da resposta,
+        limitado (`limitar_corpo`), nunca o pedido; sem resposta ou no êxito, sem corpo (E-191, I-128)."""
         if periodo_proibido(periodo):
             raise EnvioProibido(
                 f"O período {periodo} (prestação de contas) não se envia por webservice: segue pelo eContas."
@@ -187,11 +230,15 @@ class Cliente:
         try:
             identificador = ler_submissao(dados)
         except ErroDoServico as exc:
-            return ResultadoSubmissao(ERRO_SUBMISSAO, mensagem=exc.mensagem)
+            return ResultadoSubmissao(ERRO_SUBMISSAO, mensagem=exc.mensagem, corpo=limitar_corpo(dados))
         except RespostaIlegivel as exc:
-            return ResultadoSubmissao(FALHA_COMUNICACAO, mensagem=f"resposta ilegível (HTTP {estado}): {exc}")
+            return ResultadoSubmissao(
+                FALHA_COMUNICACAO, mensagem=f"resposta ilegível (HTTP {estado}): {exc}", corpo=limitar_corpo(dados)
+            )
         if estado != 200:
-            return ResultadoSubmissao(FALHA_COMUNICACAO, mensagem=f"resposta HTTP {estado} inesperada")
+            return ResultadoSubmissao(
+                FALHA_COMUNICACAO, mensagem=f"resposta HTTP {estado} inesperada", corpo=limitar_corpo(dados)
+            )
         return ResultadoSubmissao(ENVIADO, identificador=identificador)
 
     def consultar(self, identificador: str) -> LinhaDataSet:

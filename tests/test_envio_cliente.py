@@ -596,6 +596,100 @@ def test_os_argumentos_da_falha_continuam_a_ser_args():
     assert ErroDoServico("m", "c", corpo=b"y").corpo == b"y"
 
 
+# I-128 (D2 do E-191): a submissão que falha com resposta leva o corpo da resposta (só `bytes`), nunca o pedido.
+def _do_simulador(cenario: str, estado_http: int | None = None):
+    """Resposta do `Simulador(cenario)` ao pedido, com o estado HTTP trocado se `estado_http` for dado."""
+    simulador = Simulador(cenario, 0, RelogioFalso())
+
+    def origem(pedido):
+        resposta = simulador.tratar(pedido)
+        return httpx.Response(estado_http or resposta.status_code, content=resposta.content)
+
+    return origem
+
+
+# caso → (origem da resposta, estado esperado do resultado)
+SUBMISSOES_COM_CORPO = {
+    "http_503": (lambda pedido: httpx.Response(503, content=b"<html>Service Unavailable</html>"), FALHA_COMUNICACAO),
+    "corpo_vazio": (lambda pedido: httpx.Response(200, content=b""), FALHA_COMUNICACAO),
+    "sem_resultado": (lambda pedido: httpx.Response(200, content=CORPO_DATASET_OUTRA_FORMA), FALHA_COMUNICACAO),
+    "fault_500": (lambda pedido: httpx.Response(500, content=CORPO_FAULT), ERRO_SUBMISSAO),
+    "erro_no_texto": (_do_simulador("erro_submissao"), ERRO_SUBMISSAO),
+    "identificador_com_http_202": (_do_simulador("aceite", 202), FALHA_COMUNICACAO),
+}
+
+
+def _que_regista(origem, devolvidos: list):
+    """Transporte que afirma que o pedido leva a senha e regista os bytes de cada resposta devolvida."""
+
+    def tratar(pedido):
+        assert SENHA_SENTINELA.encode("utf-8") in pedido.content  # o pedido leva a senha; o resultado não
+        resposta = origem(pedido)
+        devolvidos.append(resposta.content)
+        return resposta
+
+    return tratar
+
+
+@pytest.mark.parametrize("caso", list(SUBMISSOES_COM_CORPO))
+def test_a_submissao_que_falha_com_resposta_leva_o_corpo(caso):
+    origem, estado = SUBMISSOES_COM_CORPO[caso]
+    devolvidos = []
+    resultado = _cliente_com(_que_regista(origem, devolvidos)).submeter(*PARAMETROS)
+    assert resultado.estado == estado
+    assert isinstance(resultado.corpo, bytes)
+    assert len(devolvidos) == 1 and resultado.corpo == devolvidos[0]
+    assert _fugas(resultado) == []
+    if caso == "http_503":
+        assert resultado.mensagem.startswith("resposta ilegível (HTTP 503)")
+    elif caso == "corpo_vazio":
+        assert resultado.corpo is not None and resultado.corpo == b""
+    elif caso == "sem_resultado":
+        assert resultado.mensagem.startswith("resposta ilegível (HTTP 200)")
+    elif caso == "fault_500":
+        assert resultado.mensagem == "Erro interno (teste)"
+    elif caso == "erro_no_texto":
+        assert resultado.mensagem.startswith("Erro:")
+    elif caso == "identificador_com_http_202":
+        assert resultado.identificador is None
+        assert resultado.mensagem == "resposta HTTP 202 inesperada"
+        assert b"SIMULADO-aceite-" in resultado.corpo
+
+
+@pytest.mark.parametrize(
+    ("origem", "estado"),
+    [
+        (_origem_connect, FALHA_COMUNICACAO),
+        (_origem_timeout, FALHA_COMUNICACAO),
+        (_origem_certificado, FALHA_COMUNICACAO),
+        (_do_simulador("aceite"), ENVIADO),
+        (_do_simulador("falha_depois_de_receber"), FALHA_COMUNICACAO),
+    ],
+    ids=["ConnectError", "ReadTimeout", "certificado", "aceite", "falha_depois_de_receber"],
+)
+def test_a_submissao_sem_resposta_ou_com_exito_nao_leva_corpo(origem, estado):
+    resultado = _cliente_com(origem).submeter(*PARAMETROS)
+    assert resultado.estado == estado
+    assert resultado.corpo is None
+    if estado == ENVIADO:
+        assert resultado.identificador
+
+
+def test_o_corpo_grande_da_submissao_vai_limitado():
+    grande = b"x" * (LIMITE_CORPO_BYTES + 1000)
+    marcador = b"\n[truncado: %d bytes no total]" % len(grande)
+    resultado = _cliente_com(_resposta_fixa(503, grande)).submeter(*PARAMETROS)
+    assert resultado.estado == FALHA_COMUNICACAO
+    assert len(resultado.corpo) == LIMITE_CORPO_BYTES + len(marcador)
+    assert resultado.corpo.endswith(marcador)
+
+
+def test_o_resultado_da_submissao_tem_o_corpo_por_ultimo_e_fora_do_repr():
+    assert [f.name for f in dataclasses.fields(ResultadoSubmissao)] == ["estado", "identificador", "mensagem", "corpo"]
+    assert ResultadoSubmissao("e", "i", "m").corpo is None
+    assert "CORPO-NO-REPR" not in repr(ResultadoSubmissao("e", corpo=b"CORPO-NO-REPR"))
+
+
 def _falha_com_local(origem):
     raise FalhaComunicacao("m")  # `origem` fica como variável local do frame
 
@@ -667,6 +761,9 @@ _CASOS_APANHADOS = {
     "frames_do_httpx": lambda pedido, origem: (_com_frames_do_httpx(pedido), None),
     "corpo_com_o_envelope": lambda pedido, origem: (FalhaComunicacao("m", corpo=pedido.content), None),
     "erro_do_servico_com_o_envelope": lambda pedido, origem: (ErroDoServico("m", "c", corpo=pedido.content), None),
+    "resultado_com_o_envelope": lambda pedido, origem: (
+        ResultadoSubmissao(FALHA_COMUNICACAO, mensagem="m", corpo=pedido.content), None
+    ),
 }
 
 
@@ -693,6 +790,7 @@ _CASOS_NAO_APANHADOS = {
     "frame_dos_testes": lambda origem: _apanhada(_falha_com_local, origem),
     "falha_com_corpo": lambda origem: FalhaComunicacao("m", corpo=b"<html/>"),
     "erro_do_servico_com_corpo": lambda origem: ErroDoServico("m", "c", corpo=b"<f/>"),
+    "resultado_com_corpo": lambda origem: ResultadoSubmissao(FALHA_COMUNICACAO, mensagem="m", corpo=b"<html/>"),
 }
 
 
